@@ -41,7 +41,7 @@ function renderLibraryPanel() {
       <div class="library-collection-heading" id="libraryCollection" tabindex="-1">
         <div><p class="design-eyebrow">${w("YOUR TECHNICAL COLLECTION")}</p><h2>${w("Book collection")}</h2></div>
       </div>
-      <section class="library-controls" aria-label="${w("Library filters")}">
+      <section class="library-filter-bar" aria-label="${w("Library filters")}">
         <label><span>${w("Category")}</span>
           <select id="bookCategory">
             <option value="all">${w("All categories")}</option>
