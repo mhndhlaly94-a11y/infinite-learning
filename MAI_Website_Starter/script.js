@@ -47,7 +47,6 @@ const PROMPT_OPTIONS = [
 ];
 const promptSuggestions = document.querySelector(".prompt-suggestions");
 if (!N8N_WEBHOOK_URL) {
-  document.getElementById("publicModeNotice").hidden = false;
   for (const control of [input, sendBtn, micBtn, ...document.querySelectorAll(".prompt-suggestion")]) control.disabled = true;
 }
 let currentLanguage = "en";

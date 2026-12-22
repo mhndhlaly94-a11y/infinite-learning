@@ -1962,8 +1962,4 @@ body[data-language="ar"] .composer-hint #hintText {
 
 body[data-language="ar"] .message { text-align:start; }
 
-.public-mode-notice { margin: 12px auto 0; max-width: 540px; padding: 10px 14px; border: 1px solid currentColor; border-radius: 12px; font-size: 13px; line-height: 1.5; }
-.public-mode-notice[hidden], .public-mode-notice [lang="ar"] { display: none; }
 .prompt-suggestions[hidden] { display: none !important; }
-html[lang="ar"] .public-mode-notice [lang="en"] { display: none; }
-html[lang="ar"] .public-mode-notice [lang="ar"] { display: inline; }

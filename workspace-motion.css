@@ -36,3 +36,6 @@
   .nav-item:hover svg, .workspace-tool:hover .tool-chevron, .home-book:hover > .workspace-icon,
   .design-link:hover .workspace-icon { transform: none !important; }
 }
+@media (max-width:700px) {
+  .embedded-workspace .topbar { padding-inline-start:60px; }
+}
