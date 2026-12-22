@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#263047" />
+  <title>INFINITE LEARNING</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --sidebar-width: 248px;
+      --bg: #263047;
+      --surface: #2d3850;
+      --surface-raised: #35415b;
+      --text: #f5f7ff;
+      --muted: #b0bad0;
+      --line: rgba(226, 233, 248, .13);
+      --accent: #f1f5ff;
+      --accent-soft: rgba(219, 229, 250, .10);
+      --on-accent: #243047;
+      --shadow: 0 18px 54px rgba(16, 24, 41, .22);
+      --sidebar-glass: color-mix(in srgb, var(--bg) 88%, transparent);
+      --hover: color-mix(in srgb, var(--text) 7%, transparent);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #eef4ff;
+      --surface: #f9fbff;
+      --surface-raised: #ffffff;
+      --text: #263047;
+      --muted: #59677d;
+      --line: rgba(38, 48, 71, .14);
+      --accent: #263047;
+      --accent-soft: rgba(77, 119, 202, .10);
+      --on-accent: #ffffff;
+      --shadow: 0 24px 80px rgba(53, 75, 112, .12);
+      --sidebar-glass: color-mix(in srgb, var(--bg) 88%, transparent);
+      --hover: color-mix(in srgb, var(--text) 6%, transparent);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    /* HIDE SCROLLBARS, KEEP SCROLLING */
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      width: 0 !important;
+      height: 0 !important;
+      display: none !important;
+    }
+
+    * {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .25s ease, color .25s ease;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+    }
+
+    button {
+      color: inherit;
+      font: inherit;
+    }
+
+    .app {
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      width: var(--sidebar-width);
+      height: 100vh;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 10px;
+      background: var(--sidebar-glass);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      backdrop-filter: blur(22px) saturate(145%);
+      border-right: 1px solid var(--line);
+      box-shadow: 8px 0 30px rgba(0, 0, 0, .07);
+      transition: transform .24s ease,
+                  background .25s ease,
+                  border-color .25s ease;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .sidebar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 40px;
+      margin-bottom: 22px;
+      padding: 0 3px 0 9px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -.35px;
+    }
+
+    /* ANIMATED INFINITY BRAND */
+
+    .brand-mark {
+      width: 38px;
+      height: 28px;
+      flex: 0 0 38px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      position: relative;
+      overflow: visible;
+      transition: transform .28s ease, filter .28s ease;
+    }
+
+    .brand-mark svg {
+      width: 38px;
+      height: 23px;
+      overflow: visible;
+    }
+
+    .brand-mark .infinity-track {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: .74;
+    }
+
+    .brand-mark .infinity-glint {
+      fill: none;
+      stroke: var(--text);
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 12 88;
+      stroke-dashoffset: 100;
+      opacity: .96;
+      filter: drop-shadow(0 0 2px currentColor);
+      transition: filter .28s ease;
+      animation: infinityGlint 2.2s linear infinite;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .brand-mark:hover {
+        transform: translateY(-1px) scale(1.045);
+        filter: drop-shadow(0 0 8px rgba(91,174,255,.16));
+      }
+
+      .brand-mark:hover .infinity-track {
+        opacity: .98;
+        stroke-width: 2.7;
+      }
+
+      .brand-mark:hover .infinity-glint {
+        filter: drop-shadow(0 0 4px currentColor);
+      }
+    }
+
+    @keyframes infinityGlint {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* SIDEBAR BUTTON */
+
+    .icon-button {
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+      display: grid;
+      place-items: center;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background .16s ease,
+                  color .16s ease,
+                  border-color .16s ease;
+    }
+
+    .icon-button:hover,
+    .nav-item:hover {
+      background: var(--hover);
+      color: var(--text);
+    }
+
+    .icon-button:focus-visible,
+    .nav-item:focus-visible,
+    .theme-choice:focus-visible,
+    .restore-button:focus-visible {
+      outline: 2px solid var(--muted);
+      outline-offset: 2px;
+    }
+
+    .icon-button svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* NAVIGATION */
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .nav-item {
+      height: 42px;
+      width: 100%;
+      padding: 0 11px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      text-align: left;
+      cursor: pointer;
+      transition: background .16s ease,
+                  color .16s ease,
+                  border-color .16s ease;
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      border-color: var(--line);
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    .nav-item svg {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-label {
+      opacity: 1;
+    }
+
+    .sidebar-spacer {
+      flex: 1;
+      min-height: 20px;
+    }
+
+    .nav-utility {
+      margin-top: 10px;
+    }
+
+    /* MAIN PAGE — DOES NOT SHRINK */
+
+    .main {
+      min-height: 100vh;
+      width: 100%;
+      margin-left: 0;
+      background: var(--bg);
+      transition: background .25s ease;
+    }
+
+    .topbar {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      transition: background .25s ease,
+                  border-color .25s ease;
+    }
+
+    .page-title {
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .content {
+      max-width: 1180px;
+      padding: 42px 38px;
+      margin: 0 auto;
+    }
+
+    .page-intro {
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+
+    .page-heading {
+      margin: 0;
+      color: var(--text);
+      font-size: clamp(25px, 3vw, 34px);
+      font-weight: 650;
+      letter-spacing: -1.1px;
+    }
+
+    .page-description {
+      max-width: 650px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* HOME CARDS */
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .surface-card {
+      min-height: 146px;
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: background .25s ease,
+                  border-color .25s ease,
+                  transform .18s ease;
+    }
+
+    button.surface-card {
+      width: 100%;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    button.surface-card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--muted) 42%, var(--line));
+    }
+
+    .surface-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .surface-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 17px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .card-icon svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* SETTINGS */
+
+    .settings-card {
+      max-width: 720px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .settings-copy h3 {
+      margin: 0 0 7px;
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .settings-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .theme-picker {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg) 75%, var(--surface));
+      flex: 0 0 auto;
+    }
+
+    .theme-choice {
+      min-width: 88px;
+      height: 36px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .18s ease, color .18s ease;
+    }
+
+    .theme-choice svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .theme-choice[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .theme-note {
+      margin: 17px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* M.AI FRAME */
+
+    .mai-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      background: var(--bg);
+      transition: background .25s ease;
+    }
+
+    .mai-stage[hidden] {
+      display: none;
+    }
+
+    .mai-stage iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--bg);
+    }
+
+    /* LIBRARY */
+
+    .library-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 26px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .library-search {
+      min-width: 240px;
+      flex: 1 1 330px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--muted);
+      transition: border-color .18s ease,
+                  background .25s ease;
+    }
+
+    .library-search:focus-within {
+      border-color: color-mix(in srgb, var(--muted) 55%, var(--line));
+    }
+
+    .library-search svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .library-search input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .library-search input::placeholder {
+      color: var(--muted);
+      opacity: .85;
+    }
+
+    .library-category {
+      height: 46px;
+      min-width: 175px;
+      max-width: 100%;
+      padding: 0 38px 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      outline: 0;
+      cursor: pointer;
+    }
+
+    .library-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 1px 15px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .library-summary strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
+      gap: 19px;
+    }
+
+    .book-card {
+      min-width: 0;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0,0,0,.055);
+      transition: transform .18s ease,
+                  border-color .18s ease,
+                  background .25s ease,
+                  box-shadow .18s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--muted) 48%, var(--line));
+      box-shadow: 0 16px 34px rgba(0,0,0,.10);
+    }
+
+    .book-card:focus-visible {
+      outline: 2px solid var(--muted);
+      outline-offset: 3px;
+    }
+
+    .book-cover-frame {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      aspect-ratio: 0.72;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface-raised);
+    }
+
+    .book-cover-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: var(--surface-raised);
+    }
+
+    .book-cover-state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+      background: var(--surface-raised);
+    }
+
+    .book-cover-state.is-hidden {
+      display: none;
+    }
+
+    .book-edition {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 4px 7px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--sidebar-glass);
+      color: var(--text);
+      font-size: 9px;
+      font-weight: 650;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .book-card-info {
+      padding: 13px 2px 3px;
+    }
+
+    .book-category {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: .65px;
+      text-transform: uppercase;
+    }
+
+    .book-title {
+      margin: 0;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 1.45;
+      display: -webkit-box;
+      line-clamp: 3;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 56px;
+    }
+
+    .book-edition-text {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .library-empty {
+      grid-column: 1 / -1;
+      padding: 46px 20px;
+      border: 1px dashed var(--line);
+      border-radius: 15px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* PDF READER */
+
+    .book-reader {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .book-reader[hidden] {
+      display: none !important;
+    }
+
+    .book-reader-topbar {
+      min-height: 60px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .reader-back {
+      width: 35px;
+      height: 35px;
+      flex: 0 0 35px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .reader-back svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .reader-book-name {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 650;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .reader-new-tab {
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      white-space: nowrap;
+      background: var(--accent-soft);
+    }
+
+    .reader-new-tab:hover {
+      background: var(--hover);
+    }
+
+    .book-reader-frame {
+      display: block;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      border: 0;
+      background: var(--bg);
+    }
+
+    /* SIDEBAR RESTORE BUTTON */
+
+    .app.collapsed .sidebar {
+      transform: translateX(-100%);
+      box-shadow: none;
+    }
+
+    .restore-button {
+      position: fixed;
+      display: none;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 31px;
+      height: 31px;
+      padding: 0;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--surface) 91%, transparent);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      color: var(--text);
+      box-shadow: 0 5px 18px rgba(0, 0, 0, .12);
+      cursor: pointer;
+      pointer-events: auto;
+      isolation: isolate;
+      transition: background .2s ease,
+                  border-color .2s ease,
+                  transform .2s ease;
+    }
+
+    .restore-button:hover {
+      background: var(--surface-raised);
+    }
+
+    .restore-button svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .app.collapsed #restoreSidebar {
+      display: grid;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .content:has(.book-grid) {
+        padding: 25px 15px;
+      }
+
+      .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .book-card {
+        padding: 8px;
+        border-radius: 12px;
+      }
+
+      .book-reader-topbar {
+        padding: 0 10px;
+        gap: 9px;
+      }
+
+      .reader-book-name {
+        font-size: 11px;
+      }
+
+      .reader-new-tab {
+        padding: 8px 9px;
+        font-size: 10px;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+        width: var(--sidebar-width);
+        box-shadow: 8px 0 30px rgba(0, 0, 0, .12);
+      }
+
+      .app.mobile-open .sidebar {
+        transform: translateX(0);
+      }
+
+      .app.mobile-open #restoreSidebar {
+        display: none;
+      }
+
+      .app:not(.mobile-open) #restoreSidebar {
+        display: grid;
+      }
+
+      .main {
+        margin-left: 0;
+      }
+
+      .topbar {
+        padding: 0 20px;
+      }
+
+      .content {
+        padding: 30px 20px;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .settings-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+      }
+    }
+
+
+    /* ============================================
+       REFINED LIBRARY EXPERIENCE
+       ============================================ */
+
+    .library-page {
+      width: 100%;
+    }
+
+    .library-hero {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 4px 0 26px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .library-hero-copy {
+      min-width: 0;
+      max-width: 680px;
+    }
+
+    .library-hero .eyebrow {
+      margin-bottom: 11px;
+      letter-spacing: 1.8px;
+    }
+
+    .library-hero .page-heading {
+      font-size: clamp(30px, 4vw, 42px);
+      letter-spacing: -1.6px;
+    }
+
+    .library-hero .page-description {
+      max-width: 590px;
+      margin-top: 11px;
+    }
+
+    .library-hero-stat {
+      flex: 0 0 auto;
+      min-width: 118px;
+      padding: 15px 18px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+      text-align: left;
+    }
+
+    .library-hero-stat strong {
+      display: block;
+      color: var(--text);
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -.8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .library-hero-stat span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+
+    .library-controls {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 24px 0 13px;
+    }
+
+    .library-search {
+      min-height: 48px;
+      border-radius: 13px;
+      background: var(--surface);
+      box-shadow: 0 2px 9px rgba(0,0,0,.025);
+    }
+
+    .library-search:focus-within {
+      border-color: color-mix(in srgb, var(--text) 35%, var(--line));
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 5%, transparent);
+    }
+
+    .library-category {
+      min-height: 48px;
+      border-radius: 13px;
+      background-color: var(--surface);
+    }
+
+    .library-summary {
+      min-height: 36px;
+      margin: 0 1px 14px;
+      padding: 0 2px;
+      align-items: center;
+      font-size: 11px;
+    }
+
+    .library-summary #bookCount {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    .library-summary #coverPreloadStatus {
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .book-grid {
+      grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+      gap: 17px;
+    }
+
+    .book-card {
+      position: relative;
+      padding: 10px;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.035);
+    }
+
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 30px rgba(0,0,0,.085);
+    }
+
+    .book-cover-frame {
+      aspect-ratio: .735;
+      border-radius: 10px;
+      background: var(--surface-raised);
+    }
+
+    .book-cover-canvas {
+      transition: transform .3s ease;
+    }
+
+    .book-card:hover .book-cover-canvas {
+      transform: scale(1.018);
+    }
+
+    .book-edition {
+      right: 9px;
+      bottom: 9px;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 9px;
+    }
+
+    .book-card-info {
+      min-height: 126px;
+      display: flex;
+      flex-direction: column;
+      padding: 13px 3px 3px;
+    }
+
+    .book-category {
+      width: fit-content;
+      margin-bottom: 8px;
+      padding: 4px 7px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 9px;
+      letter-spacing: .55px;
+    }
+
+    .book-title {
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 58px;
+    }
+
+    .book-edition-text {
+      margin-top: 8px;
+      font-size: 10px;
+    }
+
+    .book-open-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 12px;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .book-open-label svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: .72;
+    }
+
+    .library-empty {
+      padding: 58px 20px;
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .settings-preferences {
+      display: grid;
+      gap: 0;
+      max-width: 760px;
+      padding: 0 24px;
+    }
+
+    .settings-section {
+      padding: 24px 0;
+    }
+
+    .settings-divider {
+      height: 1px;
+      background: var(--line);
+    }
+
+    .language-picker {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 0 0 auto;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg) 75%, var(--surface));
+    }
+
+    .language-choice {
+      min-width: 88px;
+      height: 36px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .18s ease, color .18s ease;
+    }
+
+    .language-choice[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .settings-section-note {
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 700px) {
+      .library-hero {
+        align-items: flex-start;
+      }
+
+      .library-hero-stat {
+        min-width: 90px;
+        padding: 12px;
+      }
+
+      .library-hero-stat strong {
+        font-size: 22px;
+      }
+
+      .library-controls {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .library-search,
+      .library-category {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+      }
+
+      .book-card {
+        padding: 8px;
+      }
+
+      .book-card-info {
+        min-height: 137px;
+      }
+
+      .library-summary {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .library-summary #coverPreloadStatus {
+        text-align: left;
+      }
+
+      .settings-preferences {
+        padding: 0 18px;
+      }
+
+      .settings-section .settings-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+
+    :root[dir="rtl"] .sidebar {
+      inset: 0 0 0 auto;
+      border-right: 0;
+      border-left: 1px solid var(--line);
+      box-shadow: -8px 0 30px rgba(0,0,0,.07);
+    }
+    :root[dir="rtl"] .app.collapsed .sidebar {
+      transform: translateX(100%);
+      box-shadow: none;
+    }
+    :root[dir="rtl"] .restore-button {
+      left: auto;
+      right: 14px;
+    }
+    :root[dir="rtl"] .nav-item,
+    :root[dir="rtl"] button.surface-card,
+    :root[dir="rtl"] .library-hero-stat {
+      text-align: start;
+    }
+    :root[dir="rtl"] .library-summary #coverPreloadStatus {
+      text-align: end;
+    }
+    :root[dir="rtl"] .book-edition {
+      right: auto;
+      left: 9px;
+    }
+    @media (max-width: 700px) {
+      :root[dir="rtl"] .sidebar { transform: translateX(100%); }
+      :root[dir="rtl"] .app.mobile-open .sidebar { transform: translateX(0); }
+    }
+  </style>
+<link rel="stylesheet" href="workspace-design.css?v=8">
+<link rel="stylesheet" href="workspace-motion.css?v=3">
+</head>
+
+<body>
+  <div class="app" id="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" aria-label="Main sidebar">
+
+      <div class="sidebar-top">
+
+        <div class="brand">
+
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 100 60">
+
+              <path
+                class="infinity-track"
+                d="M50 30C35 5 5 5 5 30s30 25 45 0 45-25 45 0-30 25-45 0Z"
+              />
+
+              <path
+                class="infinity-glint"
+                pathLength="100"
+                d="M50 30C35 5 5 5 5 30s30 25 45 0 45-25 45 0-30 25-45 0Z"
+              />
+
+            </svg>
+          </span>
+
+          <span>INFINITE LEARNING</span>
+
+        </div>
+
+        <button
+          class="icon-button"
+          id="toggleSidebar"
+          aria-label="Collapse sidebar"
+          title="Collapse sidebar"
+          type="button"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3.5" y="4" width="17" height="16" rx="3"></rect>
+            <path d="M9 4.5v15"></path>
+          </svg>
+        </button>
+
+      </div>
+
+      <!-- MAIN NAVIGATION -->
+
+      <nav class="nav" aria-label="Primary navigation">
+
+        <button class="nav-item active" type="button" data-page="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 10.5 12 3.8l8.5 6.7"></path>
+            <path d="M5.8 9.5v10.2h12.4V9.5"></path>
+          </svg>
+          <span class="nav-label">Home</span>
+        </button>
+
+        <button class="nav-item" type="button" data-page="library">
+          <svg class="library-shelf-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.5" y="4" width="4" height="14" rx=".7"></rect>
+            <rect x="9" y="4" width="4" height="14" rx=".7"></rect>
+            <rect x="15.3" y="4" width="4" height="14" rx=".7" transform="rotate(-16 17.3 11)"></rect>
+            <rect x="3" y="19.2" width="18" height="1.8" rx=".7"></rect>
+          </svg>
+          <span class="nav-label">Library</span>
+        </button>
+
+
+        <button class="nav-item" type="button" data-page="mai">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.5 8.5C4.5 8.5 3.5 15.5 7.5 15.5c2.2 0 4-3.5 4.5-3.5s2.3 3.5 4.5 3.5c4 0 3-7 0-7-2.2 0-4 3.5-4.5 3.5S9.7 8.5 7.5 8.5Z"></path>
+          </svg>
+          <span class="nav-label">M.AI</span>
+        </button>
+
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <!-- SETTINGS -->
+
+      <nav class="nav nav-utility" aria-label="Workspace settings">
+
+        <button class="nav-item" type="button" data-page="about">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 11v5m0-8h.01"></path>
+          </svg>
+          <span class="nav-label">About</span>
+        </button>
+
+        <button class="nav-item" type="button" data-page="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 8h9.5m4 0h3.5M3.5 16H7m4 0h9.5" stroke-linecap="round"></path>
+            <circle cx="15" cy="8" r="2"></circle>
+            <circle cx="9" cy="16" r="2"></circle>
+          </svg>
+          <span class="nav-label">Settings</span>
+        </button>
+
+      </nav>
+
+    </aside>
+
+    <!-- RESTORE SIDEBAR BUTTON -->
+
+    <button
+      class="restore-button"
+      id="restoreSidebar"
+      type="button"
+      aria-label="Show sidebar"
+      title="Show sidebar"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="3.5" y="4" width="17" height="16" rx="3"></rect>
+        <path d="M9 4.5v15"></path>
+      </svg>
+    </button>
+
+    <!-- MAIN PAGE -->
+
+    <main class="main">
+
+      <header class="topbar">
+        <span class="page-title" id="pageTitle">Home</span>
+      </header>
+
+      <section
+        class="content"
+        id="pageContent"
+        aria-label="Page content"
+      ></section>
+
+    </main>
+
+    <!-- PDF READER -->
+
+    <section
+      class="book-reader"
+      id="bookReader"
+      role="dialog"
+      aria-modal="true"
+      aria-label="PDF book reader"
+      hidden
+    >
+
+      <header class="book-reader-topbar">
+
+        <button
+          class="reader-back"
+          id="closeBookReader"
+          type="button"
+          aria-label="Back to Library"
+          title="Back to Library"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m14.5 5-7 7 7 7M8 12h12"></path>
+          </svg>
+        </button>
+
+        <span class="reader-book-name" id="readerBookName">Book</span>
+
+        <a
+          class="reader-new-tab"
+          id="readerNewTab"
+          href="#"
+          target="_blank"
+          rel="noopener"
+        >
+          Open in new tab ↗
+        </a>
+
+      </header>
+
+      <iframe
+        class="book-reader-frame"
+        id="bookReaderFrame"
+        title="PDF book reader"
+        loading="lazy"
+      ></iframe>
+
+    </section>
+
+    <!-- M.AI -->
+
+    <div
+      class="mai-stage"
+      id="maiStage"
+      aria-label="M.AI workspace"
+      hidden
+    >
+      <div class="mai-loading" id="maiLoading" role="status" hidden>
+        <span id="maiLoadingText">Loading M.AI…</span>
+        <button type="button" id="maiRetry" hidden>Retry</button>
+      </div>
+      <iframe
+        id="maiFrame"
+        title="M.AI"
+        loading="eager"
+      ></iframe>
+    </div>
+
+  </div>
+
+  <script src="workspace-i18n.js?v=5"></script>
+  <script src="workspace-search.js?v=3"></script>
+  <script src="workspace-design.js?v=7"></script>
+  <script src="workspace-about.js"></script>
+  <script>
+    const app = document.getElementById("app");
+    const toggleSidebar = document.getElementById("toggleSidebar");
+    const restoreSidebar = document.getElementById("restoreSidebar");
+    const navItems = [...document.querySelectorAll(".nav-item[data-page]")];
+
+    const maiStage = document.getElementById("maiStage");
+    const maiFrame = document.getElementById("maiFrame");
+    const maiLoading = document.getElementById("maiLoading");
+    const maiLoadingText = document.getElementById("maiLoadingText");
+    const maiRetry = document.getElementById("maiRetry");
+    let maiInitialized = false;
+    let maiLoadTimer = 0;
+    function loadMai() {
+      maiInitialized = true;
+      maiLoading.hidden = false;
+      maiRetry.hidden = true;
+      maiLoadingText.textContent = workspaceLanguage === "ar" ? "جارٍ تحميل M.AI…" : "Loading M.AI…";
+      clearTimeout(maiLoadTimer);
+      maiLoadTimer = setTimeout(() => {
+        maiLoadingText.textContent = workspaceLanguage === "ar" ? "تعذّر تحميل M.AI." : "M.AI could not be loaded.";
+        maiRetry.textContent = workspaceLanguage === "ar" ? "إعادة المحاولة" : "Retry";
+        maiRetry.hidden = false;
+      }, 12000);
+      maiFrame.src = "MAI_Website_Starter/workspace.html?v=1";
+    }
+    maiRetry.addEventListener("click", loadMai);
+    const pageContent = document.getElementById("pageContent");
+    const pageTitle = document.getElementById("pageTitle");
+
+    const THEME_KEY = "infinite-learning-theme";
+    const LANGUAGE_KEY = "mai-ui-language";
+    let workspaceLanguage = "en";
+    let currentPage = "home";
+    function w(text) {
+      return workspaceText(text, workspaceLanguage);
+    }
+    function bookTitle(book, language = workspaceLanguage) {
+      return language === "ar" ? (WORKSPACE_BOOK_AR[book.id] || book.title) : book.title;
+    }
+    function applyWorkspaceLanguage(language) {
+      workspaceLanguage = language === "ar" ? "ar" : "en";
+      document.documentElement.lang = workspaceLanguage;
+      document.documentElement.dir = workspaceLanguage === "ar" ? "rtl" : "ltr";
+      const labels = [
+        [".brand > span:last-child", "INFINITE LEARNING"],
+        ["#readerNewTab", "Open in new tab ↗"]
+      ];
+      labels.forEach(([selector, label]) => {
+        const element = document.querySelector(selector);
+        if (element) element.textContent = w(label);
+      });
+      const pageLabels = { home:"Home", library:"Library", mai:"M.AI", about:"About", settings:"Settings" };
+      navItems.forEach(item => {
+        const label = item.querySelector(".nav-label");
+        if (label) label.textContent = w(pageLabels[item.dataset.page] || "");
+      });
+      [
+        [".sidebar", "Main sidebar"], [".nav:not(.nav-utility)", "Primary navigation"],
+        [".nav-utility", "Workspace settings"], ["#pageContent", "Page content"],
+        ["#bookReader", "PDF book reader"], ["#maiStage", "M.AI workspace"]
+      ].forEach(([selector, label]) => document.querySelector(selector)?.setAttribute("aria-label", w(label)));
+      const back = document.getElementById("closeBookReader");
+      back.setAttribute("aria-label", w("Back to Library"));
+      back.title = w("Back to Library");
+      bookReaderFrame.title = w("PDF book reader");
+      updateSidebarLabels();
+    }
+
+    // ============================================
+    // BOOK DATABASE
+    // ============================================
+
+    const BOOKS = [
+      {
+        id: "automate-python",
+        file: "Automate the Boring Stuff with Python 3rd Edition.pdf",
+        title: "Automate the Boring Stuff with Python",
+        edition: "3rd Edition",
+        category: "Python"
+      },
+      {
+        id: "csharp-nutshell",
+        file: "C# 12 in a Nutshell.pdf",
+        title: "C# 12 in a Nutshell",
+        edition: "C# 12",
+        category: "C#"
+      },
+      {
+        id: "csharp-depth",
+        file: "C# in Depth 4th Edition.pdf",
+        title: "C# in Depth",
+        edition: "4th Edition",
+        category: "C#"
+      },
+      {
+        id: "cpp-concurrency",
+        file: "C++ Concurrency in Action 2nd Edition.pdf",
+        title: "C++ Concurrency in Action",
+        edition: "2nd Edition",
+        category: "C++"
+      },
+      {
+        id: "css-definitive",
+        file: "CSS The Definitive Guide 5th Edition.pdf",
+        title: "CSS: The Definitive Guide",
+        edition: "5th Edition",
+        category: "Web Development"
+      },
+      {
+        id: "django-professionals",
+        file: "Django for Professionals 4.0.pdf",
+        title: "Django for Professionals",
+        edition: "4.0",
+        category: "Web Development"
+      },
+      {
+        id: "effective-modern-cpp",
+        file: "Effective Modern C++ 1st Edition.pdf",
+        title: "Effective Modern C++",
+        edition: "1st Edition",
+        category: "C++"
+      },
+      {
+        id: "effective-python",
+        file: "Effective Python 90 Specific Ways to Write Better Python.pdf",
+        title: "Effective Python: 90 Specific Ways to Write Better Python",
+        edition: "90 Specific Ways",
+        category: "Python"
+      },
+      {
+        id: "eloquent-js",
+        file: "Eloquent JavaScript 4th Edition.pdf",
+        title: "Eloquent JavaScript",
+        edition: "4th Edition",
+        category: "JavaScript"
+      },
+      {
+        id: "every-layout",
+        file: "Every Layout.pdf",
+        title: "Every Layout",
+        edition: "Reference book",
+        category: "Web Development"
+      },
+      {
+        id: "fluent-python",
+        file: "Fluent Python 2nd Edition.pdf",
+        title: "Fluent Python",
+        edition: "2nd Edition",
+        category: "Python"
+      },
+      {
+        id: "hands-on-ml",
+        file: "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow 3rd Edition.pdf",
+        title: "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",
+        edition: "3rd Edition",
+        category: "AI & ML"
+      },
+      {
+        id: "learning-web-design",
+        file: "Learning Web Design 6th.pdf",
+        title: "Learning Web Design",
+        edition: "6th Edition",
+        category: "Web Development"
+      },
+      {
+        id: "mastering-python-security",
+        file: "Mastering Python for Networking and Security 2 Edition.pdf",
+        title: "Mastering Python for Networking and Security",
+        edition: "2nd Edition",
+        category: "Python"
+      },
+      {
+        id: "cpp-practice",
+        file: "Principles and Practice Using C++ 3rd Edition.pdf",
+        title: "Principles and Practice Using C++",
+        edition: "3rd Edition",
+        category: "C++"
+      },
+      {
+        id: "python-crash-course",
+        file: "Python Crash Course 3rd Edition.pdf",
+        title: "Python Crash Course",
+        edition: "3rd Edition",
+        category: "Python"
+      },
+      {
+        id: "web-hackers-handbook",
+        file: "The Web Application Hacker's Handbook 2nd Edition.pdf",
+        title: "The Web Application Hacker's Handbook",
+        edition: "2nd Edition",
+        category: "Cybersecurity"
+      },
+      {
+        id: "you-dont-know-js",
+        file: "You Don't Know JS Yet 2nd Edition.pdf",
+        title: "You Don't Know JS Yet",
+        edition: "2nd Edition",
+        category: "JavaScript"
+      }
+    ];
+
+    // ============================================
+    const bookSearchIndex = createBookSearchIndex(BOOKS, book => bookTitle(book, "ar"));
+
+    // PDF STATE
+    // ============================================
+
+    const bookCoverCache = new Map(BOOKS.map(book => [book.id, "book-covers/" + book.id + ".webp"]));
+    const coverLoadErrors = new Map();
+
+    const bookReader = document.getElementById("bookReader");
+    const bookReaderFrame = document.getElementById("bookReaderFrame");
+    const readerBookName = document.getElementById("readerBookName");
+    const readerNewTab = document.getElementById("readerNewTab");
+    const closeBookReaderButton = document.getElementById("closeBookReader");
+
+    let lastFocusedBook = null;
+
+    // ============================================
+    // PDF.JS LOADER
+    // ============================================
+
+    // ============================================
+    // LIBRARY INTERFACE
+    // ============================================
+
+    function renderLibraryPanel() {
+      pageContent.innerHTML = `
+        <div class="library-page">
+          <section class="library-hero">
+            <div class="library-hero-copy" data-watermark="${w("Books")}">
+              <p class="eyebrow">${workspaceIcon("book")} ${w("INFINITE LEARNING")}</p>
+              <h1 class="page-heading">${w("Explore the library")}</h1>
+              <p class="page-description">${w("Discover technical books on programming, web development, and AI.")}</p>
+              <form class="library-hero-search" role="search">
+                <label class="library-hero-input">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+                  <input id="bookSearch" type="search" placeholder="${w("Search titles, topics, or editions...")}"
+                    autocomplete="off" aria-label="${w("Search books")}">
+                </label>
+                <button type="submit">${w("Search")}</button>
+              </form>
+            </div>
+            <div class="library-hero-mobile-art" aria-hidden="true"></div>
+          </section>
+
+          <div class="library-collection-heading" id="libraryCollection" tabindex="-1">
+            <div>
+              <p class="design-eyebrow">${w("YOUR TECHNICAL COLLECTION")}</p>
+              <h2>${w("Book collection")}</h2>
+            </div>
+            <select
+              class="library-category"
+              id="bookCategory"
+              aria-label="${w("Filter books by category")}"
+            >
+              <option value="all">${w("All categories")}</option>
+              <option value="Python">Python</option>
+              <option value="C#">C#</option>
+              <option value="C++">C++</option>
+              <option value="Web Development">${w("Web Development")}</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="AI & ML">${w("AI & ML")}</option>
+              <option value="Cybersecurity">${w("Cybersecurity")}</option>
+            </select>
+          </div>
+
+          <div class="library-summary">
+            <span id="bookCount" role="status" aria-atomic="true"></span>
+            <span id="coverPreloadStatus" role="status">
+              ${w("Preparing book covers in the background…")}
+            </span>
+          </div>
+
+          <div class="book-grid" id="bookGrid"></div>
+        </div>
+      `;
+
+      const searchInput = document.getElementById("bookSearch");
+      const categorySelect = document.getElementById("bookCategory");
+      const grid = document.getElementById("bookGrid");
+      let lastResults = null;
+      let pendingRefresh = 0;
+
+      const refresh = () => {
+        if (pendingRefresh) cancelAnimationFrame(pendingRefresh);
+        pendingRefresh = 0;
+        const filtered = searchBookIndex(bookSearchIndex, searchInput.value, categorySelect.value);
+        const signature = filtered.map(book => book.id).join("|");
+        if (signature === lastResults) return;
+        lastResults = signature;
+
+        const count = document.getElementById("bookCount");
+        count.textContent = workspaceLanguage === "ar"
+          ? `عرض ${filtered.length} من ${BOOKS.length} كتابًا`
+          : `Showing ${filtered.length} of ${BOOKS.length} books`;
+
+        renderBookCards(filtered);
+      };
+
+      const scheduleRefresh = () => {
+        if (!pendingRefresh) pendingRefresh = requestAnimationFrame(refresh);
+      };
+      searchInput.addEventListener("input", event => {
+        if (!event.isComposing) scheduleRefresh();
+      });
+      searchInput.addEventListener("compositionend", scheduleRefresh);
+      searchInput.addEventListener("search", scheduleRefresh);
+      categorySelect.addEventListener("change", refresh);
+      grid.addEventListener("click", event => {
+        if (!event.target.closest("[data-clear-book-search]")) return;
+        searchInput.value = "";
+        categorySelect.value = "all";
+        refresh();
+        searchInput.focus();
+      });
+      pageContent.querySelector(".library-hero-search").addEventListener("submit", event => {
+        event.preventDefault();
+        refresh();
+        const collection = document.getElementById("libraryCollection");
+        collection.scrollIntoView({ behavior:"smooth", block:"start" });
+        collection.focus({ preventScroll:true });
+      });
+
+      refresh();
+      updateCoverPreloadStatus();
+    }
+
+    // ============================================
+    // BOOK CARDS
+    // ============================================
+
+    function renderBookCards(books) {
+      const grid = document.getElementById("bookGrid");
+
+      if (!grid) return;
+
+      if (!books.length) {
+        grid.innerHTML = `
+          <div class="library-empty">
+            <p>${w("No books match your search.")}</p>
+            <button type="button" data-clear-book-search>${w("Clear search and filters")}</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = books.map(book => `
+        <button
+          class="book-card"
+          type="button"
+          data-book-id="${book.id}"
+          aria-label="${workspaceLanguage === "ar" ? "ابحث عن " : "Find "}${bookTitle(book)}"
+        >
+          <span class="book-cover-frame">
+            ${bookCoverArtwork(book)}
+
+            <img
+              class="book-cover-canvas"
+              data-cover-id="${book.id}"
+              src="book-covers/${book.id}.webp"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              aria-hidden="true"
+            >
+
+            <span
+              class="book-cover-state"
+              data-cover-state="${book.id}"
+            >${coverLoadErrors.has(book.id)
+              ? w("Cover unavailable. Check the PDF file.")
+              : w("Preparing cover…")}</span>
+
+            <span class="book-edition">${workspaceEdition(book.edition, workspaceLanguage)}</span>
+
+          </span>
+
+          <span class="book-card-info">
+            <span class="book-category">${w(book.category)}</span>
+            <span class="book-title">${bookTitle(book)}</span>
+            <span class="book-edition-text">${workspaceEdition(book.edition, workspaceLanguage)}</span>
+            <span class="book-open-label">
+              ${workspaceLanguage === "ar" ? "ابحث عن الكتاب" : "Find book"}
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h13M13 6l6 6-6 6"/>
+              </svg>
+            </span>
+          </span>
+
+        </button>
+      `).join("");
+
+      books.forEach(book => {
+        const canvas = grid.querySelector(
+          `[data-cover-id="${book.id}"]`
+        );
+
+        if (!canvas) return;
+
+        const cachedCover = bookCoverCache.get(book.id);
+
+        if (cachedCover) {
+          paintBookCover(book, canvas, cachedCover);
+        } else if (!coverLoadErrors.has(book.id)) {
+          queueBookCover(book);
+        }
+      });
+
+      updateCoverPreloadStatus();
+    }
+
+    // ============================================
+    // COVER RENDERING AND CACHE
+    // ============================================
+
+    function paintBookCover(book, image, url) {
+      if (!image || !image.isConnected || image.dataset.loadedUrl === url) return;
+      image.dataset.loadedUrl = url;
+      image.onload = () => {
+        image.closest(".book-cover-frame")?.classList.add("has-cover");
+        document.querySelector('[data-cover-state="' + book.id + '"]')?.classList.add("is-hidden");
+      };
+      image.onerror = () => {
+        coverLoadErrors.set(book.id, true);
+        image.style.visibility = "hidden";
+        updateCoverPreloadStatus();
+      };
+      if (image.getAttribute("src") !== url) image.src = url;
+      if (image.complete && image.naturalWidth) image.onload();
+    }
+
+    function queueBookCover(book) {
+      const url = "book-covers/" + book.id + ".webp";
+      bookCoverCache.set(book.id, url);
+      document.querySelectorAll('[data-cover-id="' + book.id + '"]').forEach(image => paintBookCover(book, image, url));
+    }
+
+    // ============================================
+    // COVER PRELOAD STATUS
+    // ============================================
+
+    function updateCoverPreloadStatus() {
+      const status = document.getElementById("coverPreloadStatus");
+
+      if (!status) return;
+
+      const ready = bookCoverCache.size;
+      const failed = coverLoadErrors.size;
+      const pending = BOOKS.length - ready - failed;
+
+      if (ready === BOOKS.length) {
+        status.textContent = workspaceLanguage === "ar"
+          ? `أغلفة الكتب جاهزة: ${BOOKS.length}` : `All ${BOOKS.length} covers are ready`;
+      } else if (pending > 0) {
+        status.textContent = workspaceLanguage === "ar"
+          ? `الأغلفة الجاهزة ${ready} من ${BOOKS.length} · جارٍ التحميل في الخلفية`
+          : `${ready} of ${BOOKS.length} covers ready · loading in background`;
+      } else if (failed > 0) {
+        status.textContent = failed === BOOKS.length
+          ? w("Illustrated previews · PDF covers unavailable")
+          : workspaceLanguage === "ar"
+            ? `الأغلفة الجاهزة ${ready} · معاينات بديلة ${failed}`
+            : `${ready} covers ready · ${failed} illustrated previews`;
+      }
+    }
+
+    // ============================================
+    // PDF READER
+    // ============================================
+
+    function openBook(bookId) {
+      const book = BOOKS.find(item => item.id === bookId);
+
+      if (!book || !bookReader) return;
+
+
+      const url = "https://books.google.com/books?q=" + encodeURIComponent(book.title);
+      lastFocusedBook = document.activeElement;
+      readerBookName.textContent = bookTitle(book);
+      readerNewTab.href = url;
+      readerNewTab.textContent = workspaceLanguage === "ar" ? "ابحث عن الكتاب ↗" : "Find book ↗";
+      const message = workspaceLanguage === "ar"
+        ? "النسخة العامة تعرض فهرس الكتب. لقراءة الكتاب، ابحث عن نسخة متاحة لدى الناشر أو المكتبة."
+        : "This public edition includes the book catalog. Find an available copy through the publisher or a library.";
+      bookReaderFrame.srcdoc = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="font:18px system-ui;padding:8%;line-height:1.7;color:#334155">' + message + '</body>';
+      bookReader.hidden = false;
+      document.body.style.overflow = "hidden";
+      closeBookReaderButton.focus();
+    }
+
+    function closeBookReader() {
+      if (!bookReader || bookReader.hidden) return;
+
+      bookReader.hidden = true;
+
+      bookReaderFrame.removeAttribute("srcdoc");
+      bookReaderFrame.src = "about:blank";
+
+      document.body.style.overflow = "";
+
+      if (
+        lastFocusedBook &&
+        typeof lastFocusedBook.focus === "function"
+      ) {
+        lastFocusedBook.focus();
+      }
+    }
+
+    // ============================================
+    // HOME AND OTHER PAGES
+    // ============================================
+
+    const pageViews = {
+      home: { title: "Home" },
+      about: { title: "About" },
+
+      library: {
+        title: "Library",
+        eyebrow: "YOUR RESOURCES",
+        heading: "Library",
+        description:
+          "Browse your technical bookshelf. Open any title to read the original PDF right here."
+      },
+
+      settings: {
+        title: "Settings",
+        eyebrow: "WORKSPACE PREFERENCES",
+        heading: "Settings",
+        description:
+          "Adjust the appearance of your INFINITE LEARNING workspace."
+      }
+    };
+
+    // ============================================
+    // ICONS
+    // ============================================
+
+    // ============================================
+    // RENDER PAGES
+    // ============================================
+
+    function renderPage(page) {
+      const view = pageViews[page] || pageViews.home;
+
+      pageTitle.textContent = w(view.title);
+      if (page === "home") {
+        renderHomeDashboard(pageContent, BOOKS, bookTitle);
+        return;
+      }
+      if (page === "about") {
+        renderWorkspaceAbout(pageContent, workspaceLanguage);
+        return;
+      }
+
+      const settings = page === "settings" ? `
+        <div class="settings-card settings-preferences">
+          <section class="settings-section">
+            <div class="settings-row">
+              <div class="settings-copy">
+                <h3>${w("Appearance")}</h3>
+                <p>${w("Choose the theme used across INFINITE LEARNING and M.AI.")}</p>
+              </div>
+
+              <div class="theme-picker" role="group" aria-label="${w("Color theme")}">
+                <button
+                  class="theme-choice"
+                  type="button"
+                  data-theme-choice="light"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3.7"/>
+                    <path d="M12 2.5v2M12 19.5v2M4.8 4.8l1.4 1.4m11.6 11.6 1.4 1.4M2.5 12h2m15 0h2M4.8 19.2l1.4-1.4M17.8 6.2l1.4-1.4"/>
+                  </svg>
+                  ${w("Light")}
+                </button>
+
+                <button
+                  class="theme-choice"
+                  type="button"
+                  data-theme-choice="dark"
+                  aria-pressed="true"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.3 15.1A8.6 8.6 0 0 1 8.9 3.7 8.8 8.8 0 1 0 20.3 15.1Z"/>
+                  </svg>
+                  ${w("Dark")}
+                </button>
+              </div>
+            </div>
+            <p class="settings-section-note" id="themeNote"></p>
+          </section>
+          <div class="settings-divider"></div>
+          <section class="settings-section">
+            <div class="settings-row">
+              <div class="settings-copy">
+                <h3>${w("Language")}</h3>
+                <p>${w("Choose the language used across the website.")}</p>
+              </div>
+              <div class="language-picker" role="group" aria-label="${w("Language")}">
+                <button class="language-choice" type="button" data-language-choice="en" lang="en">English</button>
+                <button class="language-choice" type="button" data-language-choice="ar" lang="ar">العربية</button>
+              </div>
+            </div>
+            <p class="settings-section-note" id="languageNote"></p>
+          </section>
+        </div>
+      ` : "";
+
+      pageContent.innerHTML = `
+        <div class="page-intro">
+          <p class="eyebrow">${w(view.eyebrow)}</p>
+          <h1 class="page-heading">${w(view.heading)}</h1>
+          <p class="page-description">${w(view.description)}</p>
+        </div>
+
+
+        ${settings}
+      `;
+
+      if (page === "library") {
+        renderLibraryPanel();
+        return;
+      }
+
+      syncThemeChoices();
+      syncLanguageChoices();
+    }
+
+    // ============================================
+    // THEME
+    // ============================================
+
+    function syncThemeChoices() {
+      const current =
+        document.documentElement.dataset.theme || "dark";
+
+      document.querySelectorAll("[data-theme-choice]").forEach(button => {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.themeChoice === current)
+        );
+      });
+
+      const note = document.getElementById("themeNote");
+
+      if (note) {
+        note.textContent = w(current === "light" ? "Light appearance is active." : "Dark appearance is active.");
+      }
+    }
+
+    function syncLanguageChoices() {
+      const current = workspaceLanguage;
+
+      document.querySelectorAll("[data-language-choice]").forEach(button => {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.languageChoice === current)
+        );
+      });
+
+      const note = document.getElementById("languageNote");
+      if (note) {
+        note.textContent = current === "ar"
+          ? w("Arabic is active across the website.")
+          : w("English is active across the website.");
+      }
+    }
+
+    function setLanguage(language) {
+      const nextLanguage = language === "ar" ? "ar" : "en";
+
+      try {
+        localStorage.setItem(LANGUAGE_KEY, nextLanguage);
+      } catch {}
+
+      applyWorkspaceLanguage(nextLanguage);
+      if (currentPage !== "mai") renderPage(currentPage);
+      document.querySelector(`[data-language-choice="${nextLanguage}"]`)?.focus();
+      sendLanguageToMai();
+    }
+
+    function sendLanguageToMai() {
+      if (!maiFrame?.contentWindow) return;
+
+      const language = workspaceLanguage;
+
+      try {
+        maiFrame.contentWindow.postMessage(
+          {
+            type: "INFINITE_LEARNING_LANGUAGE",
+            language
+          },
+          "*"
+        );
+      } catch (error) {
+        console.warn("Language sync will retry when M.AI finishes loading:", error);
+      }
+    }
+
+    function setTheme(theme) {
+      const nextTheme =
+        theme === "light" ? "light" : "dark";
+
+      document.documentElement.dataset.theme = nextTheme;
+
+      try {
+        localStorage.setItem(THEME_KEY, nextTheme);
+      } catch {}
+
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute(
+          "content",
+          nextTheme === "light" ? "#eef4ff" : "#263047"
+        );
+
+      syncThemeChoices();
+      sendThemeToMai();
+    }
+
+    function sendThemeToMai() {
+      if (!maiFrame?.contentWindow) return;
+
+      const theme =
+        document.documentElement.dataset.theme || "dark";
+
+      try {
+        maiFrame.contentWindow.postMessage(
+          {
+            type: "INFINITE_LEARNING_THEME",
+            theme
+          },
+          "*"
+        );
+      } catch (error) {
+        console.warn(
+          "Theme sync will retry when M.AI finishes loading:",
+          error
+        );
+      }
+    }
+
+    // ============================================
+    // NAVIGATION
+    // ============================================
+
+    function navigateTo(page) {
+      const target = page === "mai"
+        ? "mai"
+        : (pageViews[page] ? page : "home");
+      currentPage = target;
+      document.body.dataset.page = target;
+
+      navItems.forEach(item => {
+        item.classList.toggle(
+          "active",
+          item.dataset.page === target
+        );
+      });
+
+      const isMai = target === "mai";
+
+      maiStage.hidden = !isMai;
+      pageContent.hidden = isMai;
+
+      document.querySelector(".topbar").hidden = isMai;
+
+      if (isMai) {
+        if (!maiInitialized) {
+          loadMai();
+        }
+        pageTitle.textContent = "M.AI";
+        requestAnimationFrame(() => {
+          sendThemeToMai();
+          sendLanguageToMai();
+        });
+      } else {
+        renderPage(target);
+      }
+      sendMaiActivity();
+    }
+
+    function sendMaiActivity() {
+      if (maiInitialized) {
+        maiFrame.contentWindow?.postMessage({
+          type:"INFINITE_LEARNING_ACTIVE", active:currentPage === "mai"
+        }, "*");
+      }
+    }
+
+    // ============================================
+    // SIDEBAR
+    // ============================================
+
+    function isMobile() {
+      return window.matchMedia("(max-width: 700px)").matches;
+    }
+
+    function updateSidebarLabels() {
+      const closed = isMobile()
+        ? !app.classList.contains("mobile-open")
+        : app.classList.contains("collapsed");
+
+      const label = w(closed ? "Show sidebar" : "Hide sidebar");
+
+      toggleSidebar.setAttribute("aria-label", label);
+      toggleSidebar.title = label;
+
+      restoreSidebar.setAttribute("aria-label", w("Show sidebar"));
+      restoreSidebar.title = w("Show sidebar");
+    }
+
+    function closeSidebar() {
+      if (isMobile()) {
+        app.classList.remove("mobile-open");
+      } else {
+        app.classList.add("collapsed");
+      }
+
+      updateSidebarLabels();
+    }
+
+    function openSidebar() {
+      if (isMobile()) {
+        app.classList.add("mobile-open");
+      } else {
+        app.classList.remove("collapsed");
+      }
+
+      updateSidebarLabels();
+    }
+
+    // ============================================
+    // EVENT HANDLERS
+    // ============================================
+
+    app.addEventListener("click", event => {
+      const target =
+        event.target instanceof Element
+          ? event.target
+          : event.target.parentElement;
+
+      if (!target) return;
+
+      const pageButton = target.closest("[data-page]");
+
+      if (
+        pageButton &&
+        app.contains(pageButton) &&
+        !pageButton.closest("#maiStage")
+      ) {
+        event.preventDefault();
+
+        navigateTo(pageButton.dataset.page);
+
+        if (
+          isMobile() &&
+          pageButton.closest(".sidebar")
+        ) {
+          closeSidebar();
+        }
+
+        return;
+      }
+
+      const bookButton = target.closest("[data-book-id]");
+
+      if (
+        bookButton &&
+        pageContent.contains(bookButton)
+      ) {
+        event.preventDefault();
+        openBook(bookButton.dataset.bookId);
+        return;
+      }
+
+      const themeButton = target.closest("[data-theme-choice]");
+
+      if (
+        themeButton &&
+        pageContent.contains(themeButton)
+      ) {
+        event.preventDefault();
+        setTheme(themeButton.dataset.themeChoice);
+      }
+
+      const languageButton = target.closest("[data-language-choice]");
+
+      if (
+        languageButton &&
+        pageContent.contains(languageButton)
+      ) {
+        event.preventDefault();
+        setLanguage(languageButton.dataset.languageChoice);
+      }
+    });
+
+    // PDF READER CONTROLS
+
+    closeBookReaderButton.addEventListener(
+      "click",
+      closeBookReader
+    );
+
+    bookReader.addEventListener("click", event => {
+      if (event.target === bookReader) {
+        closeBookReader();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (
+        event.key === "Escape" &&
+        !bookReader.hidden
+      ) {
+        closeBookReader();
+      }
+    });
+
+    // SIDEBAR CONTROLS
+
+    toggleSidebar.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      closeSidebar();
+    });
+
+    restoreSidebar.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      openSidebar();
+    });
+
+    window.addEventListener("resize", updateSidebarLabels);
+
+    // HIDE SCROLLBARS INSIDE M.AI IFRAME
+
+    function hideMaiScrollbars() {
+      try {
+        const frameDocument = maiFrame.contentDocument;
+
+        if (!frameDocument || !frameDocument.head) return;
+
+        let style = frameDocument.getElementById(
+          "infinite-learning-hide-scrollbars"
+        );
+
+        if (!style) {
+          style = frameDocument.createElement("style");
+          style.id = "infinite-learning-hide-scrollbars";
+          frameDocument.head.appendChild(style);
+        }
+
+        style.textContent = `
+          html, body, * {
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
+          }
+
+          *::-webkit-scrollbar {
+            width: 0 !important;
+            height: 0 !important;
+            display: none !important;
+          }
+        `;
+
+      } catch (error) {
+        console.warn(
+          "Could not apply scrollbar styling inside M.AI:",
+          error
+        );
+      }
+    }
+
+    // M.AI THEME SYNCHRONIZATION
+
+    maiFrame.addEventListener("load", () => {
+      if (!maiInitialized) return;
+      if (!maiFrame.contentDocument?.querySelector("#promptInput")) return;
+      clearTimeout(maiLoadTimer);
+      maiLoading.hidden = true;
+      sendMaiActivity();
+      hideMaiScrollbars();
+      sendThemeToMai();
+      sendLanguageToMai();
+    });
+
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+
+    let savedTheme = "dark";
+
+    try {
+      const stored = localStorage.getItem(THEME_KEY);
+
+      if (stored === "light" || stored === "dark") {
+        savedTheme = stored;
+      }
+    } catch {}
+
+    document.documentElement.dataset.theme = savedTheme;
+
+    let savedLanguage = "en";
+    try {
+      savedLanguage = localStorage.getItem(LANGUAGE_KEY) === "ar" ? "ar" : "en";
+    } catch {}
+
+    applyWorkspaceLanguage(savedLanguage);
+    navigateTo("home");
+    setTheme(savedTheme);
+    syncLanguageChoices();
+
+    // Start preloading all 18 PDF first pages as soon as the site opens.
+    // Only two PDFs are processed simultaneously.
+
+  </script>
+</body>
+</html>
