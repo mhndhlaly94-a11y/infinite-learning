@@ -1,4 +1,11 @@
 const WORKSPACE_AR = {
+  "Library filters": "تصفية المكتبة",
+  "Category": "التصنيف",
+  "Sort by": "الترتيب حسب",
+  "Recommended": "الترتيب الافتراضي",
+  "Title A–Z": "العنوان من أ إلى ي",
+  "Title Z–A": "العنوان من ي إلى أ",
+  "Reset filters": "إعادة ضبط التصفية",
   "INFINITE LEARNING": "التعلم بلا حدود",
   "Home": "الرئيسية",
   "Library": "المكتبة",

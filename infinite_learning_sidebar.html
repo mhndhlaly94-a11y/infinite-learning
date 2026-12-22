@@ -1301,7 +1301,7 @@
       :root[dir="rtl"] .app.mobile-open .sidebar { transform: translateX(0); }
     }
   </style>
-<link rel="stylesheet" href="workspace-design.css?v=8">
+<link rel="stylesheet" href="workspace-design.css?v=9">
 <link rel="stylesheet" href="workspace-motion.css?v=3">
 </head>
 
@@ -1527,9 +1527,10 @@
 
   </div>
 
-  <script src="workspace-i18n.js?v=5"></script>
+  <script src="workspace-i18n.js?v=6"></script>
   <script src="workspace-search.js?v=3"></script>
   <script src="workspace-design.js?v=7"></script>
+  <script src="workspace-library.js?v=1"></script>
   <script src="workspace-about.js"></script>
   <script>
     const app = document.getElementById("app");
@@ -1757,108 +1758,6 @@
     // ============================================
     // LIBRARY INTERFACE
     // ============================================
-
-    function renderLibraryPanel() {
-      pageContent.innerHTML = `
-        <div class="library-page">
-          <section class="library-hero">
-            <div class="library-hero-copy" data-watermark="${w("Books")}">
-              <p class="eyebrow">${workspaceIcon("book")} ${w("INFINITE LEARNING")}</p>
-              <h1 class="page-heading">${w("Explore the library")}</h1>
-              <p class="page-description">${w("Discover technical books on programming, web development, and AI.")}</p>
-              <form class="library-hero-search" role="search">
-                <label class="library-hero-input">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
-                  <input id="bookSearch" type="search" placeholder="${w("Search titles, topics, or editions...")}"
-                    autocomplete="off" aria-label="${w("Search books")}">
-                </label>
-                <button type="submit">${w("Search")}</button>
-              </form>
-            </div>
-            <div class="library-hero-mobile-art" aria-hidden="true"></div>
-          </section>
-
-          <div class="library-collection-heading" id="libraryCollection" tabindex="-1">
-            <div>
-              <p class="design-eyebrow">${w("YOUR TECHNICAL COLLECTION")}</p>
-              <h2>${w("Book collection")}</h2>
-            </div>
-            <select
-              class="library-category"
-              id="bookCategory"
-              aria-label="${w("Filter books by category")}"
-            >
-              <option value="all">${w("All categories")}</option>
-              <option value="Python">Python</option>
-              <option value="C#">C#</option>
-              <option value="C++">C++</option>
-              <option value="Web Development">${w("Web Development")}</option>
-              <option value="JavaScript">JavaScript</option>
-              <option value="AI & ML">${w("AI & ML")}</option>
-              <option value="Cybersecurity">${w("Cybersecurity")}</option>
-            </select>
-          </div>
-
-          <div class="library-summary">
-            <span id="bookCount" role="status" aria-atomic="true"></span>
-            <span id="coverPreloadStatus" role="status">
-              ${w("Preparing book covers in the background…")}
-            </span>
-          </div>
-
-          <div class="book-grid" id="bookGrid"></div>
-        </div>
-      `;
-
-      const searchInput = document.getElementById("bookSearch");
-      const categorySelect = document.getElementById("bookCategory");
-      const grid = document.getElementById("bookGrid");
-      let lastResults = null;
-      let pendingRefresh = 0;
-
-      const refresh = () => {
-        if (pendingRefresh) cancelAnimationFrame(pendingRefresh);
-        pendingRefresh = 0;
-        const filtered = searchBookIndex(bookSearchIndex, searchInput.value, categorySelect.value);
-        const signature = filtered.map(book => book.id).join("|");
-        if (signature === lastResults) return;
-        lastResults = signature;
-
-        const count = document.getElementById("bookCount");
-        count.textContent = workspaceLanguage === "ar"
-          ? `عرض ${filtered.length} من ${BOOKS.length} كتابًا`
-          : `Showing ${filtered.length} of ${BOOKS.length} books`;
-
-        renderBookCards(filtered);
-      };
-
-      const scheduleRefresh = () => {
-        if (!pendingRefresh) pendingRefresh = requestAnimationFrame(refresh);
-      };
-      searchInput.addEventListener("input", event => {
-        if (!event.isComposing) scheduleRefresh();
-      });
-      searchInput.addEventListener("compositionend", scheduleRefresh);
-      searchInput.addEventListener("search", scheduleRefresh);
-      categorySelect.addEventListener("change", refresh);
-      grid.addEventListener("click", event => {
-        if (!event.target.closest("[data-clear-book-search]")) return;
-        searchInput.value = "";
-        categorySelect.value = "all";
-        refresh();
-        searchInput.focus();
-      });
-      pageContent.querySelector(".library-hero-search").addEventListener("submit", event => {
-        event.preventDefault();
-        refresh();
-        const collection = document.getElementById("libraryCollection");
-        collection.scrollIntoView({ behavior:"smooth", block:"start" });
-        collection.focus({ preventScroll:true });
-      });
-
-      refresh();
-      updateCoverPreloadStatus();
-    }
 
     // ============================================
     // BOOK CARDS
