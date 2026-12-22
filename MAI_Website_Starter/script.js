@@ -46,11 +46,16 @@ const PROMPT_OPTIONS = [
   { en:"Suggest ways to learn Python", ar:"اقترح طرقًا لتعلّم بايثون" }
 ];
 const promptSuggestions = document.querySelector(".prompt-suggestions");
+if (!N8N_WEBHOOK_URL) {
+  document.getElementById("publicModeNotice").hidden = false;
+  for (const control of [input, sendBtn, micBtn, ...document.querySelectorAll(".prompt-suggestion")]) control.disabled = true;
+}
 let currentLanguage = "en";
 function t(key, values = {}) {
   return (UI_TEXT[currentLanguage][key] || UI_TEXT.en[key] || key).replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
 }
 function renderPromptSuggestions(language = currentLanguage) {
+  if (!N8N_WEBHOOK_URL) { if (promptSuggestions) promptSuggestions.hidden = true; return; }
   if (!promptSuggestions) return;
   const shuffled = [...PROMPT_OPTIONS];
   for (let i = shuffled.length - 1; i > 0; i--) {

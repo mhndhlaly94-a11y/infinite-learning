@@ -1302,7 +1302,7 @@
     }
   </style>
 <link rel="stylesheet" href="workspace-design.css?v=6">
-<link rel="stylesheet" href="workspace-editor.css?v=6">
+<link rel="stylesheet" href="workspace-motion.css?v=1">
 </head>
 
 <body>
@@ -1382,12 +1382,6 @@
           <span class="nav-label">Library</span>
         </button>
 
-        <button class="nav-item" type="button" data-page="editor">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"></path>
-          </svg>
-          <span class="nav-label">Code editor</span>
-        </button>
 
         <button class="nav-item" type="button" data-page="mai">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1533,10 +1527,9 @@
 
   </div>
 
-  <script src="workspace-i18n.js?v=4"></script>
+  <script src="workspace-i18n.js?v=5"></script>
   <script src="workspace-search.js?v=3"></script>
-  <script src="workspace-design.js?v=6"></script>
-  <script src="workspace-editor.js?v=8"></script>
+  <script src="workspace-design.js?v=7"></script>
   <script src="workspace-about.js"></script>
   <script>
     const app = document.getElementById("app");
@@ -1562,7 +1555,7 @@
         maiRetry.textContent = workspaceLanguage === "ar" ? "إعادة المحاولة" : "Retry";
         maiRetry.hidden = false;
       }, 12000);
-      maiFrame.src = "MAI_Website_Starter/index.html?v=3";
+      maiFrame.src = "MAI_Website_Starter/index.html?v=4";
     }
     maiRetry.addEventListener("click", loadMai);
     const pageContent = document.getElementById("pageContent");
@@ -1590,7 +1583,7 @@
         const element = document.querySelector(selector);
         if (element) element.textContent = w(label);
       });
-      const pageLabels = { home:"Home", library:"Library", editor:"Code editor", mai:"M.AI", about:"About", settings:"Settings" };
+      const pageLabels = { home:"Home", library:"Library", mai:"M.AI", about:"About", settings:"Settings" };
       navItems.forEach(item => {
         const label = item.querySelector(".nav-label");
         if (label) label.textContent = w(pageLabels[item.dataset.page] || "");
@@ -1610,8 +1603,6 @@
     // ============================================
     // BOOK DATABASE
     // ============================================
-
-    const BOOKS_BASE = "MAI_Website_Starter/Books/";
 
     const BOOKS = [
       {
@@ -1759,10 +1750,6 @@
 
     let lastFocusedBook = null;
 
-    function bookPdfUrl(book) {
-      return BOOKS_BASE + encodeURIComponent(book.file);
-    }
-
     // ============================================
     // PDF.JS LOADER
     // ============================================
@@ -1897,7 +1884,7 @@
           class="book-card"
           type="button"
           data-book-id="${book.id}"
-          aria-label="${workspaceLanguage === "ar" ? "فتح " : "Open "}${bookTitle(book)}"
+          aria-label="${workspaceLanguage === "ar" ? "ابحث عن " : "Find "}${bookTitle(book)}"
         >
           <span class="book-cover-frame">
             ${bookCoverArtwork(book)}
@@ -1928,7 +1915,7 @@
             <span class="book-title">${bookTitle(book)}</span>
             <span class="book-edition-text">${workspaceEdition(book.edition, workspaceLanguage)}</span>
             <span class="book-open-label">
-              ${w("Read book")}
+              ${workspaceLanguage === "ar" ? "ابحث عن الكتاب" : "Find book"}
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h13M13 6l6 6-6 6"/>
               </svg>
@@ -2022,7 +2009,7 @@
       if (!book || !bookReader) return;
 
       
-      const url = "https://books.google.com/books?q=" + encodeURIComponent(bookTitle(book));
+      const url = "https://books.google.com/books?q=" + encodeURIComponent(book.title);
       lastFocusedBook = document.activeElement;
       readerBookName.textContent = bookTitle(book);
       readerNewTab.href = url;
@@ -2033,21 +2020,6 @@
       bookReaderFrame.srcdoc = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="font:18px system-ui;padding:8%;line-height:1.7;color:#334155">' + message + '</body>';
       bookReader.hidden = false;
       document.body.style.overflow = "hidden";
-      closeBookReaderButton.focus();
-      return;
-
-      lastFocusedBook = document.activeElement;
-
-      readerBookName.textContent = bookTitle(book);
-      readerNewTab.href = url;
-
-      bookReaderFrame.src =
-        `${url}#toolbar=1&navpanes=0&view=FitH`;
-
-      bookReader.hidden = false;
-
-      document.body.style.overflow = "hidden";
-
       closeBookReaderButton.focus();
     }
 
@@ -2076,7 +2048,6 @@
     const pageViews = {
       home: { title: "Home" },
       about: { title: "About" },
-      editor: { title: "Code editor" },
 
       library: {
         title: "Library",
@@ -2113,10 +2084,6 @@
       }
       if (page === "about") {
         renderWorkspaceAbout(pageContent, workspaceLanguage);
-        return;
-      }
-      if (page === "editor") {
-        renderWorkspaceEditor(pageContent);
         return;
       }
 
@@ -2317,7 +2284,6 @@
       const target = page === "mai"
         ? "mai"
         : (pageViews[page] ? page : "home");
-      if (currentPage === "editor" && target !== "editor") disposeWorkspaceEditor();
       currentPage = target;
       document.body.dataset.page = target;
 

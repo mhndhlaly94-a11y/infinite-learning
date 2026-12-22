@@ -1,0 +1,38 @@
+/* Small, responsive transitions shared by the workspace and M.AI. */
+:where(button, summary) {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(button, summary, a):focus-visible {
+  outline: 2px solid #789cff;
+  outline-offset: 3px;
+}
+:where(button:not(:disabled)) {
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(.2,.75,.25,1);
+}
+:where(button:not(:disabled)):active { scale: .97; }
+.nav-item, .workspace-tool, .home-book, .book-card, .design-link,
+.library-hero-search button, .icon-button, .send-button, .prompt-suggestion {
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease,
+    box-shadow 200ms ease, transform 200ms cubic-bezier(.2,.75,.25,1), scale 120ms ease;
+}
+.nav-item svg, .tool-chevron, .home-book > .workspace-icon, .design-link .workspace-icon {
+  transition: transform 220ms cubic-bezier(.2,.75,.25,1), color 180ms ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .nav-item:hover svg { transform: scale(1.08); }
+  .workspace-tool:hover .tool-chevron, .home-book:hover > .workspace-icon,
+  .design-link:hover .workspace-icon { transform: translateX(3px); }
+  [dir="rtl"] .workspace-tool:hover .tool-chevron, [dir="rtl"] .home-book:hover > .workspace-icon,
+  [dir="rtl"] .design-link:hover .workspace-icon { transform: translateX(-3px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  :where(button, summary, a), .nav-item svg, .tool-chevron, .home-book > .workspace-icon,
+  .design-link .workspace-icon {
+    transition: none !important;
+    animation: none !important;
+    scale: none !important;
+  }
+  .nav-item:hover svg, .workspace-tool:hover .tool-chevron, .home-book:hover > .workspace-icon,
+  .design-link:hover .workspace-icon { transform: none !important; }
+}
