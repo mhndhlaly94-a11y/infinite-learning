@@ -1925,8 +1925,11 @@
 
       bookReader.hidden = true;
 
-      bookReaderFrame.removeAttribute("srcdoc");
-      bookReaderFrame.src = "about:blank";
+      const freshFrame = bookReaderFrame.cloneNode(false);
+      freshFrame.removeAttribute("src");
+      freshFrame.removeAttribute("srcdoc");
+      bookReaderFrame.replaceWith(freshFrame);
+      bookReaderFrame = freshFrame;
 
       document.body.style.overflow = "";
 
@@ -2441,7 +2444,7 @@
     } catch {}
 
     applyWorkspaceLanguage(savedLanguage);
-    navigateTo("home");
+    startWorkspaceRouting();
     setTheme(savedTheme);
     syncLanguageChoices();
 
