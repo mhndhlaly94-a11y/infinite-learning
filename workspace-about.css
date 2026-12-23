@@ -1,0 +1,109 @@
+.il-about {
+  max-width:1100px;
+  margin-inline:auto;
+  display:grid;
+  gap:20px;
+  color:var(--text);
+}
+.il-about-hero {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding:clamp(26px,4vw,54px);
+  border:1px solid #8297d95c;
+  border-radius:24px;
+  color:#f4f7ff;
+  background:radial-gradient(ellipse at 90% 20%,#657fc06b,transparent 54%),linear-gradient(120deg,#18243d,#303e70);
+}
+.il-about-hero > div:first-child { position:relative; z-index:1; max-width:680px; }
+.il-about-label {
+  margin:0 0 9px;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.il-about-hero .il-about-label { color:#c6d7ff; }
+.il-about-hero h1 {
+  margin:0;
+  font-size:clamp(28px,4vw,48px);
+  line-height:1.16;
+  letter-spacing:-.035em;
+}
+.il-about-intro { margin:12px 0 0; color:#d3def3; font-size:clamp(15px,1.5vw,19px); line-height:1.65; }
+.il-about-symbol {
+  flex:0 0 clamp(66px,13vw,150px);
+  display:grid;
+  place-items:center;
+  aspect-ratio:1;
+  border:1px solid #b4c7ff45;
+  border-radius:30%;
+  background:#a8bcff12;
+  color:#c9d8ff;
+}
+.il-about-symbol svg { width:65%; height:65%; }
+.il-about-overview, .il-about-features {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.il-about-section {
+  min-width:0;
+  padding:clamp(20px,2.6vw,34px);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+}
+.il-about-section h2 { margin:0 0 14px; font-size:clamp(21px,2.2vw,29px); line-height:1.3; }
+.il-about-section p:not(.il-about-label), .il-about-feature p {
+  margin:0 0 12px;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.8;
+}
+.il-about-section p:last-child, .il-about-feature p:last-child { margin-bottom:0; }
+.il-about-feature {
+  padding:17px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:var(--bg);
+}
+.il-about-feature h3 { margin:0 0 6px; font-size:16px; }
+.il-about-link {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:8px;
+  padding:9px 13px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--bg);
+  color:var(--text);
+  font-size:14px;
+  font-weight:650;
+  text-decoration:none;
+  transition:background .18s ease,border-color .18s ease;
+}
+.il-about-link:hover { border-color:var(--muted); background:var(--surface-raised); }
+.il-about-link:focus-visible { outline:2px solid #789cff; outline-offset:3px; }
+.il-about-link svg { width:17px; height:17px; }
+.il-about-footer { padding:10px 0 18px; text-align:center; color:var(--muted); font-weight:600; }
+:root[dir="rtl"] .il-about h1 { letter-spacing:normal; }
+@media (max-width:850px) {
+  .il-about-overview { grid-template-columns:1fr; }
+}
+@media (max-width:580px) {
+  .il-about { gap:12px; }
+  .il-about-hero { padding:22px; gap:12px; border-radius:17px; }
+  .il-about-symbol { flex-basis:48px; }
+  .il-about-features { grid-template-columns:1fr; gap:10px; }
+  .il-about-section { padding:18px; border-radius:15px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .il-about-link { transition:none; }
+}

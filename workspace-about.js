@@ -1,85 +1,132 @@
-function renderWorkspaceAbout(container, language) {
-  const heading = language === "ar" ? "حول M.AI" : "About M.AI";
-  const subtitle = language === "ar" ? "المشروع وصاحبه والأفكار وراءه." : "The project and the person behind M.AI.";
-  container.innerHTML = `<div class="workspace-about">
-    <header class="workspace-about-hero">
-      <span class="about-hero-icon">${workspaceIcon("info")}</span>
-      <div><p class="design-eyebrow">${w("INFINITE LEARNING")}</p><h1>${heading}</h1><p>${subtitle}</p></div>
-    </header>
-    <article class="workspace-about-body">${WORKSPACE_ABOUT_MARKUP}</article>
-  </div>`;
-  const headings = {
-    aboutFounder:["About the Founder", "عن المؤسس"],
-    aboutCapabilities:["What M.AI Can Do", "ما الذي يستطيع M.AI فعله؟"],
-    howWorks:["How M.AI Works", "كيف يعمل M.AI"],
-    reasoning:["Intelligent Reasoning", "الاستدلال الذكي"],
-    toolIntegration:["Tool Integration", "تكامل الأدوات"],
-    knowledgeBooks:["Knowledge & Books", "المعرفة والكتب"],
-    programmingLearning:["Programming & Learning", "البرمجة والتعلّم"],
-    voiceInteraction:["Voice Interaction", "التفاعل الصوتي"],
-    technology:["The Technology Behind It", "التقنيات المستخدمة"],
-    futureVision:["Future Vision", "الرؤية المستقبلية"]
-  };
-  const body = container.querySelector(".workspace-about-body");
-  body.querySelectorAll("[data-i18n]").forEach(element => {
-    const pair = headings[element.dataset.i18n];
-    if (pair) element.textContent = pair[language === "ar" ? 1 : 0];
-  });
-  body.querySelectorAll(".about-founder-name, p").forEach((element, index) => {
-    if (language === "ar" && WORKSPACE_ABOUT_TEXT.arOverrides[index]) {
-      element.textContent = WORKSPACE_ABOUT_TEXT.arOverrides[index];
-      element.lang = "ar";
-      element.dir = "rtl";
-    } else if (language === "en" && WORKSPACE_ABOUT_TEXT.en[index]) {
-      element.textContent = WORKSPACE_ABOUT_TEXT.en[index];
-      element.lang = "en";
-      element.dir = "ltr";
-    }
-  });
-}
-
-const WORKSPACE_ABOUT_TEXT = {
-  arOverrides: {
-    0: "محمد عبدالله — المؤسس والمبدع",
-    6: "M.AI — أكثر من مجرد مساعد ذكي.",
-    29: "M.AI مشروع يتطور باستمرار، وهذه جزء من فكرته.",
-    30: "صُنع بدافع الفضول، ويقوده الابتكار.",
-    31: "M.AI — يتطور دائمًا."
+const WORKSPACE_ABOUT = {
+  en: {
+    label:"About", title:"About INFINITE LEARNING",
+    intro:"A free learning platform for exploring technical books, programming, and AI-assisted learning.",
+    platform:"The platform", platformTitle:"Learning with INFINITE LEARNING",
+    platformText:[
+      "INFINITE LEARNING is a free educational platform designed to bring useful learning resources into one clear, accessible workspace. It brings together a technical library and the M.AI project, with an interface that works in Arabic and English.",
+      "The platform is built around a simple idea. Learning should feel approachable, whether you are opening your first programming book, reviewing a concept, or exploring how artificial intelligence can support your work.",
+      "You can browse the collection, search for a topic, filter books by category, and open PDFs in the reader. Light and dark appearance settings help you choose a comfortable reading environment.",
+      "The platform is intended for students, developers, and anyone curious about technology. A learner can use the library to explore a subject at their own pace, return to a reference while working on a project, or use M.AI to explore questions and ideas.",
+      "The interface keeps the main resources close at hand. Arabic and English language settings make it easier to navigate in the language you prefer, while the collection remains available from the sidebar."
+    ],
+    library:"The library", libraryTitle:"A technical bookshelf",
+    libraryText:[
+      "The library brings together 18 technical books covering programming languages, web development, software engineering, and machine learning. Browse by category or search for a title, topic, or edition.",
+      "Books open in the integrated PDF reader. You can return to the collection when you finish or open a book in a separate tab for more reading space.",
+      "The collection includes introductory material alongside deeper references. It can support independent study, revisiting a familiar language, and finding a practical explanation while building something."
+    ],
+    browse:"Browse the library",
+    founder:"The founder", founderTitle:"Mohamed Abdullah — Founder & Creator",
+    founderText:[
+      "I’m Mohamed Abdullah, and I’m interested in programming, technology, and artificial intelligence. I enjoy understanding how systems work and how an idea can become a real project through programming, experimentation, and development.",
+      "My interest goes beyond using technology. I also want to understand what happens behind the scenes and how to build tools and systems that solve real problems and make tasks easier.",
+      "I’m currently focusing on artificial intelligence, machine learning, and software engineering. I’m learning these fields through building projects and trying different technologies.",
+      "For me, the best part of programming is starting with a simple idea and seeing it become something real that you can use and improve. That’s exactly what led me to start M.AI."
+    ],
+    mai:"The AI project", maiTitle:"M.AI — More Than an AI Assistant",
+    maiText:[
+      "M.AI is a personal AI project that I design and develop. It began with a question about how an intelligent assistant could help people work through tasks as well as answer questions.",
+      "My goal is to build an assistant that understands requests, approaches tasks logically, and uses suitable tools and sources to produce useful results. The experience is designed for natural interaction, from learning a concept to working through a multistep task."
+    ],
+    capabilities:"How M.AI is designed to work",
+    features:[
+      ["Intelligent Reasoning","The goal is to understand the conversation, analyze the request, and choose appropriate steps when a task needs more than a direct answer."],
+      ["Tool Integration","I’m exploring connections to tools for web search, calculations, information retrieval, and reading content from different sources."],
+      ["Knowledge & Books","Specialized technical references can help ground explanations. I’m working toward connecting relevant library material to the assistant."],
+      ["Programming & Learning","M.AI aims to help people understand code, explore concepts, work through programming problems, and understand why an approach fits."],
+      ["Voice Interaction","I want people to be able to speak with M.AI and receive spoken replies in a natural, easy interaction."],
+      ["Useful Results","Each capability should help people move a task forward, with clear responses and a comfortable experience."]
+    ],
+    technology:"The technology behind it",
+    technologyText:[
+      "I use technologies such as Python, JavaScript, APIs, and n8n to develop and connect the project’s components. The interface and the services behind it are designed as parts of one experience.",
+      "I care about keeping M.AI simple, fast, and clear. Responsiveness, ease of use, and the usefulness of the results all matter to the quality of the project."
+    ],
+    vision:"Future vision",
+    visionText:[
+      "INFINITE LEARNING can continue to grow as a place for free learning resources. I want the library and learning experience to stay clear and easy to navigate as the collection develops.",
+      "M.AI is an ongoing project. The long-term goal is to support people across fields, work with different tools, and help complete tasks in one integrated experience.",
+      "I want each feature to have a clear purpose. I also want to keep control of the project’s direction, experiment with new ideas, and add capabilities as the project needs them."
+    ],
+    signoff:"Built with curiosity. Driven by innovation.", closing:"M.AI — Always evolving.", openMai:"Explore M.AI"
   },
-  en: [
-    "Mohamed Abdullah — Founder & Creator",
-    "I’m Mohamed Abdullah, and I’m interested in programming, technology, and artificial intelligence. I enjoy understanding how systems work and how an idea can become a real project through programming, experimentation, and development.",
-    "My interest goes beyond using technology. I also want to understand what happens behind the scenes and how to build tools and systems that solve real problems and make tasks easier.",
-    "I’m currently focusing on artificial intelligence, machine learning, and software engineering. I’m learning these fields through building projects and trying different technologies.",
-    "For me, the best part of programming is starting with a simple idea and seeing it become something real that you can use and improve.",
-    "That’s exactly what led me to start M.AI.",
-    "M.AI — More Than an AI Assistant.",
-    "M.AI is a personal AI project that I design and develop. It began with a simple question. Why should an intelligent assistant only be a place to ask questions and receive answers when it could do much more?",
-    "My goal is to build an assistant that understands requests, approaches tasks logically, and uses the right tools and sources to produce useful results.",
-    "That’s why I’m developing M.AI as an integrated system.",
-    "The idea is to let people interact naturally, whether they’re asking about a topic, learning something new, writing code, looking for information, or working through a multistep task.",
-    "M.AI can approach requests in different ways depending on the task.",
-    "The goal is for M.AI to understand the conversation, analyze the request, and choose appropriate steps, especially when a task needs more than a direct answer.",
-    "An important part of the project is connecting M.AI to tools that expand its capabilities, such as web search, calculations, information retrieval, and reading content from different sources.",
-    "The assistant can draw on suitable tools when a task calls for them.",
-    "I’m interested in giving the project access to specialized knowledge sources, especially in programming and technology.",
-    "I’m working on making technical books and references available so M.AI can consult relevant material when explaining concepts and answering technical questions.",
-    "Programming and learning are central to M.AI. The goal is to help people understand code, explore concepts, work through programming problems, and find suitable solutions.",
-    "I also want it to help people understand what the code does and why an approach may be suitable.",
-    "Voice interaction is an important part of the experience I’m developing. I want people to be able to speak with M.AI and receive spoken replies.",
-    "The goal is a natural, easy interaction with voice as a core part of the experience.",
-    "Developing M.AI also involves building the system that runs it, connecting its parts, and designing the user experience.",
-    "I use technologies such as Python, JavaScript, APIs, and n8n to develop and connect the project’s components.",
-    "I care about keeping the M.AI interface simple, fast, clear, and comfortable to use.",
-    "For me, the quality of the project also depends on ease of use, responsiveness, and its ability to deliver useful results.",
-    "M.AI is an ongoing project that I keep learning from, experimenting with, and developing. There are still many ideas I’d like to explore.",
-    "The long-term goal is a system that actively helps complete tasks, works with different tools, and supports people across fields in one integrated experience.",
-    "I want each feature to have a clear purpose and add real value to the experience.",
-    "I also want to stay in control of how the project develops, try new ideas, and add capabilities as the project needs them.",
-    "M.AI is a work in progress, and that’s part of the idea.",
-    "Built with curiosity. Driven by innovation.",
-    "M.AI — Always evolving."
-  ]
+  ar: {
+    label:"حول", title:"حول INFINITE LEARNING",
+    intro:"منصة تعليمية مجانية لاستكشاف الكتب التقنية والبرمجة والتعلّم بمساعدة الذكاء الاصطناعي.",
+    platform:"المنصة", platformTitle:"التعلّم مع INFINITE LEARNING",
+    platformText:[
+      "INFINITE LEARNING منصة تعليمية مجانية تجمع مصادر التعلّم المفيدة في مساحة واضحة وسهلة الاستخدام. تضم مكتبة تقنية ومشروع M.AI، وتدعم الواجهة اللغتين العربية والإنجليزية.",
+      "تنطلق المنصة من فكرة بسيطة. نريد أن يكون التعلّم سهل الوصول، سواء كنت تفتح أول كتاب برمجة لك، أو تراجع مفهومًا، أو تستكشف كيف يساعدك الذكاء الاصطناعي في عملك.",
+      "يمكنك تصفّح المجموعة والبحث عن موضوع وتصفية الكتب حسب التصنيف وفتح ملفات PDF في القارئ. وتتيح لك إعدادات المظهر الفاتح والداكن اختيار بيئة قراءة مريحة.",
+      "تستهدف المنصة الطلاب والمطورين وكل من يهتم بالتكنولوجيا. يستطيع المتعلم استكشاف موضوع بالسرعة التي تناسبه، أو الرجوع إلى مرجع أثناء العمل على مشروع، أو استكشاف الأسئلة والأفكار مع M.AI.",
+      "تضع الواجهة المصادر الأساسية في متناولك. تساعدك إعدادات العربية والإنجليزية على التنقل باللغة التي تفضلها، وتظل مجموعة الكتب متاحة من الشريط الجانبي."
+    ],
+    library:"المكتبة", libraryTitle:"مكتبة الكتب التقنية",
+    libraryText:[
+      "تضم المكتبة 18 كتابًا تقنيًا في لغات البرمجة وتطوير الويب وهندسة البرمجيات وتعلّم الآلة. يمكنك التصفّح حسب التصنيف أو البحث بالعنوان أو الموضوع أو الطبعة.",
+      "تُفتح الكتب في قارئ PDF المدمج. يمكنك العودة إلى المجموعة بعد القراءة أو فتح الكتاب في علامة تبويب مستقلة لمساحة قراءة أكبر.",
+      "تضم المجموعة مواد تمهيدية ومراجع متعمقة. يمكن الاستفادة منها في الدراسة الذاتية ومراجعة لغة مألوفة والبحث عن شرح عملي أثناء بناء مشروع."
+    ],
+    browse:"تصفّح المكتبة",
+    founder:"المؤسس", founderTitle:"محمد عبدالله — المؤسس والمبدع",
+    founderText:[
+      "أنا محمد عبدالله، وأهتم بالبرمجة والتكنولوجيا والذكاء الاصطناعي. أحب فهم طريقة عمل الأنظمة وكيف تتحول الفكرة إلى مشروع حقيقي من خلال البرمجة والتجربة والتطوير.",
+      "أهتم أيضًا بفهم ما يحدث خلف الكواليس وكيفية بناء أدوات وأنظمة تحل مشكلات حقيقية وتسهّل المهام.",
+      "أركز حاليًا على الذكاء الاصطناعي وتعلّم الآلة وهندسة البرمجيات. أتعلم هذه المجالات من خلال بناء المشاريع وتجربة تقنيات مختلفة.",
+      "أجمل ما في البرمجة بالنسبة لي أن أبدأ بفكرة بسيطة وأراها تتحول إلى شيء حقيقي يمكن استخدامه وتطويره. وهذا ما دفعني إلى بدء M.AI."
+    ],
+    mai:"مشروع الذكاء الاصطناعي", maiTitle:"M.AI — أكثر من مجرد مساعد ذكي",
+    maiText:[
+      "M.AI مشروع شخصي للذكاء الاصطناعي أقوم بتصميمه وتطويره. بدأ بسؤال عن كيفية مساعدة المستخدم في إنجاز المهام إلى جانب الإجابة عن الأسئلة.",
+      "هدفي بناء مساعد يفهم الطلبات ويتعامل معها منطقيًا ويستخدم الأدوات والمصادر المناسبة لتقديم نتائج مفيدة. صممت التجربة لتدعم التفاعل الطبيعي، من تعلّم مفهوم إلى العمل على مهمة متعددة الخطوات."
+    ],
+    capabilities:"كيف أطمح إلى تطوير M.AI",
+    features:[
+      ["الاستدلال الذكي","الهدف هو فهم سياق المحادثة وتحليل الطلب واختيار الخطوات المناسبة للمهام التي تحتاج إلى أكثر من إجابة مباشرة."],
+      ["تكامل الأدوات","أستكشف ربط المساعد بأدوات البحث والحساب والوصول إلى المعلومات وقراءة المحتوى من مصادر مختلفة."],
+      ["المعرفة والكتب","تساعد المراجع التقنية المتخصصة في تقديم شرح يستند إلى المصادر. أعمل على ربط مواد المكتبة المناسبة بالمساعد."],
+      ["البرمجة والتعلّم","يهدف M.AI إلى مساعدة المستخدم على فهم الكود واستكشاف المفاهيم وحل المشكلات البرمجية وفهم سبب ملاءمة الحل."],
+      ["التفاعل الصوتي","أريد أن يتمكن المستخدم من التحدث مع M.AI وتلقي ردود صوتية ضمن تجربة طبيعية وسهلة."],
+      ["نتائج مفيدة","ينبغي أن تساعد كل ميزة في إحراز تقدم في المهمة، مع ردود واضحة وتجربة مريحة."]
+    ],
+    technology:"التقنيات المستخدمة",
+    technologyText:[
+      "أستخدم تقنيات مثل Python وJavaScript وواجهات API وn8n لتطوير أجزاء المشروع وربطها. تُصمم الواجهة والخدمات التي تعمل خلفها لتقديم تجربة متكاملة.",
+      "أهتم بأن يكون M.AI بسيطًا وسريعًا وواضحًا. تؤثر سهولة الاستخدام وسرعة الاستجابة وفائدة النتائج في جودة المشروع."
+    ],
+    vision:"الرؤية المستقبلية",
+    visionText:[
+      "يمكن أن تستمر INFINITE LEARNING في النمو بوصفها مكانًا لمصادر التعلّم المجانية. أريد أن تظل المكتبة وتجربة التعلّم واضحتين وسهلتي التصفح مع تطور المجموعة.",
+      "M.AI مشروع مستمر. الهدف على المدى البعيد دعم المستخدمين في مجالات مختلفة والعمل مع أدوات متعددة والمساعدة في إكمال المهام ضمن تجربة متكاملة.",
+      "أريد أن يكون لكل ميزة هدف واضح، وأن أحتفظ بحرية توجيه المشروع وتجربة أفكار جديدة وإضافة القدرات التي يحتاجها."
+    ],
+    signoff:"يبنيه الفضول ويقوده الابتكار.", closing:"M.AI — يتطور دائمًا.", openMai:"استكشف M.AI"
+  }
 };
 
-const WORKSPACE_ABOUT_MARKUP = "\n        <section class=\"about-section\" aria-labelledby=\"aboutFounderHeading\">\n          <h3 id=\"aboutFounderHeading\" data-i18n=\"aboutFounder\">About the Founder</h3>\n          <h4 class=\"about-founder-name\" lang=\"ar\" dir=\"rtl\">محمد عبدالله — <span dir=\"ltr\">Founder &amp; Creator</span></h4>\n          <p lang=\"ar\" dir=\"rtl\">أنا محمد عبدالله، مهتم بالبرمجة والتكنولوجيا والذكاء الاصطناعي. بحب أفهم الأنظمة بتشتغل إزاي، وإزاي ممكن أحوّل فكرة لمشروع حقيقي من خلال البرمجة والتجربة والتطوير.</p>\n          <p lang=\"ar\" dir=\"rtl\">اهتمامي مش مقتصر على استخدام التكنولوجيا، لكن كمان على فهم اللي بيحصل وراها، وإزاي أقدر أبني أدوات وأنظمة تحل مشاكل فعلية وتسهّل تنفيذ المهام.</p>\n          <p lang=\"ar\" dir=\"rtl\">حاليًا بوجّه اهتمامي بشكل أكبر لمجالات <strong dir=\"ltr\">Artificial Intelligence, Machine Learning &amp; Software Engineering</strong>. وبحاول أتعلم المجالات دي بشكل عملي، من خلال بناء المشاريع وتجربة التقنيات المختلفة، مش مجرد دراسة النظريات.</p>\n          <p lang=\"ar\" dir=\"rtl\">بالنسبة لي، أجمل جزء في البرمجة هو إنك تبدأ بفكرة بسيطة، وبعد شوية من التفكير والتجربة تقدر تشوفها بتتحول لحاجة حقيقية تقدر تستخدمها وتطوّرها.</p>\n          <p lang=\"ar\" dir=\"rtl\">وده بالضبط اللي خلاني أبدأ <strong dir=\"ltr\">M.AI</strong>.</p>\n        </section>\n\n        <section class=\"about-section\" aria-labelledby=\"aboutCapabilitiesHeading\">\n          <h3 id=\"aboutCapabilitiesHeading\" data-i18n=\"aboutCapabilities\">What M.AI Can Do</h3>\n          <p dir=\"ltr\"><strong>M.AI — More Than an AI Assistant.</strong></p>\n          <p lang=\"ar\" dir=\"rtl\"><strong dir=\"ltr\">M.AI</strong> مشروع ذكاء اصطناعي شخصي أنا اللي بصمّمه وبطوّره. بدأت الفكرة من تساؤل بسيط: ليه المساعدات الذكية تكون مجرد مكان بتسأل فيه وتستقبل إجابة، مع إن فيه إمكانيات أكبر بكتير ممكن تتعمل؟</p>\n          <p lang=\"ar\" dir=\"rtl\">كان هدفي إني أبني مساعد مش بس يعرف يجاوب على الأسئلة، لكن يقدر يفهم المطلوب، يتعامل مع المهام بشكل منطقي، ويستخدم الأدوات والمصادر المناسبة علشان يوصل لنتيجة مفيدة.</p>\n          <p lang=\"ar\" dir=\"rtl\">عشان كده، بشتغل على تطوير <strong dir=\"ltr\">M.AI</strong> كنظام متكامل، مش مجرد واجهة شات متصلة بنموذج ذكاء اصطناعي.</p>\n          <p lang=\"ar\" dir=\"rtl\">الفكرة الأساسية إن المستخدم يقدر يتعامل معاه بشكل طبيعي، سواء بيسأل عن موضوع معين، بيتعلم حاجة جديدة، بيكتب كود، بيدوّر على معلومات، أو محتاج مساعدة في مهمة متعددة الخطوات.</p>\n          <h4 data-i18n=\"howWorks\">How M.AI Works</h4>\n          <p lang=\"ar\" dir=\"rtl\">الفكرة إن <strong dir=\"ltr\">M.AI</strong> يقدر يتعامل مع الطلبات بأكتر من طريقة، حسب طبيعة كل مهمة.</p>\n          <h4 data-i18n=\"reasoning\">Intelligent Reasoning</h4>\n          <p lang=\"ar\" dir=\"rtl\">بدل ما يتعامل مع كل سؤال بنفس الطريقة، الهدف إنه يفهم سياق المحادثة، ويحلل المطلوب، ويحدد إيه الخطوات المناسبة للتعامل معاه. خصوصًا في المهام اللي محتاجة أكتر من مجرد إجابة مباشرة.</p>\n          <h4 data-i18n=\"toolIntegration\">Tool Integration</h4>\n          <p lang=\"ar\" dir=\"rtl\">من أهم أجزاء المشروع ربط <strong dir=\"ltr\">M.AI</strong> بأدوات خارجية تقدر توسّع قدراته. زي البحث على الإنترنت، إجراء الحسابات، الوصول للمعلومات، وقراءة المحتوى من مصادر مختلفة.</p>\n          <p lang=\"ar\" dir=\"rtl\">الفكرة إن المساعد مش لازم يعتمد على المعلومات اللي عنده بس، لكنه يقدر يستعين بالأدوات المناسبة لما المهمة تحتاج كده.</p>\n          <h4 data-i18n=\"knowledgeBooks\">Knowledge &amp; Books</h4>\n          <p lang=\"ar\" dir=\"rtl\">من الحاجات اللي مهتم أضيفها للمشروع قدرته على التعامل مع مصادر معرفية متخصصة، خصوصًا في البرمجة والتكنولوجيا.</p>\n          <p lang=\"ar\" dir=\"rtl\">بشتغل على إتاحة مجموعة من الكتب والمراجع التقنية للمساعد، بحيث يقدر يرجع للمحتوى المناسب ويستخدمه في شرح المفاهيم والإجابة عن الأسئلة التقنية بشكل أكثر ارتباطًا بالمصدر.</p>\n          <h4 data-i18n=\"programmingLearning\">Programming &amp; Learning</h4>\n          <p lang=\"ar\" dir=\"rtl\">البرمجة والتعلّم من المجالات الأساسية اللي بوجّه <strong dir=\"ltr\">M.AI</strong> ليها. الهدف إنه يساعد في فهم الأكواد، شرح المفاهيم، التعامل مع المشاكل البرمجية، والبحث عن حلول مناسبة.</p>\n          <p lang=\"ar\" dir=\"rtl\">مش مجرد إنه يديك كود وخلاص، لكن كمان يساعدك تفهم الكود بيعمل إيه وليه الطريقة دي ممكن تكون مناسبة.</p>\n          <h4 data-i18n=\"voiceInteraction\">Voice Interaction</h4>\n          <p lang=\"ar\" dir=\"rtl\">التفاعل الصوتي جزء مهم من التجربة اللي بشتغل عليها. عايز المستخدم يقدر يتكلم مع <strong dir=\"ltr\">M.AI</strong> بدل ما يكون مضطر يكتب كل حاجة، وفي نفس الوقت يقدر يستقبل الردود بشكل صوتي.</p>\n          <p lang=\"ar\" dir=\"rtl\">الهدف إن التفاعل يكون طبيعي وسهل، وإن الصوت يكون جزء أساسي من تجربة الاستخدام، مش مجرد إضافة شكلية.</p>\n          <h4 data-i18n=\"technology\">The Technology Behind It</h4>\n          <p lang=\"ar\" dir=\"rtl\">تطوير <strong dir=\"ltr\">M.AI</strong> مش مقتصر على جانب الذكاء الاصطناعي بس. فيه اهتمام كمان ببناء النظام اللي بيشغّله، وطريقة اتصال أجزائه ببعض، وتجربة المستخدم نفسها.</p>\n          <p lang=\"ar\" dir=\"rtl\">بستخدم تقنيات زي <strong dir=\"ltr\">Python, JavaScript, APIs &amp; n8n</strong> في تطوير وربط أجزاء المشروع المختلفة.</p>\n          <p lang=\"ar\" dir=\"rtl\">وباهتم إن واجهة <strong dir=\"ltr\">M.AI</strong> تكون بسيطة وسريعة، وإن التعامل معاها يكون واضح ومريح، من غير تعقيدات ملهاش لازمة.</p>\n          <p lang=\"ar\" dir=\"rtl\">بالنسبة لي، جودة المشروع مش بتتقاس بقدرات الذكاء الاصطناعي بس، لكن كمان بمدى سهولة استخدامه، وسرعة استجابته، وقدرته على تقديم نتيجة مفيدة فعلًا.</p>\n        </section>\n\n        <section class=\"about-section\" aria-labelledby=\"aboutVisionHeading\">\n          <h3 id=\"aboutVisionHeading\" data-i18n=\"futureVision\">Future Vision</h3>\n          <p lang=\"ar\" dir=\"rtl\"><strong dir=\"ltr\">M.AI</strong> لسه مشروع بتعلم وبجرب وبطوره باستمرار، ولسه فيه أفكار وإمكانيات كتير عايز أشتغل عليها.</p>\n          <p lang=\"ar\" dir=\"rtl\">الهدف على المدى البعيد إنه يتطور من مساعد ذكي بيجاوب على الأسئلة لنظام يقدر يشارك بشكل فعلي في إنجاز المهام، ويتعامل مع أدوات مختلفة، ويساعد المستخدم في مجالات متعددة من خلال تجربة واحدة متكاملة.</p>\n          <p lang=\"ar\" dir=\"rtl\">مش عايز أضيف مميزات لمجرد إن شكلها متطور، لكن عايز كل جزء في المشروع يكون ليه وظيفة واضحة ويضيف قيمة حقيقية للتجربة.</p>\n          <p lang=\"ar\" dir=\"rtl\">وفي نفس الوقت، عايز أفضل قادر أتحكم في طريقة تطويره، وأجرّب أفكار جديدة، وأضيف إمكانيات حسب احتياجات المشروع.</p>\n          <p class=\"about-signoff\" dir=\"ltr\"><strong>M.AI is a work in progress, and that's part of the idea.</strong></p>\n          <p class=\"about-signoff\" dir=\"ltr\"><strong>Built with curiosity. Driven by innovation.</strong></p>\n          <p class=\"about-signoff\" dir=\"ltr\"><strong>M.AI — Always evolving.</strong></p>\n        </section>\n      ";
+function renderWorkspaceAbout(container, language) {
+  const t = WORKSPACE_ABOUT[language === "ar" ? "ar" : "en"];
+  const paragraphs = items => items.map(text => "<p>" + text + "</p>").join("");
+  const section = (label, title, items, extra = "") =>
+    '<section class="il-about-section"><p class="il-about-label">' + label +
+    '</p><h2>' + title + '</h2>' + paragraphs(items) + extra + '</section>';
+  const link = (page, label) => '<a class="il-about-link" href="' + page + '.html" data-page="' +
+    page + '">' + label + workspaceIcon("arrow") + '</a>';
+  container.innerHTML = '<article class="il-about">' +
+    '<header class="il-about-hero"><div><p class="il-about-label">INFINITE LEARNING</p><h1>' +
+    t.title + '</h1><p class="il-about-intro">' + t.intro + '</p></div>' +
+    '<div class="il-about-symbol" aria-hidden="true">' + workspaceIcon("mai") + '</div></header>' +
+    '<div class="il-about-overview">' +
+    section(t.platform, t.platformTitle, t.platformText) +
+    section(t.library, t.libraryTitle, t.libraryText, link("library", t.browse)) +
+    '</div>' +
+    section(t.founder, t.founderTitle, t.founderText) +
+    section(t.mai, t.maiTitle, t.maiText, link("mai", t.openMai)) +
+    '<section class="il-about-section"><h2>' + t.capabilities + '</h2><div class="il-about-features">' +
+    t.features.map(([title, text]) => '<div class="il-about-feature"><h3>' + title + '</h3><p>' + text + '</p></div>').join("") +
+    '</div></section>' +
+    section(t.technology, t.technology, t.technologyText) +
+    section(t.vision, t.vision, t.visionText) +
+    '<footer class="il-about-footer"><p>' + t.signoff + '</p><strong>' + t.closing + '</strong></footer></article>';
+}
