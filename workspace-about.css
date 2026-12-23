@@ -11,15 +11,15 @@
   overflow:hidden;
   display:flex;
   align-items:center;
-  justify-content:space-between;
+  justify-content:flex-start;
   gap:24px;
   padding:clamp(26px,4vw,54px);
-  border:1px solid #8297d95c;
+  border:1px solid #ffffff16;
   border-radius:24px;
   color:#f4f7ff;
-  background:radial-gradient(ellipse at 90% 20%,#657fc06b,transparent 54%),linear-gradient(120deg,#18243d,#303e70);
+  background:#191a1b;
 }
-.il-about-hero > div:first-child { position:relative; z-index:1; max-width:680px; }
+.il-about-hero-copy { position:relative; z-index:1; max-width:680px; }
 .il-about-label {
   margin:0 0 9px;
   color:var(--muted);
@@ -36,17 +36,47 @@
   letter-spacing:-.035em;
 }
 .il-about-intro { margin:12px 0 0; color:#d3def3; font-size:clamp(15px,1.5vw,19px); line-height:1.65; }
-.il-about-symbol {
-  flex:0 0 clamp(66px,13vw,150px);
-  display:grid;
-  place-items:center;
+.il-about-orb {
+  position:relative;
+  isolation:isolate;
+  flex:0 0 clamp(105px,17vw,205px);
   aspect-ratio:1;
-  border:1px solid #b4c7ff45;
-  border-radius:30%;
-  background:#a8bcff12;
-  color:#c9d8ff;
+  filter:saturate(1.12);
+  opacity:.88;
 }
-.il-about-symbol svg { width:65%; height:65%; }
+.il-about-orb span {
+  position:absolute;
+  display:block;
+  filter:blur(clamp(12px,2vw,24px));
+  mix-blend-mode:screen;
+}
+.il-about-orb-a {
+  inset:12%;
+  background:radial-gradient(ellipse at 36% 31%,rgba(105,243,255,.98),rgba(37,168,235,.88) 35%,rgba(22,100,224,.35) 66%,transparent 76%);
+  animation:ilOrbA 7s ease-in-out infinite alternate;
+}
+.il-about-orb-b {
+  inset:16% 10% 12% 18%;
+  background:radial-gradient(ellipse at 63% 34%,rgba(75,222,255,.9),rgba(73,112,255,.76) 44%,rgba(119,66,244,.35) 72%,transparent 78%);
+  animation:ilOrbB 8s ease-in-out infinite alternate;
+}
+.il-about-orb-c {
+  inset:20% 20% 6% 8%;
+  background:radial-gradient(ellipse at 49% 66%,rgba(196,61,255,.9),rgba(87,93,255,.53) 40%,rgba(24,190,238,.22) 72%,transparent 80%);
+  animation:ilOrbC 6.2s ease-in-out infinite alternate;
+}
+@keyframes ilOrbA {
+  from { transform:translate(-5%,2%) rotate(-15deg) scale(.93); border-radius:61% 39% 56% 44% / 43% 58% 42% 57%; }
+  to { transform:translate(5%,-3%) rotate(18deg) scale(1.08); border-radius:43% 57% 39% 61% / 58% 42% 60% 40%; }
+}
+@keyframes ilOrbB {
+  from { transform:translate(3%,-4%) rotate(8deg) scale(1.04); border-radius:48% 52% 61% 39% / 56% 40% 60% 44%; }
+  to { transform:translate(-5%,5%) rotate(-14deg) scale(.92); border-radius:62% 38% 44% 56% / 40% 58% 42% 60%; }
+}
+@keyframes ilOrbC {
+  from { transform:translate(2%,4%) rotate(13deg) scale(.9); border-radius:57% 43% 39% 61% / 45% 61% 39% 55%; }
+  to { transform:translate(-3%,-3%) rotate(-12deg) scale(1.1); border-radius:42% 58% 59% 41% / 61% 42% 58% 39%; }
+}
 .il-about-overview, .il-about-features {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -100,10 +130,12 @@
 @media (max-width:580px) {
   .il-about { gap:12px; }
   .il-about-hero { padding:22px; gap:12px; border-radius:17px; }
-  .il-about-symbol { flex-basis:48px; }
+  .il-about-orb { flex-basis:64px; }
+  .il-about-orb span { filter:blur(10px); }
   .il-about-features { grid-template-columns:1fr; gap:10px; }
   .il-about-section { padding:18px; border-radius:15px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .il-about-link { transition:none; }
+  .il-about-orb span { animation:none; }
 }

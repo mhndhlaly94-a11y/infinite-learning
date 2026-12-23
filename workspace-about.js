@@ -114,9 +114,12 @@ function renderWorkspaceAbout(container, language) {
   const link = (page, label) => '<a class="il-about-link" href="' + page + '.html" data-page="' +
     page + '">' + label + workspaceIcon("arrow") + '</a>';
   container.innerHTML = '<article class="il-about">' +
-    '<header class="il-about-hero"><div><p class="il-about-label">INFINITE LEARNING</p><h1>' +
-    t.title + '</h1><p class="il-about-intro">' + t.intro + '</p></div>' +
-    '<div class="il-about-symbol" aria-hidden="true">' + workspaceIcon("mai") + '</div></header>' +
+    '<header class="il-about-hero" dir="ltr">' +
+    '<div class="il-about-orb" aria-hidden="true"><span class="il-about-orb-a"></span>' +
+    '<span class="il-about-orb-b"></span><span class="il-about-orb-c"></span></div>' +
+    '<div class="il-about-hero-copy" dir="' + (language === "ar" ? "rtl" : "ltr") + '">' +
+    '<p class="il-about-label">INFINITE LEARNING</p><h1>' +
+    t.title + '</h1><p class="il-about-intro">' + t.intro + '</p></div></header>' +
     '<div class="il-about-overview">' +
     section(t.platform, t.platformTitle, t.platformText) +
     section(t.library, t.libraryTitle, t.libraryText, link("library", t.browse)) +
