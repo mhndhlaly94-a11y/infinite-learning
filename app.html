@@ -1904,19 +1904,15 @@
 
     function openBook(bookId) {
       const book = BOOKS.find(item => item.id === bookId);
-
       if (!book || !bookReader) return;
 
-
-      const url = "https://books.google.com/books?q=" + encodeURIComponent(book.title);
+      const url = "Books/" + encodeURIComponent(book.id) + ".pdf";
       lastFocusedBook = document.activeElement;
       readerBookName.textContent = bookTitle(book);
       readerNewTab.href = url;
-      readerNewTab.textContent = workspaceLanguage === "ar" ? "ابحث عن الكتاب ↗" : "Find book ↗";
-      const message = workspaceLanguage === "ar"
-        ? "النسخة العامة تعرض فهرس الكتب. لقراءة الكتاب، ابحث عن نسخة متاحة لدى الناشر أو المكتبة."
-        : "This public edition includes the book catalog. Find an available copy through the publisher or a library.";
-      bookReaderFrame.srcdoc = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="font:18px system-ui;padding:8%;line-height:1.7;color:#334155">' + message + '</body>';
+      readerNewTab.textContent = w("Open in new tab ↗");
+      bookReaderFrame.removeAttribute("srcdoc");
+      bookReaderFrame.src = url;
       bookReader.hidden = false;
       document.body.style.overflow = "hidden";
       closeBookReaderButton.focus();
