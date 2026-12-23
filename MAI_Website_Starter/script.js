@@ -1,4 +1,4 @@
-import { N8N_WEBHOOK_URL, N8N_PROGRESS_URL, N8N_HEALTH_URL, N8N_REQUEST_TIMEOUT_MS, getAgentReply, readN8nResponse } from "./modules/api.js";
+import { N8N_WEBHOOK_URL, N8N_PROGRESS_URL, N8N_HEALTH_URL, N8N_REQUEST_TIMEOUT_MS, getAgentReply, readN8nResponse } from "./modules/api.js?v=2";
 import { configureMarkdown, refreshMarkdownLanguage, copyCodeText, renderActivities, renderMarkdown, renderSources } from "./modules/markdown.js";
 import { createSessionId, getSessionId, renewChatSession } from "./modules/storage.js";
 const input = document.getElementById("promptInput");

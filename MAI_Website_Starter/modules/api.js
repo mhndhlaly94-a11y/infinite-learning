@@ -1,6 +1,6 @@
 import { findPayloadArray } from "./markdown.js";
 
-export const N8N_WEBHOOK_URL = ""; // Set a public HTTPS webhook to enable M.AI.
+export const N8N_WEBHOOK_URL = "http://localhost:5678/webhook/ask-ai";
 export const N8N_PROGRESS_URL = N8N_WEBHOOK_URL.replace(/\/ask-ai\/?$/, "/ask-ai-progress");
 export const N8N_HEALTH_URL = N8N_WEBHOOK_URL ? new URL("/healthz/readiness", N8N_WEBHOOK_URL).toString() : "";
 export const N8N_REQUEST_TIMEOUT_MS = 45_000;
