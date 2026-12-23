@@ -43,6 +43,11 @@
   aspect-ratio:1;
   filter:saturate(1.12);
   opacity:.88;
+  animation:ilOrbDrift 4s ease-in-out infinite alternate;
+}
+@keyframes ilOrbDrift {
+  from { transform:translate(-8px,8px) scale(.96); }
+  to { transform:translate(18px,-10px) scale(1.04); }
 }
 .il-about-orb span {
   position:absolute;
@@ -137,5 +142,5 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .il-about-link { transition:none; }
-  .il-about-orb span { animation:none; }
+  .il-about-orb, .il-about-orb span { animation:none; }
 }
