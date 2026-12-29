@@ -1,0 +1,2 @@
+[functions.mai-agent]
+verify_jwt = false

@@ -369,6 +369,7 @@ function showExecutionProgress(container, onStageChange) {
 }
 
 function monitorN8nProgress(requestId, progress, requestSignal) {
+  if (!N8N_PROGRESS_URL) return () => {};
   let stopped = false;
   let timer = 0;
   let activeController = null;

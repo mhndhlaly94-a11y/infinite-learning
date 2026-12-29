@@ -36,9 +36,9 @@ function renderHomeDashboard(container, books, titleForBook) {
   container.innerHTML = `<div class="home-dashboard">
     <section class="home-hero">
       <div class="home-hero-copy">
-        <p class="design-eyebrow"><span class="eyebrow-line"></span>${w("INFINITE LEARNING")}</p>
-        <h1>${w("Explore. Learn. Create.")}</h1>
-        <p class="home-lead">${w("Your space for ideas, technical books, and AI-assisted learning.")}</p>
+        <h1 dir="ltr"><small>INFINITE</small>LEARNING</h1>
+        <p class="home-lead">${w("Explore. Learn. Create.")} ${w("Your space for ideas, technical books, and AI-assisted learning.")}</p>
+        <button class="hero-cta" type="button" data-page="library">${w("View all books")}</button>
       </div>
       <div class="home-hero-art" aria-hidden="true"></div>
     </section>
