@@ -1,0 +1,18 @@
+.account-mount { display:flex; align-items:center; gap:10px; }
+.account-toggle { display:inline-flex; align-items:center; gap:9px; min-height:40px; padding:7px 13px; border:1px solid var(--border,rgba(255,255,255,.12)); border-radius:999px; color:var(--text,#eef1f8); background:var(--surface,rgba(255,255,255,.06)); cursor:pointer; font:inherit; }
+.account-avatar { width:24px; height:24px; display:grid; place-items:center; border-radius:50%; color:#fff; background:linear-gradient(135deg,#7286ef,#43bea8); font-size:12px; font-weight:700; }
+.account-scrim { position:fixed; inset:0; z-index:1500; display:grid; place-items:center; padding:20px; background:rgba(5,10,19,.68); backdrop-filter:blur(10px); }
+.account-scrim[hidden] { display:none; }
+.account-dialog { width:min(100%,460px); max-height:min(88vh,760px); overflow:auto; padding:25px; border:1px solid rgba(255,255,255,.12); border-radius:24px; color:#edf1fa; background:#121a2b; box-shadow:0 26px 80px rgba(0,0,0,.42); }
+.account-dialog h2 { margin:0 0 8px; font-size:1.35rem; }
+.account-dialog p { color:#aab4ca; margin:0 0 20px; line-height:1.5; }
+.account-dialog label { display:grid; gap:7px; margin:14px 0; color:#cdd5e4; font-size:.92rem; }
+.account-dialog input,.account-dialog select { width:100%; padding:11px 12px; border:1px solid #34415c; border-radius:12px; color:#eef1f8; background:#0d1422; font:inherit; }
+.account-dialog-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+.account-dialog button { min-height:40px; padding:9px 14px; border:1px solid #394663; border-radius:12px; color:#edf1fa; background:#1d2940; cursor:pointer; font:inherit; }
+.account-dialog button[data-primary] { border-color:#8593ff; color:#101627; background:#a8b3ff; font-weight:700; }
+.account-dialog button:disabled { opacity:.55; cursor:wait; }
+.account-dialog .account-link { padding-inline:2px; border:0; color:#b5c4ff; background:transparent; text-decoration:underline; }
+.account-feedback { min-height:1.4em; margin-top:14px !important; color:#c3d5ff !important; }
+.account-signed-in { padding:14px; border:1px solid #2d3b58; border-radius:16px; background:#101827; }
+@media (max-width:700px) { .account-toggle { padding:7px 9px; } .account-toggle .account-label { display:none; } .account-dialog { padding:20px; } }

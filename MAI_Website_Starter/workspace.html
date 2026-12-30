@@ -9,7 +9,7 @@
   <title>M.AI — Ideas without limits</title>
   <link href="vendor/ui-fonts.css" rel="stylesheet">
   <link rel="stylesheet" href="vendor/katex.min.css">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 <link rel="stylesheet" href="../workspace-motion.css?v=3">
 </head>
 <body>
@@ -20,6 +20,14 @@
   <header class="topbar">
     <a class="brand" href="#" aria-label="M.AI home" data-i18n-aria="home"><span>M.AI</span></a>
     <nav class="top-actions">
+      <div class="chat-tools" id="chatTools" hidden>
+        <button class="chat-tool-button" id="newChatBtn" type="button">New chat</button>
+        <button class="chat-tool-button" id="historyToggle" type="button" aria-expanded="false">Chat history</button>
+        <section class="chat-history" id="chatHistory" aria-label="Chat history" hidden>
+          <div class="chat-history-heading"><strong id="historyTitle">Your chats</strong><span id="historyStatus" role="status"></span></div>
+          <div class="chat-history-list" id="chatHistoryList"></div>
+        </section>
+      </div>
 
       <div class="theme-control" role="group" aria-label="Color theme" data-i18n-aria="colorTheme">
         <button class="theme-switch" id="themeBtn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
@@ -31,6 +39,11 @@
   </header>
 
   <main class="main-shell">
+    <section class="auth-gate" id="authGate" hidden>
+      <span id="authGateText">Sign in to use M.AI and keep your chat history.</span>
+      <button id="authGateButton" type="button">Sign in</button>
+    </section>
+    <div class="book-context-chip" id="bookContextChip" hidden></div>
     <section class="hero" aria-label="M.AI assistant" data-i18n-aria="assistant">
       <div class="hero-intro">
         <div class="welcome-mark" aria-hidden="true">
@@ -55,6 +68,9 @@
         <div class="composer-bottom">
           <div class="composer-hint"><span class="status-dot" aria-hidden="true"></span><span id="hintText" role="status" aria-live="polite">Offline</span></div>
           <div class="composer-actions">
+            <button class="stop-button" id="stopBtn" type="button" aria-label="Stop generating" title="Stop generating" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
+            </button>
             <button class="send-button" id="sendBtn" type="button" aria-label="Send message" data-i18n-aria="sendMessage">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
             </button>
@@ -72,6 +88,6 @@
   <script src="vendor/highlight.min.js" defer></script>
   <script defer src="vendor/katex.min.js"></script>
   <script defer src="vendor/auto-render.min.js"></script>
-  <script type="module" src="script.js?v=9"></script>
+  <script type="module" src="script.js?v=10"></script>
 </body>
 </html>

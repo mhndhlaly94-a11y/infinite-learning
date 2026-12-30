@@ -817,15 +817,6 @@
       background: var(--hover);
     }
 
-    .book-reader-frame {
-      display: block;
-      flex: 1 1 auto;
-      width: 100%;
-      min-height: 0;
-      border: 0;
-      background: var(--bg);
-    }
-
     /* SIDEBAR RESTORE BUTTON */
 
     .app.collapsed .sidebar {
@@ -1306,6 +1297,8 @@
 <style> a.nav-item { text-decoration:none; } </style>
 <link rel="stylesheet" href="workspace-about.css?v=3">
 <link rel="stylesheet" href="redesign.css?v=1">
+<link rel="stylesheet" href="workspace-account.css?v=1">
+<link rel="stylesheet" href="workspace-reader.css?v=1">
 </head>
 
 <body>
@@ -1500,12 +1493,53 @@
 
       </header>
 
-      <iframe
-        class="book-reader-frame"
-        id="bookReaderFrame"
-        title="PDF book reader"
-        loading="lazy"
-      ></iframe>
+      <div class="reader-workspace" id="readerWorkspace">
+        <aside class="reader-sidebar" id="readerSidebar" aria-label="Book tools">
+          <div class="reader-sidebar-tabs">
+            <button id="readerTocTab" type="button" aria-pressed="true">Contents</button>
+            <button id="readerAnnotationsTab" type="button" aria-pressed="false">Bookmarks & notes</button>
+          </div>
+          <label class="reader-search-label" for="readerSearch">Search this book</label>
+          <div class="reader-search-row">
+            <input id="readerSearch" type="search" autocomplete="off" placeholder="Find in book">
+            <button id="readerSearchButton" type="button" aria-label="Search">⌕</button>
+          </div>
+          <div class="reader-search-status" id="readerSearchStatus" role="status"></div>
+          <div class="reader-sidebar-list" id="readerSidebarList"></div>
+          <div class="reader-note-editor" id="readerNoteEditor" hidden>
+            <label for="readerNoteInput">Note for this page</label>
+            <textarea id="readerNoteInput" rows="4" maxlength="5000" placeholder="Write a private note…"></textarea>
+            <button id="readerSaveNote" type="button">Save note</button>
+          </div>
+        </aside>
+        <main class="reader-main" aria-label="PDF reader">
+          <div class="reader-toolbar">
+            <button id="readerSidebarToggle" type="button">Contents</button>
+            <button id="readerPrev" type="button" aria-label="Previous page">‹</button>
+            <label class="reader-page-label" for="readerPageNumber"><span>Page</span>
+              <input id="readerPageNumber" type="number" min="1" value="1">
+              <span id="readerPageCount">of —</span>
+            </label>
+            <button id="readerNext" type="button" aria-label="Next page">›</button>
+            <span class="reader-toolbar-spacer"></span>
+            <button id="readerZoomOut" type="button" aria-label="Zoom out">−</button>
+            <span id="readerZoomLabel">100%</span>
+            <button id="readerZoomIn" type="button" aria-label="Zoom in">+</button>
+            <button id="readerBookmark" type="button">Bookmark</button>
+            <button id="readerHighlight" type="button">Highlight selection</button>
+            <button id="readerNote" type="button">Add note</button>
+            <button id="readerAskMai" type="button">Ask M.AI</button>
+          </div>
+          <div class="reader-status" id="readerStatus" role="status" aria-live="polite"></div>
+          <div class="reader-page-scroll" id="readerPageScroll">
+            <div class="reader-page-host" id="readerPageHost">
+              <canvas id="readerCanvas"></canvas>
+              <div class="reader-highlight-layer" id="readerHighlightLayer" aria-hidden="true"></div>
+              <div class="reader-text-layer" id="readerTextLayer"></div>
+            </div>
+          </div>
+        </main>
+      </div>
 
     </section>
 
@@ -1560,7 +1594,7 @@
         maiRetry.textContent = workspaceLanguage === "ar" ? "إعادة المحاولة" : "Retry";
         maiRetry.hidden = false;
       }, 12000);
-      maiFrame.src = "MAI_Website_Starter/workspace.html?v=5";
+      maiFrame.src = "MAI_Website_Starter/workspace.html?v=6";
     }
     maiRetry.addEventListener("click", loadMai);
     const pageContent = document.getElementById("pageContent");
@@ -1601,7 +1635,6 @@
       const back = document.getElementById("closeBookReader");
       back.setAttribute("aria-label", w("Back to Library"));
       back.title = w("Back to Library");
-      bookReaderFrame.title = w("PDF book reader");
       updateSidebarLabels();
     }
 
@@ -1748,7 +1781,6 @@
     const coverLoadErrors = new Map();
 
     const bookReader = document.getElementById("bookReader");
-    let bookReaderFrame = document.getElementById("bookReaderFrame");
     const readerBookName = document.getElementById("readerBookName");
     const readerNewTab = document.getElementById("readerNewTab");
     const closeBookReaderButton = document.getElementById("closeBookReader");
@@ -1915,10 +1947,9 @@
       readerBookName.textContent = bookTitle(book);
       readerNewTab.href = url;
       readerNewTab.textContent = w("Open in new tab ↗");
-      bookReaderFrame.removeAttribute("srcdoc");
-      bookReaderFrame.contentWindow.location.replace(new URL(url, document.baseURI).href);
       bookReader.hidden = false;
       document.body.style.overflow = "hidden";
+      window.openWorkspaceBookReader?.(book, new URL(url, document.baseURI).href, bookTitle(book));
       closeBookReaderButton.focus();
     }
 
@@ -1926,12 +1957,7 @@
       if (!bookReader || bookReader.hidden) return;
 
       bookReader.hidden = true;
-
-      const freshFrame = bookReaderFrame.cloneNode(false);
-      freshFrame.removeAttribute("src");
-      freshFrame.removeAttribute("srcdoc");
-      bookReaderFrame.replaceWith(freshFrame);
-      bookReaderFrame = freshFrame;
+      window.closeWorkspaceBookReader?.();
 
       document.body.style.overflow = "";
 
@@ -2116,6 +2142,8 @@
       if (currentPage !== "mai") renderPage(currentPage);
       document.querySelector(`[data-language-choice="${nextLanguage}"]`)?.focus();
       sendLanguageToMai();
+      window.dispatchEvent(new CustomEvent("mai-language-change", { detail: { language: nextLanguage } }));
+      window.dispatchEvent(new CustomEvent("mai-preference-change", { detail: { language: nextLanguage } }));
     }
 
     function sendLanguageToMai() {
@@ -2136,6 +2164,32 @@
       }
     }
 
+    let activeReaderContext = null;
+    function sendBookContextToMai() {
+      if (!maiFrame?.contentWindow || !maiInitialized) return;
+      try {
+        maiFrame.contentWindow.postMessage(
+          activeReaderContext
+            ? { type: "INFINITE_LEARNING_BOOK_CONTEXT", context: activeReaderContext }
+            : { type: "INFINITE_LEARNING_CLEAR_BOOK_CONTEXT" },
+          window.location.origin
+        );
+      } catch (error) {
+        console.warn("Book context sync will retry when M.AI finishes loading:", error);
+      }
+    }
+    window.setActiveBookPageContext = (context) => {
+      activeReaderContext = context || null;
+      sendBookContextToMai();
+    };
+    window.openMaiWithCurrentBook = () => {
+      const context = activeReaderContext;
+      navigateTo("mai");
+      activeReaderContext = context;
+      if (!maiInitialized) loadMai();
+      window.setTimeout(sendBookContextToMai, 150);
+    };
+
     function setTheme(theme) {
       const nextTheme =
         theme === "light" ? "light" : "dark";
@@ -2155,6 +2209,7 @@
 
       syncThemeChoices();
       sendThemeToMai();
+      window.dispatchEvent(new CustomEvent("mai-preference-change", { detail: { theme: nextTheme } }));
     }
 
     function sendThemeToMai() {
@@ -2422,6 +2477,7 @@
       hideMaiScrollbars();
       sendThemeToMai();
       sendLanguageToMai();
+      sendBookContextToMai();
     });
 
     // ============================================
@@ -2454,5 +2510,7 @@
     // Only two PDFs are processed simultaneously.
 
   </script>
+  <script type="module" src="workspace-account.js?v=1"></script>
+  <script type="module" src="workspace-reader.js?v=1"></script>
 </body>
 </html>
