@@ -9,7 +9,7 @@
   <title>M.AI — Ideas without limits</title>
   <link href="vendor/ui-fonts.css" rel="stylesheet">
   <link rel="stylesheet" href="vendor/katex.min.css">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 <link rel="stylesheet" href="../workspace-motion.css?v=3">
 </head>
 <body>
@@ -55,9 +55,6 @@
         <div class="composer-bottom">
           <div class="composer-hint"><span class="status-dot" aria-hidden="true"></span><span id="hintText" role="status" aria-live="polite">Offline</span></div>
           <div class="composer-actions">
-            <button class="mic-button" id="micBtn" type="button" aria-label="Start voice conversation" title="Voice input" data-i18n-aria="startVoice" data-i18n-title="voiceInput">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.8" width="6" height="11.5" rx="3"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.5v3.7m-3.5 0h7"/></svg>
-            </button>
             <button class="send-button" id="sendBtn" type="button" aria-label="Send message" data-i18n-aria="sendMessage">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
             </button>
@@ -71,23 +68,10 @@
   </main>
 
   <footer class="footer"><span>© 2026 M.AI</span><span class="footer-center" data-i18n="footerCenter">Designed for curiosity.</span><span class="footer-right" data-i18n="footerRight">Private workspace</span></footer>
-  <section class="voice-overlay" id="voiceOverlay" role="dialog" aria-modal="true" aria-label="M.AI voice conversation" data-i18n-aria="voiceConversation" aria-describedby="voiceStatus" data-state="listening" tabindex="-1" hidden>
-    <div class="ambient-effects" aria-hidden="true">
-      <span class="ambient-glow ambient-glow-left"></span>
-      <span class="ambient-glow ambient-glow-right"></span>
-    </div>
-    <div class="voice-topbar"><span class="voice-brand">M.AI</span></div>
-    <div class="voice-center">
-      <div class="voice-orb" aria-hidden="true"><span class="orb-layer orb-layer-a"></span><span class="orb-layer orb-layer-b"></span><span class="orb-layer orb-layer-c"></span></div>
-      <p id="voiceStatus" role="status" data-i18n="listening">Listening…</p>
-      <div id="voiceLiveReply" class="voice-live-reply" aria-live="polite" hidden></div>
-    </div>
-    <button class="voice-end" id="endVoice" type="button" aria-label="End voice conversation" title="End conversation" data-i18n-aria="endVoice" data-i18n-title="endVoice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg></button>
-  </section>
   <div class="toast" id="toast" role="status"></div>
   <script src="vendor/highlight.min.js" defer></script>
   <script defer src="vendor/katex.min.js"></script>
   <script defer src="vendor/auto-render.min.js"></script>
-  <script type="module" src="script.js?v=8"></script>
+  <script type="module" src="script.js?v=9"></script>
 </body>
 </html>

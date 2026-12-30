@@ -3,21 +3,15 @@ import { configureMarkdown, refreshMarkdownLanguage, copyCodeText, renderActivit
 import { createSessionId, getSessionId, renewChatSession } from "./modules/storage.js";
 const input = document.getElementById("promptInput");
 const sendBtn = document.getElementById("sendBtn");
-const micBtn = document.getElementById("micBtn");
 const conversation = document.getElementById("conversation");
 const toast = document.getElementById("toast");
 const themeBtn = document.getElementById("themeBtn");
-const voiceOverlay = document.getElementById("voiceOverlay");
-const voiceStatus = document.getElementById("voiceStatus");
-const voiceLiveReply = document.getElementById("voiceLiveReply");
 const n8nStatusDot = document.querySelector(".status-dot");
 const LANGUAGE_KEY = "mai-ui-language";
 const UI_TEXT = {
-  en: { eyebrow:"IDEAS WITHOUT LIMITS", headline:"BEYOND INFINITE", suggestionPython:"Help me build a Python project", suggestionExplain:"Explain a complex idea simply", suggestionExplore:"Help me explore a new idea", messageLabel:"Message M.AI", inputPlaceholder:"Ask M.AI anything...", voiceInput:"Voice input", sendMessage:"Send message", disclaimer:"A place where ideas grow, curiosity thrives, and possibilities unfold.", tryPrompt:"Try a prompt", conversation:"Conversation", footerCenter:"Designed for curiosity.", footerRight:"Private workspace", colorTheme:"Color theme", assistant:"M.AI assistant", voiceConversation:"M.AI voice conversation", listening:"Listening…", endVoice:"End voice conversation", thinking:"M.AI is thinking…", speaking:"M.AI is speaking…", waiting:"Waiting for M.AI…", writing:"Writing your reply…", waitingProgress:"Waiting for progress from n8n…", requestProgress:"Request progress", searching:"Searching the web", reading:"Reading reference materials", preparing:"Preparing your answer", working:"Working", completed:"Completed", failed:"Failed", waitingStatus:"Waiting", sources:"Sources & References", activity:"Activity", toolUsed:"Tool used", copy:"Copy", copied:"Copied", copyFailed:"Copy failed", n8nUrl:"M.AI requires a configured backend in this public edition.", emptyReply:"n8n returned an empty response.", unreachable:"I couldn’t reach M.AI.", requestTimeout:"The request timed out. Please try again.", voiceNoText:"Voice reply received, but n8n did not include the reply text.", voiceFailed:"M.AI couldn’t complete this voice reply.", voiceEnded:"Voice conversation ended before the reply arrived.", reachError:"Couldn’t reach M.AI", voiceWebhookError:"Voice request failed. Check the n8n webhook response.", micPermission:"Allow microphone and speech recognition access, then try again.", oneLane:"One speech language is unavailable. Continuing with the other language.", speechNetwork:"Speech recognition needs an internet connection. Check your connection and try again.", browserSpeech:"This browser could not start speech recognition. Try the latest desktop Chrome.", unsupportedVoice:"Live voice input is not supported in this browser. Try the latest Chrome.", micAccess:"Allow microphone access for this website, then try again.", micStart:"Could not start the microphone. Check that it is connected.", noMicrophone:"This browser does not provide microphone audio tracks.", voiceOnlyAudio:"The voice response needs reply text or audio data.", voiceNoReply:"The webhook returned no reply or audio.", audioEmpty:"n8n returned an empty audio response.", playAudio:"The returned audio could not be played.", switchTheme:"Switch to {mode} mode", dark:"dark", light:"light", sessionError:"n8n returned HTTP {status}: {detail}", replyFieldError:"n8n response must include a text field such as output, response, or message." },
-  ar: { eyebrow:"أفكار بلا حدود", headline:"ما وراء اللانهاية", suggestionPython:"ساعدني في بناء مشروع بايثون", suggestionExplain:"اشرح فكرة معقدة ببساطة", suggestionExplore:"ساعدني في استكشاف فكرة جديدة", messageLabel:"أرسل رسالة إلى M.AI", inputPlaceholder:"اسأل M.AI أي شيء...", voiceInput:"إدخال صوتي", sendMessage:"إرسال الرسالة", disclaimer:"مساحة تنمو فيها الأفكار ويزدهر الفضول وتتسع الاحتمالات.", tryPrompt:"جرّب أحد الاقتراحات", conversation:"المحادثة", footerCenter:"صُمم بدافع الفضول.", footerRight:"مساحة خاصة", colorTheme:"السمة اللونية", assistant:"مساعد M.AI", voiceConversation:"محادثة صوتية مع M.AI", listening:"أستمع إليك…", endVoice:"إنهاء المحادثة الصوتية", thinking:"يفكر M.AI…", speaking:"يتحدث M.AI…", waiting:"بانتظار M.AI…", writing:"يكتب الرد…", waitingProgress:"بانتظار تحديث من n8n…", requestProgress:"تقدّم الطلب", searching:"يبحث في الويب", reading:"يقرأ المواد المرجعية", preparing:"يحضّر إجابتك", working:"جارٍ العمل", completed:"اكتمل", failed:"تعذّر التنفيذ", waitingStatus:"بانتظار البدء", sources:"المصادر والمراجع", activity:"النشاط", toolUsed:"استخدم أداة", copy:"نسخ", copied:"تم النسخ", copyFailed:"تعذّر النسخ", n8nUrl:"تحتاج M.AI إلى خادم متصل في النسخة العامة.", emptyReply:"أعاد n8n استجابة فارغة.", unreachable:"تعذّر الاتصال بـ M.AI.", requestTimeout:"انتهت مهلة الطلب. حاول مرة أخرى.", voiceNoText:"وصل الرد الصوتي، لكن n8n لم يرفق نص الرد.", voiceFailed:"تعذّر على M.AI إكمال هذا الرد الصوتي.", voiceEnded:"انتهت المحادثة الصوتية قبل وصول الرد.", reachError:"تعذّر الاتصال بـ M.AI", voiceWebhookError:"فشل الطلب الصوتي. تحقق من استجابة n8n webhook.", micPermission:"اسمح باستخدام الميكروفون والتعرّف على الكلام، ثم حاول مجددًا.", oneLane:"لغة واحدة غير متاحة؛ سنواصل باللغة الأخرى.", speechNetwork:"يتطلب التعرّف على الكلام اتصالًا بالإنترنت. تحقق من اتصالك.", browserSpeech:"تعذّر بدء التعرّف على الكلام في هذا المتصفح. جرّب أحدث إصدار من Chrome للحاسوب.", unsupportedVoice:"الإدخال الصوتي المباشر غير مدعوم في هذا المتصفح. جرّب أحدث إصدار من Chrome.", micAccess:"اسمح للموقع باستخدام الميكروفون، ثم حاول مجددًا.", micStart:"تعذّر تشغيل الميكروفون. تحقق من اتصاله.", noMicrophone:"لا يوفّر هذا المتصفح مسارًا صوتيًا من الميكروفون.", voiceOnlyAudio:"يحتاج الرد الصوتي إلى نص أو بيانات صوتية.", voiceNoReply:"لم يُرجع webhook نصًا أو صوتًا.", audioEmpty:"أعاد n8n ملفًا صوتيًا فارغًا.", playAudio:"تعذّر تشغيل الملف الصوتي المُعاد.", switchTheme:"التبديل إلى الوضع {mode}", dark:"الداكن", light:"الفاتح", sessionError:"أعاد n8n خطأ HTTP {status}: {detail}", replyFieldError:"يجب أن تتضمن استجابة n8n حقلًا نصيًا مثل output أو response أو message." }
+  en: { eyebrow:"IDEAS WITHOUT LIMITS", headline:"BEYOND INFINITE", suggestionPython:"Help me build a Python project", suggestionExplain:"Explain a complex idea simply", suggestionExplore:"Help me explore a new idea", messageLabel:"Message M.AI", inputPlaceholder:"Ask M.AI anything...",  sendMessage:"Send message", disclaimer:"A place where ideas grow, curiosity thrives, and possibilities unfold.", tryPrompt:"Try a prompt", conversation:"Conversation", footerCenter:"Designed for curiosity.", footerRight:"Private workspace", colorTheme:"Color theme", assistant:"M.AI assistant",    thinking:"M.AI is thinking…",  waiting:"Waiting for M.AI…", writing:"Writing your reply…", waitingProgress:"Waiting for progress from n8n…", requestProgress:"Request progress", searching:"Searching the web", reading:"Reading reference materials", preparing:"Preparing your answer", working:"Working", completed:"Completed", failed:"Failed", waitingStatus:"Waiting", sources:"Sources & References", activity:"Activity", toolUsed:"Tool used", copy:"Copy", copied:"Copied", copyFailed:"Copy failed", n8nUrl:"M.AI requires a configured backend in this public edition.", emptyReply:"n8n returned an empty response.", unreachable:"I couldn’t reach M.AI.", requestTimeout:"The request timed out. Please try again.",                  switchTheme:"Switch to {mode} mode", dark:"dark", light:"light", sessionError:"n8n returned HTTP {status}: {detail}", replyFieldError:"n8n response must include a text field such as output, response, or message." },
+  ar: { eyebrow:"أفكار بلا حدود", headline:"ما وراء اللانهاية", suggestionPython:"ساعدني في بناء مشروع بايثون", suggestionExplain:"اشرح فكرة معقدة ببساطة", suggestionExplore:"ساعدني في استكشاف فكرة جديدة", messageLabel:"أرسل رسالة إلى M.AI", inputPlaceholder:"اسأل M.AI أي شيء...",  sendMessage:"إرسال الرسالة", disclaimer:"مساحة تنمو فيها الأفكار ويزدهر الفضول وتتسع الاحتمالات.", tryPrompt:"جرّب أحد الاقتراحات", conversation:"المحادثة", footerCenter:"صُمم بدافع الفضول.", footerRight:"مساحة خاصة", colorTheme:"السمة اللونية", assistant:"مساعد M.AI",    thinking:"يفكر M.AI…",  waiting:"بانتظار M.AI…", writing:"يكتب الرد…", waitingProgress:"بانتظار تحديث من n8n…", requestProgress:"تقدّم الطلب", searching:"يبحث في الويب", reading:"يقرأ المواد المرجعية", preparing:"يحضّر إجابتك", working:"جارٍ العمل", completed:"اكتمل", failed:"تعذّر التنفيذ", waitingStatus:"بانتظار البدء", sources:"المصادر والمراجع", activity:"النشاط", toolUsed:"استخدم أداة", copy:"نسخ", copied:"تم النسخ", copyFailed:"تعذّر النسخ", n8nUrl:"تحتاج M.AI إلى خادم متصل في النسخة العامة.", emptyReply:"أعاد n8n استجابة فارغة.", unreachable:"تعذّر الاتصال بـ M.AI.", requestTimeout:"انتهت مهلة الطلب. حاول مرة أخرى.",                  switchTheme:"التبديل إلى الوضع {mode}", dark:"الداكن", light:"الفاتح", sessionError:"أعاد n8n خطأ HTTP {status}: {detail}", replyFieldError:"يجب أن تتضمن استجابة n8n حقلًا نصيًا مثل output أو response أو message." }
 };
-Object.assign(UI_TEXT.en, {startVoice:"Start voice conversation"});
-Object.assign(UI_TEXT.ar, {startVoice:"بدء المحادثة الصوتية"});
 Object.assign(UI_TEXT.en, {online:"Online", offline:"Offline"});
 Object.assign(UI_TEXT.ar, {online:"Online", offline:"Offline"});
 Object.assign(UI_TEXT.en, {connecting:"Connecting to M.AI…",processing:"M.AI is processing your request…",receiving:"Receiving response…"});
@@ -26,8 +20,6 @@ Object.assign(UI_TEXT.en, {editMessage:"Edit", regenerate:"Regenerate", editing:
 Object.assign(UI_TEXT.ar, {editMessage:"تعديل", regenerate:"إعادة التوليد", editing:"تعديل رسالة سابقة — أرسلها للتحديث", cancelEdit:"إلغاء التعديل", updateMessage:"تحديث الرسالة"});
 Object.assign(UI_TEXT.en, {language:"Language", home:"M.AI home", scrollableTable:"Scrollable table"});
 Object.assign(UI_TEXT.ar, {language:"اللغة", home:"الصفحة الرئيسية لـ M.AI", online:"متصل", offline:"غير متصل", scrollableTable:"جدول قابل للتمرير أفقيًا"});
-Object.assign(UI_TEXT.en, {voiceCancelled:"Voice conversation ended before the reply arrived."});
-Object.assign(UI_TEXT.ar, {voiceCancelled:"انتهت المحادثة الصوتية قبل وصول الرد."});
 const PROMPT_OPTIONS = [
   { en:"Help me build a Python project", ar:"ساعدني في بناء مشروع بايثون" },
   { en:"Explain a complex idea simply", ar:"اشرح فكرة معقدة ببساطة" },
@@ -47,7 +39,7 @@ const PROMPT_OPTIONS = [
 ];
 const promptSuggestions = document.querySelector(".prompt-suggestions");
 if (!N8N_WEBHOOK_URL) {
-  for (const control of [input, sendBtn, micBtn, ...document.querySelectorAll(".prompt-suggestion")]) control.disabled = true;
+  for (const control of [input, sendBtn, ...document.querySelectorAll(".prompt-suggestion")]) control.disabled = true;
 }
 let currentLanguage = "en";
 function t(key, values = {}) {
@@ -83,7 +75,7 @@ function renderConnectionStatus() {
   const composerHint = document.querySelector(".composer-hint");
   const isOnline = n8nStatusDot?.classList.contains("is-online") || false;
   composerHint?.classList.toggle("is-online", isOnline);
-  if (!hintText || requestInProgress || editingTurnId || voiceModeActive) return;
+  if (!hintText || requestInProgress || editingTurnId) return;
   hintText.textContent = t(isOnline ? "online" : "offline");
 }
 
@@ -122,10 +114,6 @@ function applyLanguage(language) {
     themeBtn.setAttribute("aria-label", t("switchTheme", {mode:t(document.body.classList.contains("light") ? "dark" : "light")}));
     themeBtn.title = themeBtn.getAttribute("aria-label");
   }
-  syncMicLabel();
-  if (voiceModeActive && ["listening", "speaking"].includes(voiceOverlay.dataset.state)) {
-    voiceStatus.textContent = t(voiceOverlay.dataset.state);
-  }
   renderConnectionStatus();
   try { localStorage.setItem(LANGUAGE_KEY, currentLanguage); } catch {}
 }
@@ -135,7 +123,6 @@ window.addEventListener("message", (event) => {
   if (event.data?.type !== "INFINITE_LEARNING_LANGUAGE") return;
   applyLanguage(event.data.language === "ar" ? "ar" : "en");
 });
-let voiceModeActive = false;
 
 async function checkN8nStatus() {
   if (!N8N_WEBHOOK_URL) { setN8nStatus(false); return; }
@@ -189,34 +176,6 @@ window.addEventListener("message", event => {
 });
 window.addEventListener("online", checkN8nStatus);
 window.addEventListener("offline", () => setN8nStatus(false));
-let voiceAudioContext = null;
-let voiceRequestController = null;
-const VOICE_TRANSCRIPTION_LANES = [
-  { key: "ar", language: "ar-EG" },
-  { key: "en", language: "en-US" },
-];
-let voiceRecognitions = new Map();
-let voiceRecognitionTracks = new Map();
-let voiceDisabledLanes = new Set();
-let voiceMicStream = null;
-let voiceTranscriptBuffer = { ar: "", en: "" };
-let voiceTurnTimer = null;
-let voiceRestartTimer = null;
-let voiceTurnInFlight = false;
-let voiceCaptionFrame = null;
-let voiceCaptionSentence = -1;
-let voiceCaptionWord = -1;
-let voiceCaptionActiveWord = null;
-let voiceCaptionActiveText = "";
-let voiceCaptionActiveLength = -1;
-let activeVoiceAudio = null;
-let activeVoiceObjectUrl = null;
-let activeVoiceSourceNode = null;
-let voicePlaybackAnalyser = null;
-let finishVoicePlayback = null;
-let voiceOrbAnimationFrame = null;
-let voiceOrbLevel = 0;
-let voicePulseUntil = 0;
 let toastTimer;
 let requestInProgress = false;
 let editingTurnId = "";
@@ -424,7 +383,6 @@ async function submitToN8n(displayText, requestBody, isFormData = false, options
   document.body.classList.add("has-conversation");
   requestInProgress = true;
   sendBtn.disabled = true;
-  micBtn.disabled = true;
   const hintText = document.getElementById("hintText");
   hintText.textContent = t("connecting");
   const pendingReply = options.assistantMessage || addMessage(t("thinking"), "system pending");
@@ -460,7 +418,7 @@ async function submitToN8n(displayText, requestBody, isFormData = false, options
     const response = await fetch(N8N_WEBHOOK_URL, {
       method: "POST",
       headers: isFormData
-        ? { Accept: "text/event-stream, application/x-ndjson, application/json, text/plain, audio/*" }
+        ? { Accept: "text/event-stream, application/x-ndjson, application/json, text/plain" }
         : { "Content-Type": "application/json", Accept: "text/event-stream, application/x-ndjson, application/json, text/plain" },
       body: outgoingBody,
       signal: requestController.signal,
@@ -495,7 +453,6 @@ async function submitToN8n(displayText, requestBody, isFormData = false, options
     stopProgressWatch();
     requestInProgress = false;
     sendBtn.disabled = false;
-    micBtn.disabled = false;
     sendBtn.setAttribute("aria-label", t("sendMessage"));
     renderConnectionStatus();
   }
@@ -503,7 +460,7 @@ async function submitToN8n(displayText, requestBody, isFormData = false, options
 
 function sendMessage() {
   const text = input.value.trim();
-  if (!text || requestInProgress || voiceModeActive) return;
+  if (!text || requestInProgress) return;
   input.value = "";
   input.style.height = "auto";
   input.dispatchEvent(new Event("input"));
@@ -540,7 +497,7 @@ input.addEventListener("keydown", (event) => {
 });
 conversation.addEventListener("click", (event) => {
   const button = event.target.closest("[data-message-action]");
-  if (!button || requestInProgress || voiceModeActive) return;
+  if (!button || requestInProgress) return;
   const message = button.closest(".message");
   const turnId = message?.dataset.turnId;
   const turn = turnId && textTurns.get(turnId);
@@ -582,728 +539,6 @@ promptSuggestions?.addEventListener("click", (event) => {
   input.value = suggestion.dataset.promptSuggestion || "";
   input.dispatchEvent(new Event("input", { bubbles: true }));
   input.focus();
-});
-
-function setVoiceState(state, message) {
-  voiceOverlay.dataset.state = state;
-  const key = { listening:"listening", thinking:"thinking", speaking:"speaking" }[state];
-  voiceStatus.textContent = state === "error" ? t("reachError") : key && !message.includes(" · ") ? t(key) : message;
-  if (state === "speaking") startVoiceOrbAnimation();
-  else stopVoiceOrbAnimation();
-}
-
-function startSpeechRecognition() {
-  if (!voiceModeActive || voiceTurnInFlight || !voiceMicStream) return;
-  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const sourceTrack = voiceMicStream.getAudioTracks()[0];
-  if (!Recognition || !sourceTrack || sourceTrack.readyState !== "live") return;
-
-  for (const lane of VOICE_TRANSCRIPTION_LANES) {
-    if (!voiceModeActive || !voiceMicStream) return;
-    if (voiceRecognitions.has(lane.key) || voiceDisabledLanes.has(lane.key)) continue;
-
-    const recognition = new Recognition();
-    const audioTrack = sourceTrack.clone();
-    voiceRecognitions.set(lane.key, recognition);
-    voiceRecognitionTracks.set(lane.key, audioTrack);
-    recognition.lang = lane.language;
-    recognition.continuous = true;
-    recognition.interimResults = true;
-    recognition.maxAlternatives = 1;
-
-    recognition.onresult = (event) => {
-      let receivedFinalText = false;
-      for (let index = event.resultIndex; index < event.results.length; index += 1) {
-        const result = event.results[index];
-        const transcript = result[0]?.transcript?.trim();
-        if (result.isFinal && transcript) {
-          voiceTranscriptBuffer[lane.key] = `${voiceTranscriptBuffer[lane.key]} ${transcript}`.trim();
-          receivedFinalText = true;
-        }
-      }
-      if (receivedFinalText) {
-        window.clearTimeout(voiceTurnTimer);
-        voiceTurnTimer = window.setTimeout(flushVoiceTranscript, 1700);
-      }
-    };
-
-    recognition.onerror = (event) => {
-      if (["not-allowed", "service-not-allowed", "audio-capture"].includes(event.error)) {
-        voiceDisabledLanes.add(lane.key);
-        const remainingLane = VOICE_TRANSCRIPTION_LANES.some((candidate) =>
-          candidate.key !== lane.key && !voiceDisabledLanes.has(candidate.key)
-        );
-        if (!remainingLane) {
-          showToast(t("micPermission"));
-          endVoiceConversation();
-        } else {
-          showToast(t("oneLane"));
-        }
-      } else if (event.error === "network") {
-        voiceDisabledLanes.add(lane.key);
-        const remainingLane = VOICE_TRANSCRIPTION_LANES.some((candidate) =>
-          candidate.key !== lane.key && !voiceDisabledLanes.has(candidate.key)
-        );
-        if (!remainingLane) {
-          showToast(t("speechNetwork"));
-          endVoiceConversation();
-        } else {
-          showToast(t("oneLane"));
-        }
-      } else if (event.error !== "no-speech" && event.error !== "aborted") {
-        console.warn(`Speech recognition issue (${lane.key}):`, event.error);
-      }
-    };
-
-    recognition.onend = () => {
-      if (voiceRecognitions.get(lane.key) === recognition) voiceRecognitions.delete(lane.key);
-      const endedTrack = voiceRecognitionTracks.get(lane.key);
-      if (endedTrack === audioTrack) voiceRecognitionTracks.delete(lane.key);
-      audioTrack.stop();
-      if (!voiceModeActive || voiceTurnInFlight) return;
-      if ((voiceTranscriptBuffer.ar || voiceTranscriptBuffer.en) && !voiceTurnTimer) {
-        voiceTurnTimer = window.setTimeout(flushVoiceTranscript, 1700);
-      }
-      scheduleSpeechRecognition();
-    };
-
-    try {
-      recognition.start(audioTrack);
-      micBtn.classList.add("listening");
-      setVoiceState("listening", "Listening…");
-    } catch (error) {
-      if (voiceRecognitions.get(lane.key) === recognition) voiceRecognitions.delete(lane.key);
-      if (voiceRecognitionTracks.get(lane.key) === audioTrack) voiceRecognitionTracks.delete(lane.key);
-      audioTrack.stop();
-      voiceDisabledLanes.add(lane.key);
-      console.warn(`Speech recognition could not start (${lane.key}):`, error);
-      const remainingLane = VOICE_TRANSCRIPTION_LANES.some((candidate) =>
-        candidate.key !== lane.key && !voiceDisabledLanes.has(candidate.key)
-      );
-      if (!remainingLane) {
-        showToast(t("browserSpeech"));
-        endVoiceConversation();
-      }
-    }
-  }
-}
-
-function scheduleSpeechRecognition(delay = 350) {
-  window.clearTimeout(voiceRestartTimer);
-  if (!voiceModeActive || voiceTurnInFlight || !voiceMicStream) return;
-  voiceRestartTimer = window.setTimeout(() => {
-    voiceRestartTimer = null;
-    startSpeechRecognition();
-  }, delay);
-}
-
-function flushVoiceTranscript() {
-  window.clearTimeout(voiceTurnTimer);
-  voiceTurnTimer = null;
-  const transcripts = {
-    ar: voiceTranscriptBuffer.ar.trim(),
-    en: voiceTranscriptBuffer.en.trim(),
-  };
-  voiceTranscriptBuffer = { ar: "", en: "" };
-  if ((!transcripts.ar && !transcripts.en) || !voiceModeActive || voiceTurnInFlight) return;
-  voiceLiveReply.replaceChildren();
-  voiceLiveReply.hidden = true;
-  voiceCaptionSentence = -1;
-  voiceCaptionWord = -1;
-  voiceCaptionActiveWord = null;
-  for (const recognition of voiceRecognitions.values()) recognition.stop();
-  submitVoiceTurn(transcripts);
-}
-
-function extractVoiceAudio(data) {
-  if (!data || typeof data !== "object") return null;
-  if (Array.isArray(data)) return extractVoiceAudio(data[0]);
-  const nested = [data.json, data.body, data.data, data.result].find((value) => value && typeof value === "object");
-  if (nested) {
-    const found = extractVoiceAudio(nested);
-    if (found) return found;
-  }
-
-  const mimeType = data.audioMimeType || data.mimeType || data.contentType || "audio/mpeg";
-  const url = data.audioUrl || data.audio_url;
-  if (typeof url === "string" && /^(https?:|blob:|data:)/i.test(url)) return { url };
-
-  const audioObject = data.audio && typeof data.audio === "object" ? data.audio : null;
-  if (audioObject) {
-    const found = extractVoiceAudio(audioObject);
-    if (found) return found;
-  }
-  const encoded = data.audioBase64 || data.audioData || data.base64 || data.data || (typeof data.audio === "string" ? data.audio : "");
-  if (typeof encoded !== "string" || !encoded.trim()) return null;
-  if (/^(https?:|blob:|data:)/i.test(encoded)) return { url: encoded };
-
-  const payload = encoded.replace(/^data:[^,]*;base64,/i, "").replace(/\s/g, "");
-  try {
-    const binary = atob(payload);
-    const chunks = [];
-    for (let offset = 0; offset < binary.length; offset += 8192) {
-      const slice = binary.slice(offset, offset + 8192);
-      const bytes = new Uint8Array(slice.length);
-      for (let index = 0; index < slice.length; index++) bytes[index] = slice.charCodeAt(index);
-      chunks.push(bytes);
-    }
-    return { blob: new Blob(chunks, { type: mimeType }) };
-  } catch {
-    return null;
-  }
-}
-
-async function readVoiceResponse(response) {
-  if (!response.ok) {
-    const detail = await response.text();
-    throw new Error(`n8n returned HTTP ${response.status}: ${detail.slice(0, 220)}`);
-  }
-  const contentType = response.headers.get("content-type") || "";
-  if (contentType.startsWith("audio/") || contentType.includes("application/octet-stream")) {
-    const blob = await response.blob();
-    if (!blob.size) throw new Error("n8n returned an empty audio response.");
-    return { audio: { blob } };
-  }
-
-  const raw = await response.text();
-  if (!raw.trim()) throw new Error("n8n returned an empty response.");
-  let data;
-  try {
-    data = JSON.parse(raw);
-  } catch {
-    return { reply: raw.trim(), activities: [], sources: [] };
-  }
-
-  const audio = extractVoiceAudio(data);
-  const segments = data.segments || data.alignment?.segments || data.data?.segments || [];
-  const transcript = extractUserTranscript(data);
-  let reply = "";
-  let activities = [];
-  let sources = [];
-  try {
-    const result = await getAgentReply(new Response(raw));
-    reply = typeof result === "string" ? result : result.reply;
-    activities = typeof result === "object" ? result.activities || [] : [];
-    sources = typeof result === "object" ? result.sources || [] : [];
-  } catch (error) {
-    if (!audio) throw error;
-  }
-  if (!reply && !audio) throw new Error("The voice response needs reply text or audio data.");
-  return { reply, activities, sources, audio, segments, transcript };
-}
-
-function extractUserTranscript(data) {
-  if (!data || typeof data !== "object") return "";
-  if (Array.isArray(data)) return extractUserTranscript(data[0]);
-  const transcript = [
-    data.correctedTranscript,
-    data.corrected_transcript,
-    data.mergedTranscript,
-    data.merged_transcript,
-    data.userTranscript,
-    data.user_transcript,
-    data.transcript,
-    data.recognizedText,
-    data.chatInput,
-    data.message,
-  ]
-    .find((value) => typeof value === "string" && value.trim());
-  if (transcript) return transcript.trim();
-  for (const nested of [data.json, data.body, data.data, data.result, data.response]) {
-    if (nested && typeof nested === "object") {
-      const found = extractUserTranscript(nested);
-      if (found) return found;
-    }
-  }
-  return "";
-}
-
-function updateVoiceCaption(segments, currentTime) {
-  if (!Array.isArray(segments) || !segments.length) return;
-  let wordIndex = -1;
-  for (let index = 0; index < segments.length; index += 1) {
-    if (currentTime >= Number(segments[index].start)) wordIndex = index;
-    else break;
-  }
-  if (wordIndex < 0) return;
-
-  const isSentenceEnd = (segment) => /[.!?؟。…]["'”’)}\]]*$/.test(String(segment.text ?? "").trim());
-  let sentenceStart = wordIndex;
-  while (sentenceStart > 0 && !isSentenceEnd(segments[sentenceStart - 1])) sentenceStart -= 1;
-  let sentenceEnd = wordIndex;
-  while (sentenceEnd < segments.length - 1 && !isSentenceEnd(segments[sentenceEnd])) sentenceEnd += 1;
-
-  const currentSegment = segments[wordIndex];
-  const start = Number(currentSegment.start) || 0;
-  const end = Math.max(start + 0.01, Number(currentSegment.end) || start + 0.1);
-  const progress = Math.min(1, Math.max(0, (currentTime - start) / (end - start)));
-  if (sentenceStart !== voiceCaptionSentence) {
-    voiceLiveReply.replaceChildren();
-    voiceLiveReply.dir = "auto";
-    voiceCaptionSentence = sentenceStart;
-    voiceCaptionWord = sentenceStart - 1;
-    voiceCaptionActiveWord = null;
-    voiceCaptionActiveText = "";
-    voiceCaptionActiveLength = -1;
-  }
-  for (let index = voiceCaptionWord + 1; index <= wordIndex && index <= sentenceEnd; index += 1) {
-    if (voiceCaptionActiveWord) {
-      voiceCaptionActiveWord.textContent = voiceCaptionActiveText;
-      voiceCaptionActiveWord.classList.remove("is-current");
-      voiceCaptionActiveWord = null;
-    }
-    const token = cleanCaptionToken(segments[index].text);
-    if (index > sentenceStart) voiceLiveReply.append(document.createTextNode(" "));
-    const word = document.createElement("span");
-    word.className = "voice-live-word";
-    word.textContent = token;
-    if (index === wordIndex) {
-      word.classList.add("is-current");
-      voiceCaptionActiveWord = word;
-      voiceCaptionActiveText = token;
-      voiceCaptionActiveLength = -1;
-    }
-    voiceLiveReply.append(word);
-    voiceCaptionWord = index;
-  }
-  if (voiceCaptionActiveWord) {
-    const letters = window.Intl?.Segmenter
-      ? Array.from(new Intl.Segmenter("ar", { granularity: "grapheme" }).segment(voiceCaptionActiveText), (part) => part.segment)
-      : Array.from(voiceCaptionActiveText);
-    const visibleLength = Math.min(letters.length, Math.max(1, Math.ceil(letters.length * progress)));
-    if (visibleLength !== voiceCaptionActiveLength) {
-      voiceCaptionActiveWord.textContent = letters.slice(0, visibleLength).join("");
-      voiceCaptionActiveLength = visibleLength;
-    }
-  }
-  voiceLiveReply.hidden = false;
-}
-
-function cleanCaptionToken(value) {
-  return String(value ?? "")
-    .replace(/\*\*|__|[*_`~]/g, "")
-    .replace(/^\s*[-+•]\s*/, "")
-    .replace(/^\[(?:angry|sad|embarrassed|emphasis|whispering|soft|breathy|excited)\]\s*/i, "")
-    .trim();
-}
-
-function estimateVoiceWordSegments(text, duration) {
-  const words = String(text ?? "")
-    .replace(/\*\*|__|[*_`~]/g, "")
-    .replace(/^\s*#{1,6}\s+/gm, "")
-    .replace(/^\s*[-+•]\s+/gm, "")
-    .trim().split(/\s+/).filter(Boolean);
-  if (!words.length || !Number.isFinite(duration) || duration <= 0) return [];
-
-  const weights = words.map((word) => {
-    const letters = window.Intl?.Segmenter
-      ? Array.from(new Intl.Segmenter("ar", { granularity: "grapheme" }).segment(word)).length
-      : Array.from(word).length;
-    const punctuationPause = /[.!?؟。…]["'”’)}\]]*$/.test(word) ? 2.8 : /[,،;؛:]$/.test(word) ? 1.2 : 0;
-    return Math.max(1, letters) + punctuationPause;
-  });
-  const usableDuration = Math.max(0.1, duration - 0.12);
-  const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
-  let cursor = 0.06;
-  return words.map((word, index) => {
-    const slot = usableDuration * (weights[index] / totalWeight);
-    const segment = { text: `${index ? " " : ""}${word}`, start: cursor, end: cursor + slot * 0.84 };
-    cursor += slot;
-    return segment;
-  });
-}
-
-function startVoiceOrbAnimation() {
-  if (voiceOrbAnimationFrame || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-  voiceOrbAnimationFrame = window.requestAnimationFrame(animateVoiceOrb);
-}
-
-function animateVoiceOrb() {
-  if (!voiceModeActive || voiceOverlay.dataset.state !== "speaking") {
-    stopVoiceOrbAnimation();
-    return;
-  }
-
-  const now = Date.now();
-  let targetLevel;
-  if (voicePlaybackAnalyser) {
-    const samples = new Uint8Array(voicePlaybackAnalyser.fftSize);
-    voicePlaybackAnalyser.getByteTimeDomainData(samples);
-    let energy = 0;
-    for (const sample of samples) {
-      const centered = (sample - 128) / 128;
-      energy += centered * centered;
-    }
-    targetLevel = Math.min(1, Math.sqrt(energy / samples.length) * 4.5);
-  } else {
-    targetLevel = now < voicePulseUntil ? 0.9 : 0.24 + (Math.sin(now / 105) + 1) * 0.1;
-  }
-
-  voiceOrbLevel += (targetLevel - voiceOrbLevel) * 0.28;
-  voiceOverlay.style.setProperty("--voice-scale", (1.02 + voiceOrbLevel * 0.2).toFixed(3));
-  voiceOverlay.style.setProperty("--voice-glow-opacity", (0.35 + voiceOrbLevel * 0.55).toFixed(3));
-  voiceOverlay.style.setProperty("--voice-glow-blur", `${(30 - voiceOrbLevel * 12).toFixed(1)}px`);
-  voiceOverlay.style.setProperty("--voice-layer-blur", `${(23 - voiceOrbLevel * 6).toFixed(1)}px`);
-  voiceOrbAnimationFrame = window.requestAnimationFrame(animateVoiceOrb);
-}
-
-function stopVoiceOrbAnimation() {
-  if (voiceOrbAnimationFrame) window.cancelAnimationFrame(voiceOrbAnimationFrame);
-  voiceOrbAnimationFrame = null;
-  voiceOrbLevel = 0;
-  voiceOverlay.style.setProperty("--voice-scale", "1");
-  voiceOverlay.style.setProperty("--voice-glow-opacity", ".4");
-  voiceOverlay.style.setProperty("--voice-glow-blur", "30px");
-  voiceOverlay.style.setProperty("--voice-layer-blur", "23px");
-}
-
-function playVoiceAudio(source, segments = [], reply = "") {
-  const objectUrl = source.blob ? URL.createObjectURL(source.blob) : "";
-  const src = objectUrl || source.url;
-  return new Promise((resolve, reject) => {
-    const audio = new Audio(src);
-    activeVoiceAudio = audio;
-    activeVoiceObjectUrl = objectUrl || null;
-    try {
-      const canAnalyzeAudio = objectUrl || src.startsWith("data:") || new URL(src, window.location.href).origin === window.location.origin;
-      if (canAnalyzeAudio && voiceAudioContext && voiceAudioContext.state !== "closed") {
-        voicePlaybackAnalyser = voiceAudioContext.createAnalyser();
-        voicePlaybackAnalyser.fftSize = 256;
-        voicePlaybackAnalyser.smoothingTimeConstant = 0.82;
-        activeVoiceSourceNode = voiceAudioContext.createMediaElementSource(audio);
-        activeVoiceSourceNode.connect(voicePlaybackAnalyser);
-        voicePlaybackAnalyser.connect(voiceAudioContext.destination);
-      }
-    } catch (error) {
-      console.warn("Voice orb audio analysis is unavailable:", error);
-      activeVoiceSourceNode?.disconnect();
-      activeVoiceSourceNode = null;
-      voicePlaybackAnalyser?.disconnect();
-      voicePlaybackAnalyser = null;
-    }
-    let settled = false;
-    const finish = (error) => {
-      if (settled) return;
-      settled = true;
-      audio.onended = null;
-      audio.onerror = null;
-      audio.onplay = null;
-      if (voiceCaptionFrame) window.cancelAnimationFrame(voiceCaptionFrame);
-      voiceCaptionFrame = null;
-      voiceLiveReply.replaceChildren();
-      voiceLiveReply.hidden = true;
-      if (activeVoiceAudio === audio) activeVoiceAudio = null;
-      if (activeVoiceObjectUrl === objectUrl && objectUrl) {
-        URL.revokeObjectURL(objectUrl);
-        activeVoiceObjectUrl = null;
-      }
-      activeVoiceSourceNode?.disconnect();
-      activeVoiceSourceNode = null;
-      voicePlaybackAnalyser?.disconnect();
-      voicePlaybackAnalyser = null;
-      finishVoicePlayback = null;
-      if (error) reject(error);
-      else resolve();
-    };
-    finishVoicePlayback = () => {
-      audio.pause();
-      finish();
-    };
-    let captionSegments = Array.isArray(segments) ? segments : [];
-    if (!captionSegments.length && reply) {
-      audio.addEventListener("loadedmetadata", () => {
-        captionSegments = estimateVoiceWordSegments(reply, audio.duration);
-      }, { once: true });
-    }
-    if (captionSegments.length || reply) {
-      voiceCaptionSentence = -1;
-      voiceCaptionWord = -1;
-      voiceCaptionActiveWord = null;
-      voiceCaptionActiveText = "";
-      voiceCaptionActiveLength = -1;
-      const syncCaption = () => {
-        if (audio.paused || audio.ended) return;
-        if (!captionSegments.length && Number.isFinite(audio.duration)) {
-          captionSegments = estimateVoiceWordSegments(reply, audio.duration);
-        }
-        updateVoiceCaption(captionSegments, audio.currentTime);
-        voiceCaptionFrame = window.requestAnimationFrame(syncCaption);
-      };
-      audio.onplay = syncCaption;
-    }
-    audio.onended = () => finish();
-    audio.onerror = () => finish(new Error("The returned audio could not be played."));
-    audio.play().catch(finish);
-  });
-}
-
-function speakVoiceText(text) {
-  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance || !text) return Promise.resolve(false);
-  window.speechSynthesis.cancel();
-  return new Promise((resolve) => {
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = /[\u0600-\u06FF]/.test(text) ? "ar-EG" : "en-US";
-    utterance.rate = 1;
-    utterance.pitch = 1;
-    utterance.onboundary = () => { voicePulseUntil = Date.now() + 150; };
-    utterance.onend = () => {
-      finishVoicePlayback = null;
-      resolve(true);
-    };
-    utterance.onerror = () => {
-      finishVoicePlayback = null;
-      resolve(false);
-    };
-    finishVoicePlayback = () => {
-      window.speechSynthesis.cancel();
-      finishVoicePlayback = null;
-      resolve(false);
-    };
-    window.speechSynthesis.speak(utterance);
-  });
-}
-
-async function submitVoiceTurn(transcripts) {
-  if (!voiceModeActive || voiceTurnInFlight) return;
-  voiceTurnInFlight = true;
-  voiceRequestController = new AbortController();
-  const fallbackTranscript = transcripts.ar || transcripts.en;
-  const userMessage = addMessage(fallbackTranscript, "user");
-  const turnId = `voice-${++nextTurnId}`;
-  const turn = {
-    turnId,
-    question: fallbackTranscript,
-    userMessage,
-    assistantMessage: null,
-    sessionId: getSessionId(),
-    mode: "voice",
-  };
-  userMessage.dataset.turnId = turnId;
-  userMessage.dataset.messageText = fallbackTranscript;
-  addTurnActions(userMessage, ["copy", "edit"]);
-  textTurns.set(turnId, turn);
-  document.body.classList.add("has-conversation");
-  const pendingReply = addMessage(t("thinking"), "system pending");
-  pendingReply.dataset.turnId = turnId;
-  turn.assistantMessage = pendingReply;
-  setVoiceState("thinking", "M.AI is thinking…");
-  const requestId = createSessionId();
-  const progress = showExecutionProgress(pendingReply, (stage, status) => {
-    if (voiceModeActive) setVoiceState("thinking", `${stage} · ${status}`);
-  });
-  const stopProgressWatch = monitorN8nProgress(requestId, progress, voiceRequestController.signal);
-
-  try {
-    const response = await fetch(N8N_WEBHOOK_URL, {
-      method: "POST",
-      headers: {
-        Accept: "audio/*, application/json, text/plain",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        chatInput: fallbackTranscript,
-        transcriptAr: transcripts.ar,
-        transcriptEn: transcripts.en,
-        sessionId: turn.sessionId,
-        requestId,
-        mode: "voice",
-        responseMode: "audio",
-        language: currentLanguage,
-      }),
-      signal: voiceRequestController.signal,
-    });
-    const result = await readVoiceResponse(response);
-    stopProgressWatch();
-    if (result.transcript) {
-      turn.question = result.transcript;
-      userMessage.textContent = result.transcript;
-      userMessage.dataset.messageText = result.transcript;
-      addTurnActions(userMessage, ["copy", "edit"]);
-    }
-    let revealPromise = Promise.resolve();
-    if (result.reply) {
-      renderMarkdown(pendingReply, result.reply);
-      renderActivities(pendingReply, result.activities);
-      renderSources(pendingReply, result.sources);
-      pendingReply.classList.remove("pending");
-      turn.reply = result.reply;
-      addTurnActions(pendingReply, ["regenerate", "copy"]);
-      voiceLiveReply.replaceChildren();
-      voiceLiveReply.hidden = false;
-    } else if (result.audio) {
-      pendingReply.textContent = t("voiceNoText");
-      pendingReply.classList.remove("pending");
-      addTurnActions(pendingReply, ["regenerate"]);
-    }
-    if (!voiceModeActive) {
-      await revealPromise;
-      return;
-    }
-
-    if (result.audio) {
-      setVoiceState("speaking", "M.AI is speaking…");
-      try {
-        await Promise.all([playVoiceAudio(result.audio, result.segments, result.reply), revealPromise]);
-      } catch (error) {
-        console.warn("Could not play n8n audio response:", error);
-        if (result.reply) await Promise.all([speakVoiceText(result.reply), revealPromise]);
-        else throw error;
-      }
-    } else if (result.reply) {
-      setVoiceState("speaking", "M.AI is speaking…");
-      await Promise.all([speakVoiceText(result.reply), revealPromise]);
-    } else {
-      throw new Error("The webhook returned no reply or audio.");
-    }
-  } catch (error) {
-    stopProgressWatch();
-    if (error?.name !== "AbortError" && voiceModeActive) {
-      console.error("M.AI voice request failed:", error);
-      pendingReply.textContent = t("voiceFailed");
-      pendingReply.classList.remove("pending");
-      setVoiceState("error", "Couldn’t reach M.AI");
-      showToast(t("voiceWebhookError"));
-      await new Promise((resolve) => window.setTimeout(resolve, 1300));
-    } else if (error?.name === "AbortError") {
-      pendingReply.textContent = t("voiceCancelled");
-      pendingReply.classList.remove("pending");
-    }
-  } finally {
-    stopProgressWatch();
-    voiceRequestController = null;
-    voiceTurnInFlight = false;
-    if (voiceModeActive) {
-      setVoiceState("listening", "Listening…");
-      scheduleSpeechRecognition(500);
-    }
-  }
-}
-
-function endVoiceConversation() {
-  const shouldRestoreFocus = voiceOverlay.contains(document.activeElement);
-  voiceModeActive = false;
-  window.clearTimeout(voiceTurnTimer);
-  window.clearTimeout(voiceRestartTimer);
-  voiceTurnTimer = null;
-  voiceRestartTimer = null;
-  voiceTranscriptBuffer = { ar: "", en: "" };
-  voiceTurnInFlight = false;
-  for (const recognition of voiceRecognitions.values()) recognition.abort();
-  voiceRecognitions.clear();
-  for (const track of voiceRecognitionTracks.values()) track.stop();
-  voiceRecognitionTracks.clear();
-  voiceDisabledLanes.clear();
-  voiceMicStream?.getTracks().forEach((track) => track.stop());
-  voiceMicStream = null;
-  voiceRequestController?.abort();
-  voiceRequestController = null;
-  finishVoicePlayback?.();
-  stopVoiceOrbAnimation();
-  activeVoiceSourceNode?.disconnect();
-  activeVoiceSourceNode = null;
-  voicePlaybackAnalyser?.disconnect();
-  voicePlaybackAnalyser = null;
-  window.speechSynthesis?.cancel();
-  if (activeVoiceAudio) activeVoiceAudio.pause();
-  if (activeVoiceObjectUrl) URL.revokeObjectURL(activeVoiceObjectUrl);
-  activeVoiceAudio = null;
-  activeVoiceObjectUrl = null;
-  if (voiceAudioContext && voiceAudioContext.state !== "closed") voiceAudioContext.close().catch(() => {});
-  voiceAudioContext = null;
-  voiceOverlay.hidden = true;
-  if (shouldRestoreFocus) micBtn.focus();
-  micBtn.classList.remove("listening");
-  micBtn.disabled = false;
-  syncMicLabel();
-  sendBtn.disabled = requestInProgress;
-  renderConnectionStatus();
-}
-
-async function startVoiceConversation() {
-  if (requestInProgress || voiceModeActive) return;
-  if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) {
-    showToast(t("unsupportedVoice"));
-    return;
-  }
-
-  micBtn.disabled = true;
-  sendBtn.disabled = true;
-  voiceOverlay.hidden = false;
-  window.requestAnimationFrame(() => document.getElementById("endVoice").focus());
-  voiceModeActive = true;
-  voiceTranscriptBuffer = { ar: "", en: "" };
-  voiceDisabledLanes.clear();
-  voiceLiveReply.replaceChildren();
-  voiceLiveReply.hidden = true;
-  micBtn.classList.add("listening");
-  micBtn.disabled = false;
-  syncMicLabel();
-  setVoiceState("listening", "Listening…");
-  try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (AudioContextClass) {
-      voiceAudioContext = new AudioContextClass();
-      void voiceAudioContext.resume().catch(() => {});
-    }
-
-    if (!navigator.mediaDevices?.getUserMedia) {
-      throw new Error("This browser does not provide microphone audio tracks.");
-    }
-    voiceMicStream = await navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-    });
-    if (!voiceModeActive) {
-      voiceMicStream.getTracks().forEach((track) => track.stop());
-      voiceMicStream = null;
-      return;
-    }
-    startSpeechRecognition();
-  } catch (error) {
-    console.error("Could not start the voice conversation:", error);
-    endVoiceConversation();
-    showToast(error?.name === "NotAllowedError" || error?.name === "SecurityError"
-      ? t("micAccess")
-      : t("micStart"));
-  }
-}
-
-function syncMicLabel() {
-  const label = t(voiceModeActive ? "endVoice" : "startVoice");
-  micBtn.setAttribute("aria-label", label);
-  micBtn.title = label;
-}
-syncMicLabel();
-micBtn.addEventListener("click", () => {
-  if (voiceModeActive) endVoiceConversation();
-  else startVoiceConversation();
-});
-document.getElementById("endVoice").addEventListener("click", endVoiceConversation);
-
-document.addEventListener("keydown", (event) => {
-  const activeDialog = !voiceOverlay.hidden ? voiceOverlay : null;
-  if (!activeDialog) return;
-  if (event.key === "Escape") {
-    event.preventDefault();
-    endVoiceConversation();
-    return;
-  }
-  if (event.key !== "Tab") return;
-  const focusable = [...activeDialog.querySelectorAll('a[href],button:not([disabled]),textarea:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')]
-    .filter((element) => !element.hidden && element.getClientRects().length);
-  if (!focusable.length) {
-    event.preventDefault();
-    activeDialog.focus();
-    return;
-  }
-  const first = focusable[0];
-  const last = focusable[focusable.length - 1];
-  if (event.shiftKey && (document.activeElement === first || !activeDialog.contains(document.activeElement))) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && (document.activeElement === last || !activeDialog.contains(document.activeElement))) {
-    event.preventDefault();
-    first.focus();
-  }
 });
 
 function syncThemeSwitch() {

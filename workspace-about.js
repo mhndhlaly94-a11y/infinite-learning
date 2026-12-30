@@ -35,7 +35,6 @@ const WORKSPACE_ABOUT = {
       ["Tool Integration","I’m exploring connections to tools for web search, calculations, information retrieval, and reading content from different sources."],
       ["Knowledge & Books","Specialized technical references can help ground explanations. I’m working toward connecting relevant library material to the assistant."],
       ["Programming & Learning","M.AI aims to help people understand code, explore concepts, work through programming problems, and understand why an approach fits."],
-      ["Voice Interaction","I want people to be able to speak with M.AI and receive spoken replies in a natural, easy interaction."],
       ["Useful Results","Each capability should help people move a task forward, with clear responses and a comfortable experience."]
     ],
     technology:"The technology behind it",
@@ -87,7 +86,6 @@ const WORKSPACE_ABOUT = {
       ["تكامل الأدوات","أستكشف ربط المساعد بأدوات البحث والحساب والوصول إلى المعلومات وقراءة المحتوى من مصادر مختلفة."],
       ["المعرفة والكتب","تساعد المراجع التقنية المتخصصة في تقديم شرح يستند إلى المصادر. أعمل على ربط مواد المكتبة المناسبة بالمساعد."],
       ["البرمجة والتعلّم","يهدف M.AI إلى مساعدة المستخدم على فهم الكود واستكشاف المفاهيم وحل المشكلات البرمجية وفهم سبب ملاءمة الحل."],
-      ["التفاعل الصوتي","أريد أن يتمكن المستخدم من التحدث مع M.AI وتلقي ردود صوتية ضمن تجربة طبيعية وسهلة."],
       ["نتائج مفيدة","ينبغي أن تساعد كل ميزة في إحراز تقدم في المهمة، مع ردود واضحة وتجربة مريحة."]
     ],
     technology:"التقنيات المستخدمة",
