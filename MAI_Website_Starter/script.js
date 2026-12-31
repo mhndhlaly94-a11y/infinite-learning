@@ -22,8 +22,8 @@ const authGateButton = document.getElementById("authGateButton");
 const bookContextChip = document.getElementById("bookContextChip");
 const LANGUAGE_KEY = "mai-ui-language";
 const UI_TEXT = {
-  en: { eyebrow:"IDEAS WITHOUT LIMITS", headline:"BEYOND INFINITE", suggestionPython:"Help me build a Python project", suggestionExplain:"Explain a complex idea simply", suggestionExplore:"Help me explore a new idea", messageLabel:"Message M.AI", inputPlaceholder:"Ask M.AI anything...",  sendMessage:"Send message", disclaimer:"A place where ideas grow, curiosity thrives, and possibilities unfold.", tryPrompt:"Try a prompt", conversation:"Conversation", footerCenter:"Designed for curiosity.", footerRight:"Private workspace", colorTheme:"Color theme", assistant:"M.AI assistant",    thinking:"M.AI is thinking…",  waiting:"Waiting for M.AI…", writing:"Writing your reply…", waitingProgress:"Waiting for progress from n8n…", requestProgress:"Request progress", searching:"Searching the web", reading:"Reading reference materials", preparing:"Preparing your answer", working:"Working", completed:"Completed", failed:"Failed", waitingStatus:"Waiting", sources:"Sources & References", activity:"Activity", toolUsed:"Tool used", copy:"Copy", copied:"Copied", copyFailed:"Copy failed", n8nUrl:"M.AI requires a configured backend in this public edition.", emptyReply:"n8n returned an empty response.", unreachable:"I couldn’t reach M.AI.", requestTimeout:"The request timed out. Please try again.",                  switchTheme:"Switch to {mode} mode", dark:"dark", light:"light", sessionError:"n8n returned HTTP {status}: {detail}", replyFieldError:"n8n response must include a text field such as output, response, or message." },
-  ar: { eyebrow:"أفكار بلا حدود", headline:"ما وراء اللانهاية", suggestionPython:"ساعدني في بناء مشروع بايثون", suggestionExplain:"اشرح فكرة معقدة ببساطة", suggestionExplore:"ساعدني في استكشاف فكرة جديدة", messageLabel:"أرسل رسالة إلى M.AI", inputPlaceholder:"اسأل M.AI أي شيء...",  sendMessage:"إرسال الرسالة", disclaimer:"مساحة تنمو فيها الأفكار ويزدهر الفضول وتتسع الاحتمالات.", tryPrompt:"جرّب أحد الاقتراحات", conversation:"المحادثة", footerCenter:"صُمم بدافع الفضول.", footerRight:"مساحة خاصة", colorTheme:"السمة اللونية", assistant:"مساعد M.AI",    thinking:"يفكر M.AI…",  waiting:"بانتظار M.AI…", writing:"يكتب الرد…", waitingProgress:"بانتظار تحديث من n8n…", requestProgress:"تقدّم الطلب", searching:"يبحث في الويب", reading:"يقرأ المواد المرجعية", preparing:"يحضّر إجابتك", working:"جارٍ العمل", completed:"اكتمل", failed:"تعذّر التنفيذ", waitingStatus:"بانتظار البدء", sources:"المصادر والمراجع", activity:"النشاط", toolUsed:"استخدم أداة", copy:"نسخ", copied:"تم النسخ", copyFailed:"تعذّر النسخ", n8nUrl:"تحتاج M.AI إلى خادم متصل في النسخة العامة.", emptyReply:"أعاد n8n استجابة فارغة.", unreachable:"تعذّر الاتصال بـ M.AI.", requestTimeout:"انتهت مهلة الطلب. حاول مرة أخرى.",                  switchTheme:"التبديل إلى الوضع {mode}", dark:"الداكن", light:"الفاتح", sessionError:"أعاد n8n خطأ HTTP {status}: {detail}", replyFieldError:"يجب أن تتضمن استجابة n8n حقلًا نصيًا مثل output أو response أو message." }
+  en: { eyebrow:"IDEAS WITHOUT LIMITS", headline:"BEYOND INFINITE", suggestionPython:"Help me build a Python project", suggestionExplain:"Explain a complex idea simply", suggestionExplore:"Help me explore a new idea", messageLabel:"Message M.AI", inputPlaceholder:"Ask M.AI anything...",  sendMessage:"Send message", disclaimer:"A place where ideas grow, curiosity thrives, and possibilities unfold.", tryPrompt:"Try a prompt", conversation:"Conversation", footerCenter:"Designed for curiosity.", footerRight:"Private workspace", colorTheme:"Color theme", assistant:"M.AI assistant",    thinking:"Thinking…",  waiting:"Waiting for M.AI…", writing:"Writing your reply…", waitingProgress:"Thinking…", requestProgress:"Request progress", searching:"Searching the web", reading:"Reading reference materials", preparing:"Preparing your answer", working:"Working", completed:"Completed", failed:"Failed", waitingStatus:"Waiting", sources:"Sources & References", activity:"Activity", toolUsed:"Tool used", copy:"Copy", copied:"Copied", copyFailed:"Copy failed", n8nUrl:"M.AI requires a configured backend in this public edition.", emptyReply:"n8n returned an empty response.", unreachable:"I couldn’t reach M.AI.", requestTimeout:"The request timed out. Please try again.",                  switchTheme:"Switch to {mode} mode", dark:"dark", light:"light", sessionError:"n8n returned HTTP {status}: {detail}", replyFieldError:"n8n response must include a text field such as output, response, or message." },
+  ar: { eyebrow:"أفكار بلا حدود", headline:"ما وراء اللانهاية", suggestionPython:"ساعدني في بناء مشروع بايثون", suggestionExplain:"اشرح فكرة معقدة ببساطة", suggestionExplore:"ساعدني في استكشاف فكرة جديدة", messageLabel:"أرسل رسالة إلى M.AI", inputPlaceholder:"اسأل M.AI أي شيء...",  sendMessage:"إرسال الرسالة", disclaimer:"مساحة تنمو فيها الأفكار ويزدهر الفضول وتتسع الاحتمالات.", tryPrompt:"جرّب أحد الاقتراحات", conversation:"المحادثة", footerCenter:"صُمم بدافع الفضول.", footerRight:"مساحة خاصة", colorTheme:"السمة اللونية", assistant:"مساعد M.AI",    thinking:"Thinking…",  waiting:"بانتظار M.AI…", writing:"يكتب الرد…", waitingProgress:"Thinking…", requestProgress:"تقدّم الطلب", searching:"يبحث في الويب", reading:"يقرأ المواد المرجعية", preparing:"يحضّر إجابتك", working:"جارٍ العمل", completed:"اكتمل", failed:"تعذّر التنفيذ", waitingStatus:"بانتظار البدء", sources:"المصادر والمراجع", activity:"النشاط", toolUsed:"استخدم أداة", copy:"نسخ", copied:"تم النسخ", copyFailed:"تعذّر النسخ", n8nUrl:"تحتاج M.AI إلى خادم متصل في النسخة العامة.", emptyReply:"أعاد n8n استجابة فارغة.", unreachable:"تعذّر الاتصال بـ M.AI.", requestTimeout:"انتهت مهلة الطلب. حاول مرة أخرى.",                  switchTheme:"التبديل إلى الوضع {mode}", dark:"الداكن", light:"الفاتح", sessionError:"أعاد n8n خطأ HTTP {status}: {detail}", replyFieldError:"يجب أن تتضمن استجابة n8n حقلًا نصيًا مثل output أو response أو message." }
 };
 Object.assign(UI_TEXT.en, {online:"Online", offline:"Offline"});
 Object.assign(UI_TEXT.ar, {online:"Online", offline:"Offline"});
@@ -263,7 +263,7 @@ async function ensureConversation(firstMessage) {
   if (error) throw error;
   currentConversationId = data.id;
   try { localStorage.setItem(activeConversationStorageKey(), currentConversationId); } catch {}
-  await refreshChatHistory();
+  void refreshChatHistory();
   return currentConversationId;
 }
 
@@ -578,7 +578,7 @@ function showExecutionProgress(container, onStageChange) {
   progress.setAttribute("aria-live", "polite");
   progress.setAttribute("aria-label", t("requestProgress"));
   const empty = document.createElement("div");
-  empty.className = "execution-progress-empty";
+  empty.className = "execution-progress-empty thinking-indicator";
   empty.textContent = t("waitingProgress");
   progress.append(empty);
   const rows = new Map();
@@ -767,19 +767,24 @@ async function submitToN8n(displayText, requestBody, isFormData = false, options
     });
     hintText.textContent = t("processing");
     let hasStreamedText = false;
+    let streamedTextNode = null;
     const result = await readN8nResponse(response, (chunk) => {
       if (!hasStreamedText) {
         hasStreamedText = true;
         pendingReply.classList.remove("pending");
+        streamedTextNode = document.createTextNode("");
+        pendingReply.replaceChildren(streamedTextNode);
         hintText.textContent = t("receiving");
       }
-      pendingReply.textContent += chunk;
+      streamedTextNode.appendData(chunk);
     });
     stopProgressWatch();
     renderMarkdown(pendingReply, result.reply);
     renderActivities(pendingReply, result.activities);
     pendingReply.classList.remove("pending");
     renderSources(pendingReply, result.sources);
+    pendingReply.classList.add("reply-arrival");
+    window.setTimeout(() => pendingReply.classList.remove("reply-arrival"), 260);
     try {
       if (pendingReply.dataset.messageId) {
         await persistChatMessage("assistant", result.reply, result.sources || [], pendingReply.dataset.messageId);
