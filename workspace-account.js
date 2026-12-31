@@ -5,30 +5,14 @@ const normalizeUsername = (value) => String(value || "").trim().toLowerCase();
 const isArabic = () => document.documentElement.lang === "ar";
 const text = (en, ar) => isArabic() ? ar : en;
 
-const host = document.createElement("div");
-host.className = "account-mount";
-host.innerHTML = `
-  <button class="account-toggle" id="accountToggle" type="button" aria-label="Sign in">
-    <span class="account-avatar" aria-hidden="true">∞</span>
-    <span class="account-label" id="accountLabel">Sign in</span>
-  </button>`;
-const topbar = document.querySelector(".main .topbar");
-if (topbar) {
-  topbar.append(host);
-  document.documentElement.dataset.accountLoaded = "true";
-}
-
-const toggle = host.querySelector("#accountToggle");
-const label = host.querySelector("#accountLabel");
 let session = null;
 let profile = null;
 let applyingRemotePreferences = false;
 let preferenceWrite = Promise.resolve();
 
 function openAuthenticationPage() {
-  const returnTo = `${window.location.pathname}${window.location.search}${window.location.hash}`;
   const url = new URL("auth.html", window.location.href);
-  if (returnTo && !returnTo.endsWith("auth.html")) url.searchParams.set("next", returnTo);
+  url.searchParams.set("next", "settings.html");
   window.location.assign(url.href);
 }
 
@@ -76,7 +60,9 @@ function renderProfileSettings() {
   if (!session?.user) {
     const signIn = document.createElement("a");
     signIn.className = "account-settings-action account-settings-primary";
-    signIn.href = new URL("auth.html", window.location.href).href;
+    const signInUrl = new URL("auth.html", window.location.href);
+    signInUrl.searchParams.set("next", "settings.html");
+    signIn.href = signInUrl.href;
     signIn.textContent = text("Sign in to manage your profile", "سجّل الدخول لإدارة ملفك الشخصي");
     panel.append(signIn, feedback);
     return;
@@ -164,8 +150,6 @@ async function saveProfile(event) {
     if (error?.code === "23505") throw new Error(text("That username is already in use.", "اسم المستخدم مستخدم بالفعل."));
     if (error) throw error;
     profile = data;
-    label.textContent = profile.username;
-    toggle.setAttribute("aria-label", text(`Account settings for ${profile.username}`, `إعدادات حساب ${profile.username}`));
     window.dispatchEvent(new CustomEvent("mai-profile-changed", { detail: { user: session.user, profile } }));
     showFeedback(text("Profile saved.", "تم حفظ الملف الشخصي."));
   } catch (error) {
@@ -208,8 +192,6 @@ async function refreshSession(nextSession) {
   session = nextSession;
   if (!session?.user) {
     profile = null;
-    label.textContent = text("Sign in", "تسجيل الدخول");
-    toggle.setAttribute("aria-label", text("Sign in", "تسجيل الدخول"));
     document.documentElement.dataset.userSignedIn = "false";
     renderProfileSettings();
     window.dispatchEvent(new CustomEvent("mai-auth-changed", { detail: { user: null } }));
@@ -232,8 +214,6 @@ async function refreshSession(nextSession) {
     if (insertError) throw insertError;
     profile = created;
   }
-  label.textContent = profile.username;
-  toggle.setAttribute("aria-label", text(`Account settings for ${profile.username}`, `إعدادات حساب ${profile.username}`));
   const prefs = profile.preferences || {};
   applyingRemotePreferences = true;
   if (prefs.theme && window.setTheme) window.setTheme(prefs.theme);
@@ -242,12 +222,6 @@ async function refreshSession(nextSession) {
   renderProfileSettings();
   window.dispatchEvent(new CustomEvent("mai-auth-changed", { detail: { user: session.user, profile } }));
 }
-
-toggle.addEventListener("click", () => {
-  if (!session?.user) openAuthenticationPage();
-  else if (typeof window.navigateTo === "function") window.navigateTo("settings");
-  else window.location.assign(new URL("settings.html", window.location.href).href);
-});
 
 window.addEventListener("workspace-page-rendered", renderProfileSettings);
 window.addEventListener("open-mai-account", () => {

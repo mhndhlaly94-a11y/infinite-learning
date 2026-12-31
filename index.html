@@ -1212,7 +1212,7 @@
 <style> a.nav-item { text-decoration:none; } </style>
 <link rel="stylesheet" href="workspace-about.css?v=3">
 <link rel="stylesheet" href="redesign.css?v=3">
-<link rel="stylesheet" href="workspace-account.css?v=4">
+<link rel="stylesheet" href="workspace-account.css?v=5">
 </head>
 
 <body>
@@ -1357,8 +1357,16 @@
     <main class="main">
 
       <header class="topbar">
+        <a class="brand mobile-site-brand" href="home.html" aria-label="INFINITE LEARNING home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 100 60">
+              <path class="infinity-track" d="M50 30C35 5 5 5 5 30s30 25 45 0 45-25 45 0-30 25-45 0Z" />
+              <path class="infinity-glint" pathLength="100" d="M50 30C35 5 5 5 5 30s30 25 45 0 45-25 45 0-30 25-45 0Z" />
+            </svg>
+          </span>
+          <span>INFINITE LEARNING</span>
+        </a>
         <span class="page-title" id="pageTitle">Home</span>
-        <a class="account-fallback" id="accountFallback" href="auth.html" aria-label="Sign in">Sign in</a>
       </header>
 
       <section
@@ -1447,11 +1455,6 @@
         const element = document.querySelector(selector);
         if (element) element.textContent = w(label);
       });
-      const accountFallback = document.getElementById("accountFallback");
-      if (accountFallback) {
-        accountFallback.textContent = workspaceLanguage === "ar" ? "تسجيل الدخول" : "Sign in";
-        accountFallback.setAttribute("aria-label", accountFallback.textContent);
-      }
       const pageLabels = { home:"Home", library:"Library", mai:"M.AI", about:"About", settings:"Settings" };
       navItems.forEach(item => {
         const label = item.querySelector(".nav-label");
@@ -2268,6 +2271,6 @@
     syncLanguageChoices();
 
   </script>
-  <script type="module" src="workspace-account.js?v=5"></script>
+  <script type="module" src="workspace-account.js?v=6"></script>
 </body>
 </html>
