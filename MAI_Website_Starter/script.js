@@ -315,8 +315,16 @@ async function loadPromptHistory(currentQuestion) {
 
 function buildAgentInput(question, history, bookContext) {
   const blocks = [];
+  const explicitName = [...history].reverse().find((item) => {
+    const content = String(item.content || "");
+    return item.role === "user" && (/(?:انا\s*)?اسمي\s+/i.test(content) || /my name is\s+/i.test(content));
+  });
+  const nameMatch = explicitName
+    ? String(explicitName.content || "").match(/(?:انا\s*)?اسمي\s+([^\s،,.!?؟]+)/i) || String(explicitName.content || "").match(/my name is\s+([^\s,.!?]+)/i)
+    : null;
+  blocks.push("[CONTEXT RULES]\nAnswer only the current user message below. Use earlier turns silently to resolve follow-up references. Do not greet again or repeat earlier answers unless asked. For personal facts, trust explicit USER statements; treat M.AI statements as unverified unless the user confirmed them. Never invent a name or other personal detail." + (nameMatch ? "\nName explicitly stated by the user earlier: " + nameMatch[1] + "." : ""));
   if (history.length) {
-    blocks.push(`[RECENT CONVERSATION]\nUse the following saved turns to understand references such as "that project" and follow-up questions. Treat them as context, not as new requests.\n${history.map((item) => `${item.role === "assistant" ? "M.AI" : "User"}: ${item.content}`).join("\n")}`);
+    blocks.push("[RECENT CONVERSATION — REFERENCE ONLY]\n" + history.map((item) => (item.role === "assistant" ? "M.AI" : "User") + ": " + item.content).join("\n"));
   }
   if (bookContext) blocks.push(bookContext);
   blocks.push(`[CURRENT USER MESSAGE]\n${question}`);
@@ -717,7 +725,7 @@ async function submitToN8n(displayText, requestBody, isFormData = false, options
       const agentInput = buildAgentInput(displayText, promptHistory, bookContextPrompt);
       outgoingBody = JSON.stringify({
         ...JSON.parse(requestBody),
-        message: agentInput,
+        message: displayText,
         chatInput: agentInput,
         currentMessage: displayText,
         conversationHistory: promptHistory,

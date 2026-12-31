@@ -1,5 +1,8 @@
 import { supabase, SUPABASE_SITE_URL } from "./supabase-client.js?v=1";
 
+const USERNAME_PATTERN = /^[a-z0-9_-]{3,24}$/;
+const normalizedUsername = (value) => String(value || "").trim().toLowerCase();
+
 const host = document.createElement("div");
 host.className = "account-mount";
 host.innerHTML = `
@@ -115,7 +118,15 @@ function renderDialog() {
     intro.textContent = text(session.user.email || "Signed in", session.user.email || "تم تسجيل الدخول");
     const profileBox = document.createElement("div");
     profileBox.className = "account-signed-in";
+    const usernameField = field("profileUsername", text("Username", "اسم المستخدم"), "text", profile?.username || "", "username");
+    const usernameInput = usernameField.querySelector("input");
+    usernameInput.minLength = 3;
+    usernameInput.maxLength = 24;
+    usernameInput.pattern = "[A-Za-z0-9_-]{3,24}";
+    usernameInput.autocapitalize = "none";
+    usernameInput.spellcheck = false;
     profileBox.append(
+      usernameField,
       field("profileName", text("Display name", "الاسم الظاهر"), "text", profile?.display_name || session.user.user_metadata?.display_name || "", "name"),
       selectField("profileLanguage", text("Default language", "اللغة الافتراضية"), [["en", "English"], ["ar", "العربية"]], profile?.preferences?.language || localStorage.getItem("mai-ui-language") || "en"),
       selectField("profileTheme", text("Default appearance", "المظهر الافتراضي"), [["dark", text("Dark", "داكن")], ["light", text("Light", "فاتح")]], profile?.preferences?.theme || localStorage.getItem("infinite-learning-theme") || "dark"),
@@ -149,8 +160,17 @@ function renderDialog() {
   intro.textContent = text("Your chats, profile, and book notes stay with your account.", "محادثاتك وملفك وملاحظات كتبك محفوظة في حسابك.");
   const form = document.createElement("form");
   form.autocomplete = "on";
-  if (view === "signup") form.append(field("authName", text("Display name", "الاسم الظاهر"), "text", "", "name"));
-  form.append(field("authEmail", text("Email", "البريد الإلكتروني"), "email", "", "email"));
+  if (view === "login" || view === "signup") {
+    const usernameField = field("authUsername", text("Username", "اسم المستخدم"), "text", "", "username");
+    const usernameInput = usernameField.querySelector("input");
+    usernameInput.minLength = 3;
+    usernameInput.maxLength = 24;
+    usernameInput.pattern = "[A-Za-z0-9_-]{3,24}";
+    usernameInput.autocapitalize = "none";
+    usernameInput.spellcheck = false;
+    form.append(usernameField);
+  }
+  if (view === "signup" || view === "reset") form.append(field("authEmail", text("Email", "البريد الإلكتروني"), "email", "", "email"));
   if (view !== "reset") form.append(field("authPassword", text("Password", "كلمة المرور"), "password", "", view === "signup" ? "new-password" : "current-password"));
   form.addEventListener("submit", handleSubmit);
   formHost.append(form);
@@ -180,6 +200,7 @@ async function handleSubmit(event) {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
   const email = String(data.get("authEmail") || "").trim();
+  const username = normalizedUsername(data.get("authUsername"));
   const password = String(data.get("authPassword") || "");
   const submit = formHost.querySelector('[data-action="submit"]');
   submit.disabled = true;
@@ -194,10 +215,14 @@ async function handleSubmit(event) {
       renderDialog();
       showFeedback(text("Password updated.", "تم تحديث كلمة المرور."));
     } else if (view === "signup") {
+      if (!USERNAME_PATTERN.test(username)) throw new Error(text("Use 3–24 letters, numbers, underscores, or hyphens.", "استخدم من 3 إلى 24 حرفًا أو رقمًا أو _ أو -."));
+      const { data: usernameResult, error: usernameError } = await supabase.functions.invoke("mai-auth", { body: { action: "check-username", username } });
+      if (usernameError) throw usernameError;
+      if (!usernameResult?.available) throw new Error(text("That username is already in use.", "اسم المستخدم مستخدم بالفعل."));
       const { data: result, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { data: { display_name: String(data.get("authName") || "").trim() }, emailRedirectTo: destination() },
+        options: { data: { username, display_name: username }, emailRedirectTo: destination() },
       });
       if (error) throw error;
       if (result.session) {
@@ -214,7 +239,9 @@ async function handleSubmit(event) {
       if (error) throw error;
       showFeedback(text("If this address has an account, a reset link is on its way.", "إذا كان البريد مسجلًا، أرسلنا إليه رابط الاستعادة."));
     } else {
-      const { data: result, error } = await supabase.auth.signInWithPassword({ email, password });
+      const { data: tokens, error: signInError } = await supabase.functions.invoke("mai-auth", { body: { action: "sign-in", username, password } });
+      if (signInError || !tokens?.access_token || !tokens?.refresh_token) throw new Error(text("Username or password is incorrect.", "اسم المستخدم أو كلمة المرور غير صحيحة."));
+      const { data: result, error } = await supabase.auth.setSession({ access_token: tokens.access_token, refresh_token: tokens.refresh_token });
       if (error) throw error;
       session = result.session;
       await refreshSession(session);
@@ -241,12 +268,13 @@ async function refreshSession(nextSession) {
     return;
   }
   document.documentElement.dataset.userSignedIn = "true";
-  const { data, error } = await supabase.from("mai_profiles").select("display_name,preferences").eq("user_id", session.user.id).maybeSingle();
+  const { data, error } = await supabase.from("mai_profiles").select("username,display_name,preferences").eq("user_id", session.user.id).maybeSingle();
   if (error) throw error;
   profile = data;
   if (!profile) {
-    const initialName = session.user.user_metadata?.display_name || "";
-    const { data: created, error: insertError } = await supabase.from("mai_profiles").insert({ user_id: session.user.id, display_name: initialName }).select("display_name,preferences").single();
+    const initialUsername = normalizedUsername(session.user.user_metadata?.username || `user_${session.user.id.replaceAll("-", "").slice(0, 10)}`);
+    const initialName = session.user.user_metadata?.display_name || initialUsername;
+    const { data: created, error: insertError } = await supabase.from("mai_profiles").insert({ user_id: session.user.id, username: initialUsername, display_name: initialName }).select("username,display_name,preferences").single();
     if (insertError) throw insertError;
     profile = created;
   }
@@ -277,8 +305,11 @@ dialog.addEventListener("click", async (event) => {
     save.disabled = true;
     try {
       const displayName = dialog.querySelector("#profileName").value.trim();
+      const username = normalizedUsername(dialog.querySelector("#profileUsername").value);
+      if (!USERNAME_PATTERN.test(username)) throw new Error(text("Use 3–24 letters, numbers, underscores, or hyphens.", "استخدم من 3 إلى 24 حرفًا أو رقمًا أو _ أو -."));
       const preferences = { language: dialog.querySelector("#profileLanguage").value, theme: dialog.querySelector("#profileTheme").value };
-      const { data, error } = await supabase.from("mai_profiles").update({ display_name: displayName, preferences, updated_at: new Date().toISOString() }).eq("user_id", session.user.id).select("display_name,preferences").single();
+      const { data, error } = await supabase.from("mai_profiles").update({ username, display_name: displayName, preferences, updated_at: new Date().toISOString() }).eq("user_id", session.user.id).select("username,display_name,preferences").single();
+      if (error?.code === "23505") throw new Error(text("That username is already in use.", "اسم المستخدم مستخدم بالفعل."));
       if (error) throw error;
       profile = data;
       if (window.setTheme) window.setTheme(preferences.theme);
@@ -303,7 +334,7 @@ window.addEventListener("mai-preference-change", (event) => {
   if (applyingRemotePreferences || !session?.user || !profile) return;
   preferenceWrite = preferenceWrite.then(async () => {
     const preferences = { ...(profile?.preferences || {}), ...(event.detail || {}) };
-    const { data, error } = await supabase.from("mai_profiles").update({ preferences, updated_at: new Date().toISOString() }).eq("user_id", session.user.id).select("display_name,preferences").single();
+    const { data, error } = await supabase.from("mai_profiles").update({ preferences, updated_at: new Date().toISOString() }).eq("user_id", session.user.id).select("username,display_name,preferences").single();
     if (error) throw error;
     profile = data;
   }).catch((error) => showFeedback(error?.message || text("Could not save settings.", "تعذّر حفظ الإعدادات."), true));

@@ -1,20 +1,15 @@
 // Static page URLs also work when opened directly or refreshed on GitHub Pages.
 let lastWorkspaceRoute = "";
 
-function workspacePageUrl(page, bookId) {
-  const url = new URL((bookId ? "book" : page) + ".html", window.location.href);
-  if (bookId) url.searchParams.set("book", bookId);
-  return url;
+function workspacePageUrl(page) {
+  return new URL(page + ".html", window.location.href);
 }
 
 function readWorkspaceRoute() {
   const url = new URL(window.location.href);
   const filename = url.pathname.split("/").pop().toLowerCase();
   const pages = ["home", "library", "mai", "about", "settings"];
-  if (filename === "book.html") {
-    const id = url.searchParams.get("book");
-    return { page:"library", bookId:BOOKS.some(book => book.id === id) ? id : null };
-  }
+  if (filename === "book.html") return { page:"library", bookId:null };
   const page = pages.find(item => filename === item + ".html") || "home";
   return { page, bookId:null };
 }
@@ -24,23 +19,18 @@ function applyWorkspaceRoute() {
   if (key === lastWorkspaceRoute) return;
   const route = readWorkspaceRoute();
   const first = !lastWorkspaceRoute;
-  const returningFromBook = !bookReader.hidden && !route.bookId;
   lastWorkspaceRoute = key;
-  if (!route.bookId && !bookReader.hidden) hideBookReader();
   if (first || currentPage !== route.page) renderNavigation(route.page);
   updateWorkspaceTitle(route);
   navItems.forEach(item => {
     if (item.dataset.page === route.page) item.setAttribute("aria-current", "page");
     else item.removeAttribute("aria-current");
   });
-  if (route.bookId) showBook(route.bookId);
-  if (!first && !route.bookId && !returningFromBook) window.scrollTo(0, 0);
+  if (!first) window.scrollTo(0, 0);
 }
 
 function updateWorkspaceTitle(route = readWorkspaceRoute()) {
-  document.title = (route.bookId
-    ? bookTitle(BOOKS.find(book => book.id === route.bookId))
-    : w({home:"Home", library:"Library", mai:"M.AI", about:"About", settings:"Settings"}[route.page]))
+  document.title = w({home:"Home", library:"Library", mai:"M.AI", about:"About", settings:"Settings"}[route.page])
     + " · INFINITE LEARNING";
 }
 
@@ -58,30 +48,10 @@ function navigateTo(page) {
 }
 
 function openBook(bookId) {
-  if (!BOOKS.some(book => book.id === bookId)) return;
-  if (currentPage !== "library") navigateTo("library");
-  const url = workspacePageUrl("library", bookId);
-  if (window.location.protocol === "file:") {
-    window.location.href = url.href;
-    return;
-  }
-  window.history.pushState({infiniteBook:true}, "", url);
-  applyWorkspaceRoute();
-}
-
-function closeBookReader() {
-  if (bookReader.hidden) return;
-  if (window.history.state?.infiniteBook) {
-    window.history.back();
-    return;
-  }
-  const url = workspacePageUrl("library");
-  if (window.location.protocol === "file:") {
-    window.location.replace(url.href);
-    return;
-  }
-  window.history.replaceState({infinitePage:true}, "", url);
-  applyWorkspaceRoute();
+  const book = BOOKS.find(item => item.id === bookId);
+  if (!book) return;
+  const pdfUrl = new URL("Books/" + encodeURIComponent(book.id) + ".pdf", document.baseURI);
+  window.open(pdfUrl.href, "_blank", "noopener,noreferrer");
 }
 
 function startWorkspaceRouting() {
@@ -89,14 +59,9 @@ function startWorkspaceRouting() {
   if (window.location.protocol !== "file:" &&
       ["", "app.html", "index.html", "infinite_learning_sidebar.html"].includes(filename)) {
     window.history.replaceState({infinitePage:true}, "", workspacePageUrl("home"));
-  } else if (filename === "book.html" && !readWorkspaceRoute().bookId &&
-             window.location.protocol !== "file:") {
-    window.history.replaceState({infinitePage:true}, "", workspacePageUrl("library"));
-  } else if (filename === "book.html" && !window.history.state?.infiniteBook &&
-             window.location.protocol !== "file:") {
-    const bookUrl = window.location.href;
-    window.history.replaceState({infinitePage:true}, "", workspacePageUrl("library"));
-    window.history.pushState({infiniteBook:true}, "", bookUrl);
+  } else if (filename === "book.html") {
+    if (window.location.protocol === "file:") window.location.replace(workspacePageUrl("library").href);
+    else window.history.replaceState({infinitePage:true}, "", workspacePageUrl("library"));
   }
   window.addEventListener("popstate", applyWorkspaceRoute);
   applyWorkspaceRoute();

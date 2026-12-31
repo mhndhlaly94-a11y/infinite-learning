@@ -4,6 +4,9 @@ const $ = (id) => document.getElementById(id);
 const forms = { login: $("loginForm"), signup: $("signupForm"), reset: $("resetForm") };
 const feedback = $("authFeedback");
 const state = { view: "login", language: "en", busy: false };
+const USERNAME_PATTERN = /^[a-z0-9_-]{3,24}$/;
+let usernameCheckTimer = 0;
+let usernameCheckSequence = 0;
 const COPY = {
   en: {
     title: { login: "Welcome back", signup: "Create your account", reset: "Reset your password" },
@@ -18,6 +21,23 @@ const COPY = {
     overline: "مساحتك الخاصة", loginTab: "تسجيل الدخول", signupTab: "إنشاء حساب", email: "البريد الإلكتروني", password: "كلمة المرور", username: "اسم المستخدم", usernameHint: "كيف تحب أن نناديك؟", passwordHint: "8 أحرف على الأقل", signIn: "تسجيل الدخول", create: "إنشاء حساب", forgot: "نسيت كلمة المرور؟", resetLink: "إرسال رابط الاستعادة", back: "العودة لتسجيل الدخول", footnote: "سنرسل رابط تأكيد إلى بريدك قبل تفعيل الحساب.", legal: "محادثاتك وملاحظات القراءة محفوظة ضمن حسابك.", home: "← العودة إلى Infinite Learning", languageButton: "English", working: "لحظة من فضلك…", invalid: "البريد الإلكتروني أو كلمة المرور غير صحيحة.", created: "تم إنشاء الحساب. افتح بريدك لتأكيده ثم سجّل الدخول.", sent: "إذا كان البريد مسجلًا، أرسلنا إليه رابط الاستعادة.", connection: "تعذّر الاتصال بخدمة الحساب. تحقّق من الاتصال وحاول مجددًا.",
   },
 };
+
+COPY.en.usernameRule = "3–24 letters, numbers, underscores, or hyphens.";
+COPY.en.usernameHint = "Choose a unique username.";
+COPY.en.usernameChecking = "Checking availability…";
+COPY.en.usernameAvailable = "Username is available.";
+COPY.en.usernameTaken = "That username is already in use.";
+COPY.en.usernameInvalid = "Use 3–24 letters, numbers, underscores, or hyphens.";
+COPY.en.usernameCheckError = "Could not check availability. Try again.";
+COPY.en.invalid = "Username or password is incorrect.";
+COPY.ar.usernameRule = "من 3 إلى 24 حرفًا أو رقمًا أو شرطة سفلية أو واصلة.";
+COPY.ar.usernameHint = "اختر اسم مستخدم غير مستخدم.";
+COPY.ar.usernameChecking = "جارٍ التحقق من الاسم…";
+COPY.ar.usernameAvailable = "اسم المستخدم متاح.";
+COPY.ar.usernameTaken = "اسم المستخدم مستخدم بالفعل.";
+COPY.ar.usernameInvalid = "استخدم من 3 إلى 24 حرفًا أو رقمًا أو _ أو -.";
+COPY.ar.usernameCheckError = "تعذّر التحقق من الاسم. حاول مرة أخرى.";
+COPY.ar.invalid = "اسم المستخدم أو كلمة المرور غير صحيحة.";
 
 function t(key) { return COPY[state.language][key]; }
 function safeDestination() {
@@ -38,6 +58,8 @@ function showFeedback(message = "", error = false) {
 }
 
 function setView(view) {
+  window.clearTimeout(usernameCheckTimer);
+  usernameCheckSequence += 1;
   state.view = view;
   for (const [name, form] of Object.entries(forms)) form.hidden = name !== view;
   $("authTitle").textContent = t("title")[view];
@@ -52,13 +74,16 @@ function setView(view) {
   $("storyDescription").textContent = t("storyDescription");
   $("loginTab").textContent = t("loginTab");
   $("signupTab").textContent = t("signupTab");
-  $("loginEmailLabel").textContent = t("email");
+  $("loginUsernameLabel").textContent = t("username");
   $("signupEmailLabel").textContent = t("email");
   $("resetEmailLabel").textContent = t("email");
   $("loginPasswordLabel").textContent = t("password");
   $("signupPasswordLabel").textContent = t("password");
   $("signupNameLabel").textContent = t("username");
   $("signupName").placeholder = t("usernameHint");
+  $("loginUsername").placeholder = t("usernameHint");
+  $("usernameStatus").textContent = t("usernameRule");
+  $("usernameStatus").dataset.state = "";
   $("loginPassword").placeholder = t("passwordHint");
   $("signupPassword").placeholder = t("passwordHint");
   $("loginSubmit").textContent = t("signIn");
@@ -85,8 +110,9 @@ function setLanguage(language) {
 function setBusy(form, busy) {
   state.busy = busy;
   const button = form.querySelector(".auth-primary");
+  const action = form === forms.login ? "signIn" : form === forms.signup ? "create" : "resetLink";
   button.disabled = busy;
-  button.textContent = busy ? t("working") : t(state.view === "login" ? "signIn" : state.view === "signup" ? "create" : "resetLink");
+  button.textContent = busy ? t("working") : t(action);
 }
 
 $("loginTab").addEventListener("click", () => setView("login"));
@@ -95,6 +121,45 @@ $("forgotButton").addEventListener("click", () => setView("reset"));
 $("backToLogin").addEventListener("click", () => setView("login"));
 $("languageToggle").addEventListener("click", () => setLanguage(state.language === "ar" ? "en" : "ar"));
 
+function normalizeUsername(value) { return String(value || "").trim().toLowerCase(); }
+
+async function lookupUsername(username) {
+  const { data, error } = await supabase.functions.invoke("mai-auth", { body: { action: "check-username", username } });
+  if (error) throw error;
+  return Boolean(data?.available);
+}
+
+$("signupName").addEventListener("input", () => {
+  const username = normalizeUsername($("signupName").value);
+  const status = $("usernameStatus");
+  const sequence = ++usernameCheckSequence;
+  window.clearTimeout(usernameCheckTimer);
+  if (!username) {
+    status.textContent = t("usernameRule");
+    status.dataset.state = "";
+    return;
+  }
+  if (!USERNAME_PATTERN.test(username)) {
+    status.textContent = t("usernameInvalid");
+    status.dataset.state = "invalid";
+    return;
+  }
+  status.textContent = t("usernameChecking");
+  status.dataset.state = "checking";
+  usernameCheckTimer = window.setTimeout(async () => {
+    try {
+      const available = await lookupUsername(username);
+      if (sequence !== usernameCheckSequence || normalizeUsername($("signupName").value) !== username) return;
+      status.textContent = available ? t("usernameAvailable") : t("usernameTaken");
+      status.dataset.state = available ? "available" : "taken";
+    } catch {
+      if (sequence !== usernameCheckSequence) return;
+      status.textContent = t("usernameCheckError");
+      status.dataset.state = "error";
+    }
+  }, 350);
+});
+
 forms.login.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (state.busy) return;
@@ -102,13 +167,19 @@ forms.login.addEventListener("submit", async (event) => {
   setBusy(form, true);
   try {
     const formData = new FormData(form);
-    const { data, error } = await supabase.auth.signInWithPassword({ email: String(formData.get("email")).trim(), password: String(formData.get("password")) });
-    if (error) throw error;
-    if (!data.session) throw new Error(t("connection"));
+    const { data, error } = await supabase.functions.invoke("mai-auth", {
+      body: { action: "sign-in", username: normalizeUsername(formData.get("username")), password: String(formData.get("password")) },
+    });
+    if (error) {
+      if (Number(error?.context?.status) === 401) throw new Error(t("invalid"));
+      throw new Error(t("connection"));
+    }
+    if (!data?.access_token || !data?.refresh_token) throw new Error(t("connection"));
+    const { error: sessionError } = await supabase.auth.setSession({ access_token: data.access_token, refresh_token: data.refresh_token });
+    if (sessionError) throw sessionError;
     navigateAfterLogin();
   } catch (error) {
-    const invalid = /invalid login credentials|invalid email or password/i.test(error?.message || "");
-    showFeedback(invalid ? t("invalid") : error?.message || t("connection"), true);
+    showFeedback(error?.message || t("connection"), true);
   } finally { setBusy(form, false); }
 });
 
@@ -119,16 +190,23 @@ forms.signup.addEventListener("submit", async (event) => {
   setBusy(form, true);
   try {
     const formData = new FormData(form);
-    const name = String(formData.get("display_name") || "").trim();
+    const username = normalizeUsername(formData.get("username"));
+    if (!USERNAME_PATTERN.test(username)) throw new Error(t("usernameInvalid"));
+    const available = await lookupUsername(username);
+    if (!available) throw new Error(t("usernameTaken"));
     const { data, error } = await supabase.auth.signUp({
       email: String(formData.get("email")).trim(),
       password: String(formData.get("password")),
-      options: { data: { display_name: name }, emailRedirectTo: SUPABASE_SITE_URL },
+      options: { data: { username, display_name: username }, emailRedirectTo: SUPABASE_SITE_URL },
     });
     if (error) throw error;
     if (data.session) navigateAfterLogin();
     else showFeedback(t("created"));
-  } catch (error) { showFeedback(error?.message || t("connection"), true); }
+  } catch (error) {
+    const message = error?.message || "";
+    const duplicate = /unique|duplicate|mai_profiles_username|database error saving new user/i.test(message);
+    showFeedback(duplicate ? t("usernameTaken") : message || t("connection"), true);
+  }
   finally { setBusy(form, false); }
 });
 

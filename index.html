@@ -746,81 +746,6 @@
       font-size: 13px;
     }
 
-    /* PDF READER */
-
-    .book-reader {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    .book-reader[hidden] {
-      display: none !important;
-    }
-
-    .book-reader-topbar {
-      min-height: 60px;
-      padding: 0 20px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      border-bottom: 1px solid var(--line);
-      background: var(--surface);
-    }
-
-    .reader-back {
-      width: 35px;
-      height: 35px;
-      flex: 0 0 35px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: transparent;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .reader-back svg {
-      width: 18px;
-      height: 18px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .reader-book-name {
-      min-width: 0;
-      flex: 1;
-      overflow: hidden;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 650;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .reader-new-tab {
-      padding: 9px 12px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      color: var(--text);
-      text-decoration: none;
-      font-size: 12px;
-      white-space: nowrap;
-      background: var(--accent-soft);
-    }
-
-    .reader-new-tab:hover {
-      background: var(--hover);
-    }
-
     /* SIDEBAR RESTORE BUTTON */
 
     .app.collapsed .sidebar {
@@ -888,20 +813,6 @@
       .book-card {
         padding: 8px;
         border-radius: 12px;
-      }
-
-      .book-reader-topbar {
-        padding: 0 10px;
-        gap: 9px;
-      }
-
-      .reader-book-name {
-        font-size: 11px;
-      }
-
-      .reader-new-tab {
-        padding: 8px 9px;
-        font-size: 10px;
       }
 
       .sidebar {
@@ -1300,9 +1211,8 @@
 <link rel="stylesheet" href="workspace-motion.css?v=3">
 <style> a.nav-item { text-decoration:none; } </style>
 <link rel="stylesheet" href="workspace-about.css?v=3">
-<link rel="stylesheet" href="redesign.css?v=1">
+<link rel="stylesheet" href="redesign.css?v=2">
 <link rel="stylesheet" href="workspace-account.css?v=3">
-<link rel="stylesheet" href="workspace-reader.css?v=2">
 </head>
 
 <body>
@@ -1458,96 +1368,6 @@
       ></section>
 
     </main>
-
-    <!-- PDF READER -->
-
-    <section
-      class="book-reader"
-      id="bookReader"
-      role="dialog"
-      aria-modal="true"
-      aria-label="PDF book reader"
-      hidden
-    >
-
-      <header class="book-reader-topbar">
-
-        <button
-          class="reader-back"
-          id="closeBookReader"
-          type="button"
-          aria-label="Back to Library"
-          title="Back to Library"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m14.5 5-7 7 7 7M8 12h12"></path>
-          </svg>
-        </button>
-
-        <span class="reader-book-name" id="readerBookName">Book</span>
-
-        <a
-          class="reader-new-tab"
-          id="readerNewTab"
-          href="#"
-          target="_blank"
-          rel="noopener"
-        >
-          Open in new tab ↗
-        </a>
-
-      </header>
-
-      <div class="reader-workspace" id="readerWorkspace">
-        <aside class="reader-sidebar" id="readerSidebar" aria-label="Book tools">
-          <div class="reader-sidebar-tabs">
-            <button id="readerTocTab" type="button" aria-pressed="true">Contents</button>
-            <button id="readerAnnotationsTab" type="button" aria-pressed="false">Bookmarks & notes</button>
-          </div>
-          <label class="reader-search-label" for="readerSearch">Search this book</label>
-          <div class="reader-search-row">
-            <input id="readerSearch" type="search" autocomplete="off" placeholder="Find in book">
-            <button id="readerSearchButton" type="button" aria-label="Search">⌕</button>
-          </div>
-          <div class="reader-search-status" id="readerSearchStatus" role="status"></div>
-          <div class="reader-sidebar-list" id="readerSidebarList"></div>
-          <div class="reader-note-editor" id="readerNoteEditor" hidden>
-            <label for="readerNoteInput">Note for this page</label>
-            <textarea id="readerNoteInput" rows="4" maxlength="5000" placeholder="Write a private note…"></textarea>
-            <button id="readerSaveNote" type="button">Save note</button>
-          </div>
-        </aside>
-        <main class="reader-main" aria-label="PDF reader">
-          <div class="reader-toolbar">
-            <button id="readerSidebarToggle" type="button">Contents</button>
-            <button id="readerPrev" type="button" aria-label="Previous page">‹</button>
-            <label class="reader-page-label" for="readerPageNumber"><span>Page</span>
-              <input id="readerPageNumber" type="number" min="1" value="1">
-              <span id="readerPageCount">of —</span>
-            </label>
-            <button id="readerNext" type="button" aria-label="Next page">›</button>
-            <span class="reader-toolbar-spacer"></span>
-            <button id="readerZoomOut" type="button" aria-label="Zoom out">−</button>
-            <span id="readerZoomLabel">100%</span>
-            <button id="readerZoomIn" type="button" aria-label="Zoom in">+</button>
-            <button id="readerBookmark" type="button">Bookmark</button>
-            <button id="readerHighlight" type="button">Highlight selection</button>
-            <button id="readerNote" type="button">Add note</button>
-            <button id="readerAskMai" type="button">Ask M.AI</button>
-          </div>
-          <div class="reader-status" id="readerStatus" role="status" aria-live="polite"></div>
-          <div class="reader-page-scroll" id="readerPageScroll">
-            <div class="reader-page-host" id="readerPageHost">
-              <canvas id="readerCanvas"></canvas>
-              <div class="reader-highlight-layer" id="readerHighlightLayer" aria-hidden="true"></div>
-              <div class="reader-text-layer" id="readerTextLayer"></div>
-            </div>
-          </div>
-        </main>
-      </div>
-
-    </section>
-
     <!-- M.AI -->
 
     <div
@@ -1574,7 +1394,7 @@
   <script src="workspace-design.js?v=8"></script>
   <script src="workspace-library.js?v=2"></script>
   <script src="workspace-about.js?v=3"></script>
-  <script src="workspace-routing.js?v=1"></script>
+  <script src="workspace-routing.js?v=2"></script>
   <script>
     const app = document.getElementById("app");
     const toggleSidebar = document.getElementById("toggleSidebar");
@@ -1640,11 +1460,8 @@
       [
         [".sidebar", "Main sidebar"], [".nav:not(.nav-utility)", "Primary navigation"],
         [".nav-utility", "Workspace settings"], ["#pageContent", "Page content"],
-        ["#bookReader", "PDF book reader"], ["#maiStage", "M.AI workspace"]
+        ["#maiStage", "M.AI workspace"]
       ].forEach(([selector, label]) => document.querySelector(selector)?.setAttribute("aria-label", w(label)));
-      const back = document.getElementById("closeBookReader");
-      back.setAttribute("aria-label", w("Back to Library"));
-      back.title = w("Back to Library");
       updateSidebarLabels();
     }
 
@@ -1790,17 +1607,6 @@
     const bookCoverCache = new Map(BOOKS.map(book => [book.id, "book-covers/" + book.id + ".webp"]));
     const coverLoadErrors = new Map();
 
-    const bookReader = document.getElementById("bookReader");
-    const readerBookName = document.getElementById("readerBookName");
-    const readerNewTab = document.getElementById("readerNewTab");
-    const closeBookReaderButton = document.getElementById("closeBookReader");
-
-    let lastFocusedBook = null;
-
-    // ============================================
-    // PDF.JS LOADER
-    // ============================================
-
     // ============================================
     // LIBRARY INTERFACE
     // ============================================
@@ -1945,41 +1751,6 @@
     }
 
     // ============================================
-    // PDF READER
-    // ============================================
-
-    function showBook(bookId) {
-      const book = BOOKS.find(item => item.id === bookId);
-      if (!book || !bookReader) return;
-
-      const url = "Books/" + encodeURIComponent(book.id) + ".pdf";
-      lastFocusedBook = document.querySelector('[data-book-id="' + book.id + '"]') || document.activeElement;
-      readerBookName.textContent = bookTitle(book);
-      readerNewTab.href = url;
-      readerNewTab.textContent = w("Open in new tab ↗");
-      bookReader.hidden = false;
-      document.body.style.overflow = "hidden";
-      window.openWorkspaceBookReader?.(book, new URL(url, document.baseURI).href, bookTitle(book));
-      closeBookReaderButton.focus();
-    }
-
-    function hideBookReader() {
-      if (!bookReader || bookReader.hidden) return;
-
-      bookReader.hidden = true;
-      window.closeWorkspaceBookReader?.();
-
-      document.body.style.overflow = "";
-
-      if (
-        lastFocusedBook &&
-        typeof lastFocusedBook.focus === "function"
-      ) {
-        lastFocusedBook.focus();
-      }
-    }
-
-    // ============================================
     // HOME AND OTHER PAGES
     // ============================================
 
@@ -1992,7 +1763,7 @@
         eyebrow: "YOUR RESOURCES",
         heading: "Library",
         description:
-          "Browse your technical bookshelf. Open any title to read the original PDF right here."
+          "Browse your technical bookshelf. Open any title as a regular PDF in a new tab."
       },
 
       settings: {
@@ -2399,28 +2170,6 @@
       }
     });
 
-    // PDF READER CONTROLS
-
-    closeBookReaderButton.addEventListener(
-      "click",
-      closeBookReader
-    );
-
-    bookReader.addEventListener("click", event => {
-      if (event.target === bookReader) {
-        closeBookReader();
-      }
-    });
-
-    document.addEventListener("keydown", event => {
-      if (
-        event.key === "Escape" &&
-        !bookReader.hidden
-      ) {
-        closeBookReader();
-      }
-    });
-
     // SIDEBAR CONTROLS
 
     toggleSidebar.addEventListener("click", event => {
@@ -2516,11 +2265,7 @@
     setTheme(savedTheme);
     syncLanguageChoices();
 
-    // Start preloading all 18 PDF first pages as soon as the site opens.
-    // Only two PDFs are processed simultaneously.
-
   </script>
-  <script type="module" src="workspace-account.js?v=3"></script>
-  <script type="module" src="workspace-reader.js?v=2"></script>
+  <script type="module" src="workspace-account.js?v=4"></script>
 </body>
 </html>

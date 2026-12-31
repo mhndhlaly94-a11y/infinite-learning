@@ -6,7 +6,7 @@ body,button,input,select{font-family:Alexandria,Inter,system-ui,sans-serif}
 [dir=rtl] *{letter-spacing:0!important}
 .content h1,.content h2,.brand{font-family:Jura,Alexandria,sans-serif}
 .content{max-width:1440px;margin-inline:auto;width:100%}
-.content :is(section,header,article,button,input,select,a,div):not([class*=orb],[class*=about-hero-icon]){border-radius:2px!important}
+.content :is(section,header,article,button,input,select,a,div):not([class*=orb],[class*=about-hero-icon],.library-hero-search,.library-hero-input,.library-hero-search > button){border-radius:2px!important}
 .restore-button,#toggleSidebar{display:none!important}
 :focus-visible{outline:2px solid #7d7dff;outline-offset:3px}
 
@@ -29,7 +29,9 @@ body,button,input,select{font-family:Alexandria,Inter,system-ui,sans-serif}
 .book-card,.settings-card{background:var(--surface);border:1px solid var(--line);box-shadow:none}
 .il-about-hero{background:var(--surface);border:0;border-inline-start:6px solid #1d1ddb;box-shadow:none;color:var(--text)}
  .il-about-hero :is(h1,p){color:var(--text)}
-.library-hero-search button{background:#1d1ddb!important;color:#fff!important}
+.library-hero-search{gap:8px;padding:5px 6px 5px 13px;border-color:#ffffffc2;box-shadow:0 12px 30px #0a173040}
+.library-hero-search button{min-width:92px;min-height:40px;padding:0 20px;border-radius:999px!important;background:linear-gradient(135deg,#5b6aff,#373dd3)!important;color:#fff!important;box-shadow:0 5px 14px #262db548;transition:filter .18s,transform .18s}
+.library-hero-search button:hover{filter:brightness(1.1);transform:translateY(-1px)}
 
 @media (min-width:701px){
 .app .sidebar,:root[dir=rtl] .app .sidebar{position:fixed;inset:0 0 auto 0;width:100%;height:var(--nav);flex-direction:row;align-items:center;gap:clamp(8px,2.5vw,48px);padding:0 clamp(16px,4vw,56px);transform:none!important;overflow:visible;border:0;border-bottom:1px solid var(--line);background:var(--bg);z-index:30}

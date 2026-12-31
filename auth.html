@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="MAI_Website_Starter/auth-page.css?v=1">
+  <link rel="stylesheet" href="MAI_Website_Starter/auth-page.css?v=2">
 </head>
 <body>
   <main class="auth-shell">
@@ -39,8 +39,8 @@
         </nav>
 
         <form id="loginForm" class="auth-form" autocomplete="on">
-          <label for="loginEmail" id="loginEmailLabel">Email</label>
-          <input id="loginEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          <label for="loginUsername" id="loginUsernameLabel">Username</label>
+          <input id="loginUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="24" placeholder="username">
           <label for="loginPassword" id="loginPasswordLabel">Password</label>
           <input id="loginPassword" name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters">
           <button class="auth-primary" type="submit" id="loginSubmit">Sign in</button>
@@ -49,7 +49,8 @@
 
         <form id="signupForm" class="auth-form" autocomplete="on" hidden>
           <label for="signupName" id="signupNameLabel">Username</label>
-          <input id="signupName" name="display_name" type="text" autocomplete="nickname" maxlength="60" required placeholder="How should we call you?">
+          <input id="signupName" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" required placeholder="username">
+          <p class="auth-field-hint" id="usernameStatus" role="status" aria-live="polite">3–24 letters, numbers, underscores, or hyphens.</p>
           <label for="signupEmail" id="signupEmailLabel">Email</label>
           <input id="signupEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
           <label for="signupPassword" id="signupPasswordLabel">Password</label>
@@ -71,6 +72,6 @@
       <a class="back-home" href="home.html" id="backHome">← Back to Infinite Learning</a>
     </section>
   </main>
-  <script type="module" src="MAI_Website_Starter/auth-page.js?v=1"></script>
+  <script type="module" src="MAI_Website_Starter/auth-page.js?v=2"></script>
 </body>
 </html>
