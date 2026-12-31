@@ -53,7 +53,7 @@ body {
   min-height:100dvh;
   background:var(--bg);
   color:var(--text);
-  font-family:Inter,"DM Sans",sans-serif;
+  font-family:"Cairo","Segoe UI",Tahoma,sans-serif;
   overflow-x:hidden;
   transition:background .25s,color .25s;
 }
@@ -674,16 +674,34 @@ body.light .composer-hint.is-online #hintText {
   position:relative;
   align-self:stretch;
   color:var(--text);
-  background:transparent;
-  border:0;
-  border-radius:0;
-  padding:12px 18px;
+  background:color-mix(in srgb,var(--surface) 70%,transparent);
+  border:1px solid var(--line);
+  border-inline-start:3px solid color-mix(in srgb,var(--accent-secondary) 68%,var(--accent));
+  border-radius:18px;
+  padding:18px 21px;
   padding-inline-start:20px;
   text-align:start;
   font-size:17px;
   font-weight:500;
   line-height:1.85;
   white-space:normal;
+  box-shadow:0 10px 30px rgba(8,14,28,.1);
+}
+
+.message.system::before {
+  display:block;
+  width:max-content;
+  margin-bottom:10px;
+  padding:3px 9px;
+  border:1px solid color-mix(in srgb,var(--accent-secondary) 28%,var(--line));
+  border-radius:999px;
+  color:var(--muted);
+  background:var(--accent-soft);
+  content:"M.AI";
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.09em;
+  line-height:1.5;
 }
 
 .message.system p {

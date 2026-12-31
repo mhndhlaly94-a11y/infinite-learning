@@ -1,3 +1,6 @@
+.account-fallback { display:inline-flex; align-items:center; min-height:40px; margin-inline-start:auto; padding:7px 14px; border:1px solid var(--line); border-radius:999px; color:var(--text); background:var(--surface); text-decoration:none; font-size:.84rem; font-weight:650; }
+.account-fallback:hover { border-color:var(--accent); }
+html[data-account-loaded="true"] .account-fallback { display:none; }
 .account-mount { display:flex; align-items:center; gap:10px; }
 .account-toggle { display:inline-flex; align-items:center; gap:9px; min-height:40px; padding:7px 13px; border:1px solid var(--border,rgba(255,255,255,.12)); border-radius:999px; color:var(--text,#eef1f8); background:var(--surface,rgba(255,255,255,.06)); cursor:pointer; font:inherit; }
 .account-avatar { width:24px; height:24px; display:grid; place-items:center; border-radius:50%; color:#fff; background:linear-gradient(135deg,#7286ef,#43bea8); font-size:12px; font-weight:700; }

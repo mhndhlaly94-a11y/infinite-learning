@@ -16,7 +16,10 @@ host.innerHTML = `
     </section>
   </div>`;
 const topbar = document.querySelector(".main .topbar");
-if (topbar) topbar.append(host);
+if (topbar) {
+  topbar.append(host);
+  document.documentElement.dataset.accountLoaded = "true";
+}
 
 const toggle = host.querySelector("#accountToggle");
 const scrim = host.querySelector("#accountScrim");
@@ -53,6 +56,13 @@ function openDialog(nextView) {
   scrim.hidden = false;
   renderDialog();
   dialog.querySelector("input,button,select")?.focus();
+}
+
+function openAuthenticationPage() {
+  const returnTo = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  const url = new URL("auth.html", window.location.href);
+  if (returnTo && !returnTo.endsWith("auth.html")) url.searchParams.set("next", returnTo);
+  window.location.assign(url.href);
 }
 
 function field(id, name, type, value = "", autocomplete = "") {
@@ -127,6 +137,11 @@ function renderDialog() {
     formHost.append(form);
     actions.append(actionButton(text("Update password", "تحديث كلمة المرور"), "submit", true), actionButton(text("Close", "إغلاق"), "close"));
     formHost.append(actions);
+    actions.addEventListener("click", (event) => {
+      const action = event.target.closest("[data-action]")?.dataset.action;
+      if (action === "submit") form.requestSubmit();
+      else if (action === "close") closeDialog();
+    });
     return;
   }
 
@@ -247,7 +262,7 @@ async function refreshSession(nextSession) {
   window.dispatchEvent(new CustomEvent("mai-auth-changed", { detail: { user: session.user, profile } }));
 }
 
-toggle.addEventListener("click", () => openDialog());
+toggle.addEventListener("click", () => session ? openDialog("profile") : openAuthenticationPage());
 scrim.addEventListener("click", (event) => { if (event.target === scrim) closeDialog(); });
 dialog.addEventListener("click", async (event) => {
   const action = event.target.closest("[data-action]")?.dataset.action;
@@ -278,11 +293,11 @@ dialog.addEventListener("click", async (event) => {
   }
 });
 document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !scrim.hidden) closeDialog(); });
-window.addEventListener("open-mai-account", () => openDialog("login"));
+window.addEventListener("open-mai-account", () => session ? openDialog("profile") : openAuthenticationPage());
 window.addEventListener("message", (event) => {
   const maiFrame = document.getElementById("maiFrame");
   if (event.origin !== window.location.origin || event.source !== maiFrame?.contentWindow) return;
-  if (event.data?.type === "INFINITE_LEARNING_OPEN_ACCOUNT") openDialog("login");
+  if (event.data?.type === "INFINITE_LEARNING_OPEN_ACCOUNT") session ? openDialog("profile") : openAuthenticationPage();
 });
 window.addEventListener("mai-preference-change", (event) => {
   if (applyingRemotePreferences || !session?.user || !profile) return;

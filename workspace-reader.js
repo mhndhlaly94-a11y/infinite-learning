@@ -25,6 +25,7 @@ let activePdfUrl = "";
 let pdfDocument = null;
 let pageNumber = 1;
 let zoom = 1;
+let zoomSequence = 0;
 let pageTexts = new Map();
 let annotations = [];
 let activeUser = null;
@@ -86,7 +87,12 @@ let activeBookTitle = "";
 async function renderPage(nextPage = pageNumber) {
   if (!pdfDocument) return;
   const target = Math.min(pdfDocument.numPages, Math.max(1, Number(nextPage) | 0));
+  const previousPage = pageNumber;
   pageNumber = target;
+  if (target !== previousPage) {
+    pageScroll.scrollTop = 0;
+    pageScroll.scrollLeft = 0;
+  }
   pageInput.value = String(target);
   const sequence = ++renderSequence;
   renderingTask?.cancel?.();
@@ -94,8 +100,8 @@ async function renderPage(nextPage = pageNumber) {
   const page = await pdfDocument.getPage(target);
   if (sequence !== renderSequence) return;
   const baseViewport = page.getViewport({ scale: 1 });
-  const availableWidth = Math.max(300, pageScroll.clientWidth - 48);
-  const fitScale = Math.max(.45, Math.min(1.7, availableWidth / baseViewport.width));
+  const availableWidth = Math.max(240, pageScroll.clientWidth - 48);
+  const fitScale = Math.max(.38, Math.min(1.7, availableWidth / baseViewport.width));
   const scale = fitScale * zoom;
   const viewport = page.getViewport({ scale });
   const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
@@ -126,6 +132,20 @@ async function renderPage(nextPage = pageNumber) {
   await saveProgress();
   say(tr("Ready", "جاهز"), tr("جاهز", "جاهز"));
   if (window.matchMedia("(max-width: 850px)").matches) sidebar.hidden = true;
+}
+
+async function changeZoom(nextZoom) {
+  if (!pdfDocument) return;
+  const sequence = ++zoomSequence;
+  const oldWidth = pageHost.clientWidth || 1;
+  const oldHeight = pageHost.clientHeight || 1;
+  const anchorX = Math.min(oldWidth, Math.max(0, pageScroll.scrollLeft + pageScroll.clientWidth / 2 - pageHost.offsetLeft)) / oldWidth;
+  const anchorY = Math.min(oldHeight, Math.max(0, pageScroll.scrollTop + pageScroll.clientHeight / 2 - pageHost.offsetTop)) / oldHeight;
+  zoom = Math.max(.45, Math.min(3, nextZoom));
+  await renderPage(pageNumber);
+  if (sequence !== zoomSequence) return;
+  pageScroll.scrollLeft = Math.max(0, pageHost.offsetLeft + pageHost.clientWidth * anchorX - pageScroll.clientWidth / 2);
+  pageScroll.scrollTop = Math.max(0, pageHost.offsetTop + pageHost.clientHeight * anchorY - pageScroll.clientHeight / 2);
 }
 
 function drawHighlights() {
@@ -442,8 +462,20 @@ sidebarToggle.addEventListener("click", () => { sidebar.hidden = !sidebar.hidden
 $("readerPrev").addEventListener("click", () => renderPage(pageNumber - 1));
 $("readerNext").addEventListener("click", () => renderPage(pageNumber + 1));
 pageInput.addEventListener("change", () => renderPage(Number(pageInput.value)));
-$("readerZoomIn").addEventListener("click", () => { zoom = Math.min(2.5, zoom + .15); renderPage(pageNumber); });
-$("readerZoomOut").addEventListener("click", () => { zoom = Math.max(.5, zoom - .15); renderPage(pageNumber); });
+$("readerZoomIn").addEventListener("click", () => { void changeZoom(zoom + .15); });
+$("readerZoomOut").addEventListener("click", () => { void changeZoom(zoom - .15); });
+pageScroll.addEventListener("wheel", (event) => {
+  if (!event.ctrlKey || !pdfDocument) return;
+  event.preventDefault();
+  void changeZoom(zoom + (event.deltaY < 0 ? .1 : -.1));
+}, { passive: false });
+window.addEventListener("keydown", (event) => {
+  if ($("bookReader").hidden || !(event.ctrlKey || event.metaKey)) return;
+  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+  if (["+", "=", "Add", "Numpad_Add"].includes(event.key)) { event.preventDefault(); void changeZoom(zoom + .15); }
+  else if (["-", "Subtract", "Numpad_Subtract"].includes(event.key)) { event.preventDefault(); void changeZoom(zoom - .15); }
+  else if (event.key === "0") { event.preventDefault(); void changeZoom(1); }
+});
 $("readerBookmark").addEventListener("click", toggleBookmark);
 $("readerHighlight").addEventListener("click", saveHighlight);
 $("readerNote").addEventListener("click", () => {
