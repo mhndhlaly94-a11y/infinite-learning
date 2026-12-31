@@ -1448,7 +1448,7 @@
 
       <header class="topbar">
         <span class="page-title" id="pageTitle">Home</span>
-        <a class="account-fallback" href="auth.html" aria-label="Sign in">Sign in</a>
+        <a class="account-fallback" id="accountFallback" href="auth.html" aria-label="Sign in">Sign in</a>
       </header>
 
       <section
@@ -1627,6 +1627,11 @@
         const element = document.querySelector(selector);
         if (element) element.textContent = w(label);
       });
+      const accountFallback = document.getElementById("accountFallback");
+      if (accountFallback) {
+        accountFallback.textContent = workspaceLanguage === "ar" ? "تسجيل الدخول" : "Sign in";
+        accountFallback.setAttribute("aria-label", accountFallback.textContent);
+      }
       const pageLabels = { home:"Home", library:"Library", mai:"M.AI", about:"About", settings:"Settings" };
       navItems.forEach(item => {
         const label = item.querySelector(".nav-label");
