@@ -6,7 +6,7 @@ body,button,input,select{font-family:Alexandria,Inter,system-ui,sans-serif}
 [dir=rtl] *{letter-spacing:0!important}
 .content h1,.content h2,.brand{font-family:Jura,Alexandria,sans-serif}
 .content{max-width:1440px;margin-inline:auto;width:100%}
-.content :is(section,header,article,button,input,select,a,div):not([class*=orb],[class*=about-hero-icon],.library-hero-search,.library-hero-input,.library-hero-search > button){border-radius:2px!important}
+.content :is(section,header,article,button,input,select,a,div):not([class*=orb],[class*=about-hero-icon],.library-hero-search,.library-hero-input,.library-hero-search > button,.account-settings-card,.account-settings-input,.account-settings-action,.account-settings-actions,.account-password-section){border-radius:2px!important}
 .restore-button,#toggleSidebar{display:none!important}
 :focus-visible{outline:2px solid #7d7dff;outline-offset:3px}
 

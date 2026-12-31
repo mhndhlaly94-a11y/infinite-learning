@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="MAI_Website_Starter/auth-page.css?v=2">
+  <link rel="stylesheet" href="MAI_Website_Starter/auth-page.css?v=3">
 </head>
 <body>
   <main class="auth-shell">
     <section class="auth-story" aria-label="M.AI">
-      <a class="auth-brand" href="home.html" aria-label="M.AI home">M.AI <span>∞</span></a>
+      <a class="auth-brand" href="home.html" aria-label="INFINITE LEARNING home"><span aria-hidden="true">∞</span><b>INFINITE LEARNING</b></a>
       <div class="story-copy">
         <span class="story-kicker" id="storyKicker">A calmer space to think</span>
         <h1 id="storyTitle">Your ideas,<br>all in one place.</h1>
@@ -23,7 +23,7 @@
     </section>
 
     <section class="auth-panel" aria-labelledby="authTitle">
-      <a class="mobile-brand" href="home.html">M.AI <span>∞</span></a>
+      <a class="mobile-brand" href="home.html" aria-label="INFINITE LEARNING home"><span aria-hidden="true">∞</span><b>INFINITE LEARNING</b></a>
       <div class="auth-card">
         <div class="auth-topline">
           <span class="auth-overline" id="authOverline">YOUR PRIVATE WORKSPACE</span>
@@ -44,26 +44,16 @@
           <label for="loginPassword" id="loginPasswordLabel">Password</label>
           <input id="loginPassword" name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters">
           <button class="auth-primary" type="submit" id="loginSubmit">Sign in</button>
-          <button class="auth-text-button" type="button" id="forgotButton">Forgot password?</button>
         </form>
 
         <form id="signupForm" class="auth-form" autocomplete="on" hidden>
           <label for="signupName" id="signupNameLabel">Username</label>
           <input id="signupName" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" required placeholder="username">
           <p class="auth-field-hint" id="usernameStatus" role="status" aria-live="polite">3–24 letters, numbers, underscores, or hyphens.</p>
-          <label for="signupEmail" id="signupEmailLabel">Email</label>
-          <input id="signupEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
           <label for="signupPassword" id="signupPasswordLabel">Password</label>
           <input id="signupPassword" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
           <button class="auth-primary" type="submit" id="signupSubmit">Create account</button>
-          <p class="auth-footnote" id="signupFootnote">We’ll email you a confirmation link before your account is ready.</p>
-        </form>
-
-        <form id="resetForm" class="auth-form" autocomplete="on" hidden>
-          <label for="resetEmail" id="resetEmailLabel">Email</label>
-          <input id="resetEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-          <button class="auth-primary" type="submit" id="resetSubmit">Send reset link</button>
-          <button class="auth-text-button" type="button" id="backToLogin">Back to sign in</button>
+          <p class="auth-footnote" id="signupFootnote">No email is required. Keep your username and password safe.</p>
         </form>
 
         <p class="auth-feedback" id="authFeedback" role="status" aria-live="polite"></p>
@@ -72,6 +62,6 @@
       <a class="back-home" href="home.html" id="backHome">← Back to Infinite Learning</a>
     </section>
   </main>
-  <script type="module" src="MAI_Website_Starter/auth-page.js?v=2"></script>
+  <script type="module" src="MAI_Website_Starter/auth-page.js?v=3"></script>
 </body>
 </html>

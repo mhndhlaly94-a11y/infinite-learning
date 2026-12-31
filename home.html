@@ -1211,8 +1211,8 @@
 <link rel="stylesheet" href="workspace-motion.css?v=3">
 <style> a.nav-item { text-decoration:none; } </style>
 <link rel="stylesheet" href="workspace-about.css?v=3">
-<link rel="stylesheet" href="redesign.css?v=2">
-<link rel="stylesheet" href="workspace-account.css?v=3">
+<link rel="stylesheet" href="redesign.css?v=3">
+<link rel="stylesheet" href="workspace-account.css?v=4">
 </head>
 
 <body>
@@ -1771,7 +1771,7 @@
         eyebrow: "WORKSPACE PREFERENCES",
         heading: "Settings",
         description:
-          "Adjust the appearance of your INFINITE LEARNING workspace."
+          "Manage your profile and workspace preferences."
       }
     };
 
@@ -1797,6 +1797,7 @@
       }
 
       const settings = page === "settings" ? `
+        <div class="settings-card account-settings-card" id="accountSettingsPanel"></div>
         <div class="settings-card settings-preferences">
           <section class="settings-section">
             <div class="settings-row">
@@ -2052,6 +2053,7 @@
       } else {
         renderPage(target);
       }
+      window.dispatchEvent(new CustomEvent("workspace-page-rendered", { detail: { page: target } }));
       sendMaiActivity();
     }
 
@@ -2266,6 +2268,6 @@
     syncLanguageChoices();
 
   </script>
-  <script type="module" src="workspace-account.js?v=4"></script>
+  <script type="module" src="workspace-account.js?v=5"></script>
 </body>
 </html>

@@ -6,8 +6,9 @@ button,input { font:inherit; }
 button,a { -webkit-tap-highlight-color:transparent; }
 .auth-shell { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(390px,.92fr); min-height:100vh; min-height:100dvh; }
 .auth-story { display:flex; flex-direction:column; justify-content:space-between; min-height:100%; padding:clamp(28px,5vw,76px); border-inline-end:1px solid rgba(255,255,255,.11); background:linear-gradient(145deg,rgba(46,67,106,.22),rgba(19,27,45,.06)); }
-.auth-brand,.mobile-brand { width:max-content; color:#fff; text-decoration:none; font-size:1.32rem; font-weight:800; letter-spacing:-.05em; }
-.auth-brand span,.mobile-brand span { color:#b9c2ff; font-size:1.6em; vertical-align:-.08em; }
+.auth-brand,.mobile-brand { display:inline-flex; width:max-content; align-items:center; gap:11px; color:#fff; text-decoration:none; font-size:1rem; font-weight:800; letter-spacing:.06em; }
+.auth-brand span,.mobile-brand span { color:#b9c2ff; font-family:Arial,sans-serif; font-size:2.45rem; font-weight:400; line-height:.75; }
+.auth-brand b,.mobile-brand b { font-size:.94rem; font-weight:700; letter-spacing:.055em; }
 .story-copy { max-width:570px; padding-block:40px; }
 .story-kicker,.auth-overline { display:block; color:#b8c3df; font-size:.69rem; font-weight:700; letter-spacing:.16em; }
 .story-copy h1 { margin:20px 0 14px; font-size:clamp(42px,6vw,86px); line-height:1.14; letter-spacing:-.065em; }
@@ -34,7 +35,6 @@ button,a { -webkit-tap-highlight-color:transparent; }
 .auth-primary { min-height:48px; margin-top:11px; border:1px solid rgba(190,205,255,.52); border-radius:12px; color:#10182c; background:linear-gradient(135deg,#9eb4ff,#7887ef); cursor:pointer; font-size:.9rem; font-weight:750; box-shadow:0 8px 22px rgba(84,101,215,.2); transition:transform .16s,filter .16s; }
 .auth-primary:hover { filter:brightness(1.07); transform:translateY(-1px); }
 .auth-primary:disabled { cursor:wait; opacity:.65; transform:none; }
-.auth-text-button { justify-self:center; padding:6px 8px; border:0; color:#b8c4ff; background:transparent; cursor:pointer; font-size:.79rem; }
 .auth-footnote { margin:5px 0 0; color:#9faac0; font-size:.76rem; line-height:1.65; }
 .auth-field-hint { min-height:1.2em; margin:-3px 0 3px; color:#9daac3; font-size:.7rem; line-height:1.4; }
 .auth-field-hint[data-state="available"] { color:#77ddb0; }
