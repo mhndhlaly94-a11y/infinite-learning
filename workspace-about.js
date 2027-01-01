@@ -129,5 +129,6 @@ function renderWorkspaceAbout(container, language) {
     '</div></section>' +
     section(t.technology, t.technology, t.technologyText) +
     section(t.vision, t.vision, t.visionText) +
-    '<footer class="il-about-footer"><p>' + t.signoff + '</p><strong>' + t.closing + '</strong></footer></article>';
+    '<footer class="il-about-footer"><p>' + t.signoff + '</p><strong>' + t.closing + '</strong></footer>' +
+    renderSocialLinks() + '</article>';
 }

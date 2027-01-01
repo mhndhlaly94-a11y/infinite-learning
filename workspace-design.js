@@ -7,9 +7,10 @@ function workspaceIcon(name) {
     book: '<path d="M12 7.5C9.7 5.8 6.7 5.3 3.5 6v12.5c3.2-.7 6.2-.2 8.5 1.5 2.3-1.7 5.3-2.2 8.5-1.5V6c-3.2-.7-6.2-.2-8.5 1.5Zm0 0V20"/>',
     arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4.5 6 4.5 9s-1.5 6-4.5 9c-3-3-4.5-6-4.5-9S9 6 12 3Z"/>',
-    whatsapp: '<path d="M20.3 11.8a8.2 8.2 0 0 1-12.1 7.1L4 20l1.2-4.1a8.2 8.2 0 1 1 15.1-4.1Z"/><path d="M8.7 8.2c.2-.5.5-.6.8-.5l.8 1.7c.1.2 0 .4-.2.6l-.5.5c.5 1.1 1.3 1.9 2.5 2.4l.5-.5c.2-.2.4-.2.6-.1l1.6.8c.3.1.3.4.2.7-.3.7-.9 1.1-1.6 1.1-1.4 0-3.3-1.1-4.6-2.3-1.3-1.3-2.1-3-2-4.4 0-.5.3-.9.9-1.2Z"/>',
-    instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".8" fill="currentColor" stroke="none"/>',
-    tiktok: '<path d="M14.2 3.5v10.3a3.8 3.8 0 1 1-3-3.7v3.1a1 1 0 1 0 .1.2V3.5h2.9c.2 2.1 1.4 3.4 3.5 3.8v3c-1.4-.1-2.6-.7-3.5-1.6"/>',
+    whatsapp: '<path d="M22 12C22 17.5228 17.5228 22 12 22C10.1786 22 8.47087 21.513 7 20.6622L2 21.5L2.83209 16C2.29689 14.7751 2 13.4222 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/><path d="M12.9604 13.8683L15.0399 13.4624L17 14.2149V16.0385C17 16.6449 16.4783 17.1073 15.8901 16.9783C14.3671 16.6444 11.5997 15.8043 9.67826 13.8683C7.84859 12.0248 7.22267 9.45734 7.01039 8.04128C6.92535 7.47406 7.3737 7 7.94306 7H9.83707L10.572 8.96888L10.1832 11.0701"/>',
+    instagram: '<path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"/><path d="M3 16V8C3 5.23858 5.23858 3 8 3H16C18.7614 3 21 5.23858 21 8V16C21 18.7614 18.7614 21 16 21H8C5.23858 21 3 18.7614 3 16Z"/><path d="M17.5 6.51L17.51 6.49889"/>',
+    tiktok: '<path d="M21 8V16C21 18.7614 18.7614 21 16 21H8C5.23858 21 3 18.7614 3 16V8C3 5.23858 5.23858 3 8 3H16C18.7614 3 21 5.23858 21 8Z"/><path d="M10 12C8.34315 12 7 13.3431 7 15C7 16.6569 8.34315 18 10 18C11.6569 18 13 16.6569 13 15V6C13.3333 7 14.6 9 17 9"/>',
+    "facebook-tag": '<path d="M21 8V16C21 18.7614 18.7614 21 16 21H8C5.23858 21 3 18.7614 3 16V8C3 5.23858 5.23858 3 8 3H16C18.7614 3 21 5.23858 21 8Z"/><path d="M11 21C11 18 11 15 11 12C11 9.8125 11.5 8 15 8"/><path d="M9 13H11H15"/>',
     facebook: '<path fill="currentColor" stroke="none" d="M14.5 20v-7h2.4l.4-3h-2.8V8.1c0-.9.3-1.5 1.6-1.5h1.3V4c-.6-.1-1.4-.2-2.4-.2-2.4 0-4 1.5-4 4.2V10H8.4v3H11v7h3.5Z"/>'
   };
   return `<svg viewBox="0 0 24 24" aria-hidden="true" class="workspace-icon workspace-icon-${name}">${paths[name] || ""}</svg>`;
@@ -34,6 +35,18 @@ function bookCoverArtwork(book) {
   </span>`;
 }
 
+function renderSocialLinks() {
+  const links = [
+    { name: "whatsapp", label: "WhatsApp", href: "https://wa.me/201036821900" },
+    { name: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@_8p0q8_?is_from_webapp=1&amp;sender_device=pc" },
+    { name: "instagram", label: "Instagram", href: "https://www.instagram.com/_8p0q8_/?hl=ar" },
+    { name: "facebook-tag", label: "Facebook", href: "https://www.facebook.com/profile.php?id=100038501903302&amp;locale=ar_AR" }
+  ];
+  return `<nav class="social-links-row" aria-label="${w("Connect with me")}">
+    ${links.map(({ name, label, href }) => `<a class="social-link social-link-${name}" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}">${workspaceIcon(name)}</a>`).join("")}
+  </nav>`;
+}
+
 function renderHomeDashboard(container, books, titleForBook) {
   const selected = ["python-crash-course", "eloquent-js", "hands-on-ml"]
     .map(id => books.find(book => book.id === id)).filter(Boolean);
@@ -42,7 +55,7 @@ function renderHomeDashboard(container, books, titleForBook) {
       <div class="home-hero-copy">
         <h1 dir="ltr"><small>INFINITE</small>LEARNING</h1>
         <p class="home-lead">${w("Explore. Learn. Create.")} ${w("Your space for ideas, technical books, and AI-assisted learning.")}</p>
-        <button class="hero-cta" type="button" data-page="library">${w("View all books")}</button>
+        <button class="hero-cta" type="button" data-page="about">${w("Learn more")}</button>
       </div>
       <div class="home-hero-art" aria-hidden="true"></div>
     </section>
@@ -51,7 +64,6 @@ function renderHomeDashboard(container, books, titleForBook) {
         <p class="design-eyebrow">${w("PLATFORM DEADLINE")}</p>
         <h2>${w("Time until platform closure")}</h2>
         <p>${w("Expected end: January 12, 2027 at 4:00 AM Cairo time.")}</p>
-        <small>${w("Calculated as 14 days from December 29, 2026 at 4:00 AM.")}</small>
       </div>
       <div class="home-countdown-units" aria-live="off">
         <span class="home-countdown-unit"><strong data-countdown-days>00</strong><small>${w("days")}</small></span>
@@ -107,26 +119,7 @@ function renderHomeDashboard(container, books, titleForBook) {
         </button>`).join("")}
       </div>
     </section>
-    <section class="home-contact-section">
-      <div class="design-section-heading">
-        <div><p class="design-eyebrow">${w("SAY HELLO")}</p><h2>${w("Connect with me")}</h2></div>
-        <span class="home-contact-note">${w("Find me on these channels")}</span>
-      </div>
-      <div class="home-contact-grid">
-        <a class="home-contact-card" href="https://wa.me/201036821900" target="_blank" rel="noopener noreferrer">
-          <span class="home-contact-icon home-contact-whatsapp">${workspaceIcon("whatsapp")}</span><span><small>WhatsApp</small><strong dir="ltr">01036821900</strong></span>${workspaceIcon("arrow")}
-        </a>
-        <a class="home-contact-card" href="https://www.tiktok.com/@_8p0q8_?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">
-          <span class="home-contact-icon home-contact-tiktok">${workspaceIcon("tiktok")}</span><span><small>TikTok</small><strong dir="ltr">@_8p0q8_</strong></span>${workspaceIcon("arrow")}
-        </a>
-        <a class="home-contact-card" href="https://www.instagram.com/_8p0q8_/?hl=ar" target="_blank" rel="noopener noreferrer">
-          <span class="home-contact-icon home-contact-instagram">${workspaceIcon("instagram")}</span><span><small>Instagram</small><strong dir="ltr">@_8p0q8_</strong></span>${workspaceIcon("arrow")}
-        </a>
-        <a class="home-contact-card" href="https://www.facebook.com/profile.php?id=100038501903302&amp;locale=ar_AR" target="_blank" rel="noopener noreferrer">
-          <span class="home-contact-icon home-contact-facebook">${workspaceIcon("facebook")}</span><span><small>Facebook</small><strong>${w("Facebook profile")}</strong></span>${workspaceIcon("arrow")}
-        </a>
-      </div>
-    </section>
+    ${renderSocialLinks()}
   </div>`;
   if (window.homeCountdownTimer) window.clearInterval(window.homeCountdownTimer);
   const countdown = container.querySelector("[data-platform-countdown]");
